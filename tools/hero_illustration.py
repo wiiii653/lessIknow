@@ -1,0 +1,89 @@
+"""Convert the approved illustrated hero to the existing ANTIC E frame layout."""
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image
+
+SOURCE = Path('assets/art/source/hero-191')
+INKS = ((0, 0, 0), (106, 26, 53), (0, 190, 211), (250, 173, 118))
+PALETTE = (0x00, 0x44, 0x9a, 0x2c)
+# Full actor extents in the existing 160 by 56 stage. The three dribble
+# variants share the initial pose outside the fixed 44 by 28 arm update.
+PLACEMENTS = ((29, 5, 96, 55), (29, 5, 96, 55), (45, 14, 86, 54),
+              (49, 5, 104, 43), (57, 0, 121, 46), (68, 10, 125, 55),
+              (29, 5, 96, 55), (29, 5, 96, 55))
+ARM = (64, 16, 108, 44)
+
+
+def indexed(image):
+    palette = Image.new('P', (1, 1))
+    palette.putpalette([channel for ink in INKS for channel in ink] + [0] * 756)
+    return image.convert('RGB').quantize(palette=palette, dither=Image.Dither.NONE)
+
+
+@lru_cache(maxsize=1)
+def actors():
+    atlas = Image.open(SOURCE / 'poses.png').convert('RGBA')
+    width, height = atlas.width // 4, atlas.height // 2
+    result = []
+    for pose, (left, top, right, bottom) in enumerate(PLACEMENTS):
+        col, row = pose % 4, pose // 4
+        cell = atlas.crop((col*width, row*height, (col+1)*width, (row+1)*height))
+        # Ignore isolated low-alpha edge pixels when finding the sprite extents.
+        mask = cell.getchannel('A').point(lambda value: 255 if value >= 160 else 0)
+        bounds = mask.getbbox()
+        if bounds is None:
+            raise ValueError(f'Empty hero sprite {pose}')
+        cell = cell.crop(bounds).resize((right-left, bottom-top), Image.Resampling.BOX)
+        alpha = cell.getchannel('A').point(lambda value: 255 if value >= 112 else 0)
+        canvas = Image.new('RGBA', (160, 56))
+        color = indexed(cell).convert('RGB')
+        color.putalpha(alpha)
+        canvas.paste(color, (left, top))
+        result.append(canvas)
+    return result
+
+
+@lru_cache(maxsize=1)
+def court():
+    return indexed(Image.open(SOURCE / 'court.png').resize((160, 56), Image.Resampling.BOX))
+
+
+@lru_cache(maxsize=8)
+def frame(pose):
+    background = court()
+    composite = background.copy()
+    actor = actors()[pose]
+    composite.paste(indexed(actor), (0, 0), actor.getchannel('A'))
+    if pose in (1, 6, 7):
+        stable = frame(0).copy()
+        stable.paste(composite.crop(ARM), ARM[:2])
+        return stable
+    return composite
+
+
+@lru_cache(maxsize=3)
+def shattered(stage):
+    if stage not in (1, 2, 3):
+        raise ValueError('Invalid glass stage')
+    atlas = Image.open(SOURCE / 'fractures.png').convert('RGB')
+    # Extract only the generated glass surface. The common plate supplies
+    # the fixed frame, mounting and net so the scenery cannot shift on impact.
+    width = atlas.width / 3
+    left = round((stage-1)*width + width*0.685)
+    right = round((stage-1)*width + width*0.972)
+    pane = atlas.crop((left, round(atlas.height*0.167),
+                       right, round(atlas.height*0.362)))
+    # Cracks are thinner than a source pixel after reduction. Integrate their
+    # coverage separately so the first two impact stages remain distinguishable.
+    cracks = Image.new('L', pane.size)
+    cracks.putdata([255 if max(pixel) < 70 else 0 for pixel in pane.getdata()])
+    cracks = cracks.resize((28, 16), Image.Resampling.BOX)
+    background = court().copy()
+    for y in range(2, 15):
+        for x in range(2, 26):
+            if cracks.getpixel((x, y)) >= 28 and background.getpixel((112+x, y)) == 3:
+                background.putpixel((112+x, y), 0)
+    actor = actors()[5]
+    background.paste(indexed(actor), (0, 0), actor.getchannel('A'))
+    return background
