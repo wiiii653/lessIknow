@@ -5,8 +5,8 @@ Reviewed 2026-11-28 against the development source and build artifacts.
 ## Final polish
 
 The approved starting point for the graphics pass is source commit
-`ce13d64` and the development build listed below. Start the artwork edits
-on `feature/graphics-polish`. Refine silhouettes and edges, shading, palette
+`ce13d64` and the development build listed below. Use `graphics-polishing` to integrate the
+scene and shot branches in the [graphics polishing plan](GRAPHICS_POLISHING.md). Refine silhouettes and edges, shading, palette
 consistency, and details that remain legible on the Atari.
 Retain the approved poses, keyframes, character
 proportions, shot framing and timing. Keep the existing native bitmap
