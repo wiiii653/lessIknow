@@ -46,8 +46,11 @@ def banana_tile():
               if contains(x+.5,y+.5,shape)}
         for x,y in mask:
             edge=any((x+dx,y+dy) not in mask for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)))
-            shade=any((x+dx,y+dy) not in mask for dx,dy in ((2,0),(0,2)))
-            tile[y*64+x]=0 if edge else 1 if shade else 3
+            # Broad lower facets survive rotation better than a one-pixel
+            # shadow. A broken gold rib follows each fruit's own curvature.
+            shade = (x+3, y+2) not in mask
+            rib = (x-3, y-2) not in mask and (x-2, y-1) in mask and y > 21
+            tile[y*64+x] = 0 if edge else 1 if shade or rib else 3
     # Thick cut stalk and crown visibly join the three separate fruit.
     stalk=((27,15),(32,8),(35,3),(41,4),(40,9),(44,14),(40,19),(33,18))
     for y in range(3,20):
