@@ -8,6 +8,7 @@ from build_sequence import Code
 from music_timing import tick_at_bar
 from trevor_awakens import FLIGHT_START as TREVOR_FLIGHT_START
 from rainbow_ball import spin_masks
+from hero_court import PALETTE, picture
 CUTAWAY_START,START,DUNK,END=(tick_at_bar(bar) for bar in (56,58,62,64))
 DUNK_PHASE_TICKS=8
 DUNK_OFFSET=DUNK-START
@@ -107,7 +108,7 @@ def cleaned_art():
 
 @lru_cache(maxsize=1)
 def frames():
-    raw=cleaned_art()
+    raw=packed()
     full=[unpack(raw[i*2240:(i+1)*2240]) for i in range(5)]
     poses={0:full[0],**{i+2:p for i,p in enumerate(full[1:])}}
     offset=5*2240
@@ -128,7 +129,7 @@ def shattered_frame(stage):
     if stage==0:return frames()[5]
     if stage not in (1,2,3):raise ValueError('invalid board fracture stage')
     offset=5*2240+3*DRIBBLE_PATCH_BYTES+(stage-1)*SHATTER_PATCH_BYTES
-    patch=unpack(cleaned_art()[offset:offset+SHATTER_PATCH_BYTES])
+    patch=unpack(packed()[offset:offset+SHATTER_PATCH_BYTES])
     image=bytearray(frames()[5])
     for y in range(SHATTER_HEIGHT):
         start=y*160+SHATTER_X
@@ -141,8 +142,21 @@ def scene_frame(tick,pose):
     return shattered_frame(shatter_stage(phase)) if tick>=DUNK and shatter_stage(phase) else frames()[pose]
 
 
+@lru_cache(maxsize=1)
 def packed():
-    return cleaned_art()
+    """Five keyframes and six local updates in the original slot-15 layout."""
+    def encode(image):
+        pixels = image.tobytes()
+        return bytes((pixels[i] << 6) | (pixels[i+1] << 4) |
+                     (pixels[i+2] << 2) | pixels[i+3]
+                     for i in range(0, len(pixels), 4))
+
+    arm = (DRIBBLE_X, DRIBBLE_Y, DRIBBLE_X+DRIBBLE_WIDTH, DRIBBLE_Y+DRIBBLE_HEIGHT)
+    glass = (SHATTER_X, SHATTER_Y, SHATTER_X+SHATTER_WIDTH, SHATTER_Y+SHATTER_HEIGHT)
+    images = [picture(pose) for pose in (0, 2, 3, 4, 5)]
+    images.extend(picture(pose).crop(arm) for pose in (1, 6, 7))
+    images.extend(picture(5, stage).crop(glass) for stage in (1, 2, 3))
+    return b''.join(map(encode, images))
 
 
 def ball_paths():
@@ -337,7 +351,7 @@ def helper(bank_wrapper=0, bank_operand=0, cutaway_entry=0):
     for i in range(4):a(0x8d,0xd000+i)
     a(0xad,0x83e2);c.emit(0x0a,0x0a,0x29,0xf0,0x09,6)
     for i in range(4):a(0x8d,0xd012+i);c.emit(0x18,0x69,0x44 if i==0 else 0x42)
-    for addr,val in ((0xd01a,0),(0xd016,0x38),(0xd017,0x68),(0xd018,0x2a),(0xd01b,1),(0xd01d,3),(0xd400,0x2e),(0xd00c,0)):
+    for addr,val in ((0xd01a,0),(0xd016,PALETTE[1]),(0xd017,PALETTE[2]),(0xd018,PALETTE[3]),(0xd01b,1),(0xd01d,3),(0xd400,0x2e),(0xd00c,0)):
         c.emit(0xa9,val);a(0x8d,addr)
     a(0xad,0x83e5);c.branch(0xd0,'missile_size_ready')
     c.emit(0xa9,0x55);a(0x8d,0xd00c)

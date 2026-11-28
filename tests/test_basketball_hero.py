@@ -67,7 +67,7 @@ class HeroTests(unittest.TestCase):
         cpu=sequence.execute(DUNK+656,cpu)
         self.assertEqual(cpu.memory[0xd017],14)
         cpu=sequence.execute(DUNK+680,cpu)
-        self.assertEqual(cpu.memory[0xd017],0x68)
+        self.assertEqual(cpu.memory[0xd017],0x9a)
 
     def test_held_pose_uses_cached_bitmap_and_restart_restores_pmg(self):
         cpu=sequence.execute(START)
@@ -103,6 +103,14 @@ class HeroTests(unittest.TestCase):
                     offset=addr-(0x9000 if addr<0xb000 else 0xb000)
                     self.assertTrue(DRIBBLE_Y <= offset//40 < DRIBBLE_Y+DRIBBLE_HEIGHT)
                     self.assertTrue(DRIBBLE_X//4 <= offset%40 < (DRIBBLE_X+DRIBBLE_WIDTH)//4)
+
+    def test_hero_patches_reconstruct_every_complete_drawing(self):
+        from basketball_hero import shattered_frame
+        from hero_court import picture
+        for pose, bitmap in enumerate(frames()):
+            self.assertEqual(bitmap, picture(pose).tobytes(), pose)
+        for stage in (1, 2, 3):
+            self.assertEqual(shattered_frame(stage), picture(5, stage).tobytes(), stage)
 
     def test_four_distinct_arm_poses_follow_ball_phase(self):
         phases = ((0,0),(12,1),(24,6),(40,7))
