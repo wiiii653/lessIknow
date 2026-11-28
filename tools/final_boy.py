@@ -52,11 +52,28 @@ def artwork():
             if 0<=xx<144 and 0<=yy<56:
                 n=yy*144+xx
                 if black[n] and not outside[n]:outside[n]=1;queue.append(n)
-    p=bytearray(160*64)
-    for y in range(64):
+    p = bytearray(160*64)
+    # Varnished court boards. Stagger the short end joints and break the
+    # reflected light into long slivers. Keep the raised shoe's original
+    # floor course through its whole board, including the visible seam.
+    for y in range(9, 64):
         for x in range(160):
-            if y==60 or (y>=9 and (x+y//3)%24==0):p[y*160+x]=2
-            elif y>=9 and y%12==0:p[y*160+x]=1
+            board = (x + y//3) % 48
+            course = y//12
+            if course % 2:
+                board = (board+24) % 48
+            ink = 0
+            if y == 60:
+                ink = 2
+            elif y % 12 == 0:
+                ink = 1 if board < 12 else 2
+            elif board == 0:
+                ink = 2
+            elif y % 12 == 2 and 4 <= board < 16:
+                ink = 2
+            if 30 <= y < 48 and x + y//3 >= 120:
+                ink = 2 if (x + y//3) % 24 == 0 else int(y % 12 == 0)
+            p[y*160+x] = ink
     points={}
     for y in range(56):
         for x in range(144):
@@ -64,6 +81,13 @@ def artwork():
             i=(y*144+x)*3;r,g,b=rgb[i:i+3]
             ink=0 if max(r,g,b)<45 else 1 if r>g*1.15 and b>g*1.15 else 2 if b>r*1.15 or g>r*1.15 else 3
             points[x+8,y+6]=ink
+    # The body interrupts the reflected seams. Offset the shadow toward the
+    # bottom of the court, with the raised-foot patch retaining its own floor.
+    for x,y in points:
+        xx, yy = x+3, y+2
+        if xx < 160 and yy < 64 and not (credits_foot.LEFT <= xx < credits_foot.LEFT+credits_foot.WIDTH
+                                         and credits_foot.TOP <= yy < credits_foot.TOP+len(credits_foot.LIFTED)):
+            p[yy*160+xx] = 0
     for x,y in points:
         for dx,dy in ((-1,0),(1,0),(0,-1),(0,1)):
             xx,yy=x+dx,y+dy
