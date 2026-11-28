@@ -5,7 +5,7 @@ Reviewed 2026-11-28 against the development source and build artifacts.
 ## Final polish
 
 The approved starting point for the graphics pass is source commit
-`ce13d64` and the development build listed below. Use `graphics-polishing` to integrate the
+`ce13d64` and the pre-polish development build listed below. Use `graphics-polishing` to integrate the
 scene and shot branches in the [graphics polishing plan](GRAPHICS_POLISHING.md). Refine silhouettes and edges, shading, palette
 consistency, and details that remain legible on the Atari.
 Retain the approved poses, keyframes, character
@@ -39,6 +39,45 @@ machine, memory expansion, video standard and stereo setup for future
 physical playback checks.
 
 ## Current development build
+
+[Graphics prerelease 188](../releases/less-i-know-demo-prerelease-188-stereo.xex)
+is 1,023,349 bytes. Its SHA-256 is
+`9f907d016cbb01bd1b5fae2ddb39d03a29ea388477679efaefe3248179ed1644`.
+The 1,107,934-byte raw development XEX has SHA-256
+`705bb7f4c4ef2f0e7251b67e213d3f453b383aaeb920cb26ebbc695ee1782159`.
+
+The profile dancer passes a bank of high windows. The solo uses the same
+lighting from the front, with the central bay in shadow. Warm shadows separate
+hair and limbs in both shots. Spiral highlights follow the turning blades.
+The two banana motifs gain curved shading inside the original outlines.
+The four eye portraits share inked lid contours, tapered brows and a nose
+bridge. In the credits and final shot, staggered court boards and a contact
+shadow ground the resting figure. [Animated dance comparison](../art-review/prerelease-188/dance-comparison.gif)
+· [Matched PAL captures](../art-review/prerelease-188/pal-comparison.png)
+
+**Memory.** The 64 banks, 2,425 bytes of main code and 289 shared rows match
+the pre-polish build. Changed logical slots are 8–13 (dance), 16 (midpoint),
+17–24 and 55–62 (bananas), 25–28 (spiral), 32 (eyes), 38–45 (profile actor),
+46–48 (solo midpoints), and 53 (closing portrait). The four solo midpoints
+use 131 additional compressed bytes. The stream in slot 16 still ends before
+the director at $6E20. In slots 46–48, the verified free tails now start at
+$4DF3, $4DD0 and $4DEE respectively and end at $5400 exclusive.
+The allocator reports 18,756 verified free bytes, down 115 from the baseline.
+Framebuffer, PMG and overscan dimensions are those in the [polish plan](GRAPHICS_POLISHING.md).
+
+**Validation.** All 233 tests passed on the integrated build. Playback
+checks used Atari800 7.2.1, PAL 1088XE, Altirra OS and stereo POKEY. The hardware XEX produced 6,547,536 identical aligned stereo POKEY
+bytes against the pre-polish hardware XEX, covering the full track. Two
+matched runs sampled 748 PAL frames during the profile and 374 during the
+front solo. Every sampled pose selection, PMG base, ribbon and spark state
+matched. The solo had 57 bitmap changes and 169 ribbon changes in both
+runs. Every sampled bitmap change in the solo and profile occurred at
+the same tick as its baseline counterpart. All 64 banana frames match the original outlines, internal black seams
+and rotation with the two yellow inks combined. The indexed asset export passed all
+300 bank-data comparisons. The capture sheet samples the changed art at
+matched player ticks. Physical playback of 188 is pending.
+
+### Pre-polish development baseline
 
 The development build is based on numbered prerelease 187. It includes the
 revised opening, main-act and credits transcripts, PAL-frame profile ribbons, a
@@ -266,6 +305,7 @@ exact artifact exercised.
 | [Prerelease 185](../releases/less-i-know-demo-prerelease-185-stereo.xex) | Adds the credits foot tap on alternate kicks. |
 | [Prerelease 186](../releases/less-i-know-demo-prerelease-186-stereo.xex) | Hardware test candidate with a bounded montage swap, shared montage tables and lighter terminal redraws. Retains the credits foot tap. |
 | [Prerelease 187](../releases/less-i-know-demo-prerelease-187-stereo.xex) | Numbered baseline with the one-color main-act terminal and the AVG-tested RUNAD handoff. |
+| [Prerelease 188](../releases/less-i-know-demo-prerelease-188-stereo.xex) | Graphics-polish candidate with paired PAL emulator captures. |
 | [Release 058 / v330](../releases/less-i-know-demo-release-058-stereo.xex) | Documented full run from AVG on Atari 1088 Rambo and immutable loader reference |
 
 The user also reported successful machine playback during later prerelease work.
