@@ -38,7 +38,7 @@ bring the current integration branch into the scene and the scene into the shot.
 | `basketball-hero` | 21,690–23,933 | `dribble`, `dunk` | Develop the approved illustrated dribble study across the sequence. Register poses to ball contacts and keep dribble and glass updates within the existing patch rectangles. |
 | `trevor` | 23,934–29,655 | `entrance`, `impact` | Read the face on entrance and the fist/ball separation at 26,925. Check impact words and bubbles over all affected poses. |
 | `montage` | 29,656–41,803 | `banana-bunch`, `peeled-banana`, `eyes` | Keep fruit clusters readable through rotation. Compare all four eye phases at 39,379–40,126. Review both cuts around the glance and the recurring shared tunnels against the director sequence. |
-| `credits` | 41,804–51,231 | — | The black preparation interval ends at 41,875. Review the portrait and shoe landing on alternate kicks with the credits visible. |
+| `credits` | 41,804–51,231 | — | The black preparation interval ends at 41,875. Refine the illustrated portrait and matching lifted-shoe source. Check the alternate-kick landing with credits and greetings visible. [PAL comparison](../art-review/prerelease-192/credits-comparison.png) |
 | `final-shot` | 51,232–51,979 | — | Review the portrait through the orbit and fade. Coordinate shared portrait edits with credits. |
 | `final-card` | 51,980 to end | — | Review star and orbit legibility through a complete card cycle. Retain the character-mode layout and text. |
 

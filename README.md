@@ -7,7 +7,7 @@ composition.
 ## Current builds
 
 - [Release 133 / v390](releases/less-i-know-demo-release-133-stereo.xex) is the latest approved numbered release.
-- [Prerelease 191](releases/less-i-know-demo-prerelease-191-stereo.xex) is the graphics-polish candidate with the illustrated basketball sequence. [PAL captures and validation](docs/PLAN_STATUS.md#current-development-build)
+- [Prerelease 192](releases/less-i-know-demo-prerelease-192-stereo.xex) is the graphics-polish candidate with the refined credits and greetings portrait. [PAL captures and validation](docs/PLAN_STATUS.md#current-development-build)
 - [Prerelease 187](releases/less-i-know-demo-prerelease-187-stereo.xex) includes the one-color terminal and is byte-identical to the RUNAD package tested on Atari 1088 Rambo with AVGCart.
 - `make all` builds the current development snapshot with shot-synced captions, PAL-frame profile ribbons, and the credits shoe landing on every second kick.
 

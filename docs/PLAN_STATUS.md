@@ -40,6 +40,36 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 192](../releases/less-i-know-demo-prerelease-192-stereo.xex)
+refines the shared credits, greetings and closing portrait using the original
+resting pose and the approved basketball character as illustration references.
+Broader jersey folds and coverage-based reduction preserve the black facial
+and clothing lines at 160 × 64. The floor has fewer seams and a contact shadow.
+The resting and lifted sneaker are converted from the same illustration.
+[Matched PAL captures](../art-review/prerelease-192/credits-comparison.png) ·
+[Animated PAL excerpts](../art-review/prerelease-192/credits-playback.gif)
+
+The hardware XEX is 1,024,599 bytes, SHA-256
+`0e8512fc74ed26459fad2e532f6a6d2a3eb3df5d9a60c2e47456aac010d743b9`.
+The raw development XEX has SHA-256
+`d83957c9e6f9f4dccca02285ee62c2837dda946c4510bd37a8f207b91ad0d166`.
+Only slot 53 differs from 191 among the 64 reconstructed bank images.
+The portrait uses the existing 2,560-byte allocation at $4A00–$53FF.
+The shoe helper retains its code layout and ends at $5FAA, with its two
+60-byte patches at $5F32–$5FA9. The manifest still reports 18,997 verified
+free bytes, 289 shared rows and 2,425 bytes of main code. Additional overscan
+is zero.
+
+All 233 tests and 300 bitmap bank comparisons passed. Atari800 7.2.1, PAL 1088XE,
+Altirra OS and stereo POKEY produced 6,645,168 identical aligned POKEY bytes
+against 191, covering the full track. All 132 matched capture footers were
+pixel-identical to 191. The review GIF contains 125 verified frames from the
+credits, greetings and closing fade, with labels indicating the excerpts.
+Physical AVG/Rambo playback of 192 is pending.
+[Source images, prompts and conversion notes](../assets/art/source/credits-192/README.md)
+
+### Graphics prerelease 191
+
 [Prerelease 191](../releases/less-i-know-demo-prerelease-191-stereo.xex)
 develops the user-approved dribble illustration into the full basketball
 sequence. The boy wears a cyan jersey against a wine-colored gym. The eight
@@ -368,6 +398,7 @@ exact artifact exercised.
 | [Prerelease 188](../releases/less-i-know-demo-prerelease-188-stereo.xex) | Graphics-polish candidate with paired PAL emulator captures. |
 | [Prerelease 189](../releases/less-i-know-demo-prerelease-189-stereo.xex) | Girl and boy portrait continuity with matched character references. |
 | [Prerelease 191](../releases/less-i-know-demo-prerelease-191-stereo.xex) | Basketball sequence developed from the approved illustrated dribble study. |
+| [Prerelease 192](../releases/less-i-know-demo-prerelease-192-stereo.xex) | Refined credits and greetings portrait, matching shoe tap, and shared closing shot. |
 | [Release 058 / v330](../releases/less-i-know-demo-release-058-stereo.xex) | Documented full run from AVG on Atari 1088 Rambo and immutable loader reference |
 
 The user also reported successful machine playback during later prerelease work.
