@@ -6,6 +6,16 @@ Use `graphics-polishing` for integration. Its starting point is `3d56268` on
 copies in `build/graphics-polish-baseline/`. To reproduce them on a fresh
 checkout, use the export recipe at the approved baseline. [Baseline and hashes](PLAN_STATUS.md#final-polish)
 
+## Character faces
+
+Use the arena profile and the lead ribbon dancer as the girl's model. Carry
+her swept blonde hair, narrow upper lid and gently arched brow through changes
+of scale and gaze. Use the arena boy's neutral, turned and whistling poses
+for his fringe, brow shape and eye spacing. In the closing portrait, rotate
+those cues with the head and keep the lids closed. Compare the faces in
+the live playfield palette at the intended display aspect before merging
+future character edits. [Six PAL face crops](../art-review/prerelease-189/face-continuity.png)
+
 ## Branches and shot ownership
 
 Each scene has a local branch named `polish/scene/<scene>`. Each shot listed in

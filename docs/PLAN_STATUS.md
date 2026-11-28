@@ -40,6 +40,28 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 189](../releases/less-i-know-demo-prerelease-189-stereo.xex)
+carries the lead dancer's swept forelock, tapered upper lids and arched
+brows into the eye close-up. Its skin ink ($2C) matches the arena and
+ribbon portraits throughout the glance and blink. The closing portrait
+restores the arena boy's fringe and brows on the tilted head. A short
+black stroke closes a floor seam that showed through his hair.
+[Character references in PAL playback](../art-review/prerelease-189/face-continuity.png)
+
+The hardware XEX is 1,023,468 bytes, SHA-256
+`ec242f6d16dcd7fbee76b8f36fecc7af51813f2b15d7d122b403ce9729a9254f`.
+The raw development XEX has SHA-256
+`8ef5240f1c04c01ea8724ae4cd1e6daea787e515adc5c50ebab9790fa4ae87e2`.
+Compared with 188, only logical slots 32 (eye frames and palette writer)
+and 53 (credits and final-shot portrait) have different bank images.
+The smaller eye renderer frees 241 bytes in slot 32. The manifest reports
+18,997 verified free bytes, 64 allocated banks, 289 shared rows and
+2,425 bytes of main code. All 233 tests and 300 bitmap bank comparisons
+passed. Atari800 7.2.1 PAL 1088XE with Altirra OS and stereo POKEY produced 6,475,968 identical aligned POKEY bytes against
+188, covering the full track. Physical playback of 189 is pending.
+
+### Graphics prerelease 188
+
 [Graphics prerelease 188](../releases/less-i-know-demo-prerelease-188-stereo.xex)
 is 1,023,349 bytes. Its SHA-256 is
 `9f907d016cbb01bd1b5fae2ddb39d03a29ea388477679efaefe3248179ed1644`.
@@ -306,6 +328,7 @@ exact artifact exercised.
 | [Prerelease 186](../releases/less-i-know-demo-prerelease-186-stereo.xex) | Hardware test candidate with a bounded montage swap, shared montage tables and lighter terminal redraws. Retains the credits foot tap. |
 | [Prerelease 187](../releases/less-i-know-demo-prerelease-187-stereo.xex) | Numbered baseline with the one-color main-act terminal and the AVG-tested RUNAD handoff. |
 | [Prerelease 188](../releases/less-i-know-demo-prerelease-188-stereo.xex) | Graphics-polish candidate with paired PAL emulator captures. |
+| [Prerelease 189](../releases/less-i-know-demo-prerelease-189-stereo.xex) | Girl and boy portrait continuity with matched character references. |
 | [Release 058 / v330](../releases/less-i-know-demo-release-058-stereo.xex) | Documented full run from AVG on Atari 1088 Rambo and immutable loader reference |
 
 The user also reported successful machine playback during later prerelease work.
