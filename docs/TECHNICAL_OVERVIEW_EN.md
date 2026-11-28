@@ -3,10 +3,12 @@
 ## Target and release state
 
 This is a stereo Atari XL/XE demo for a PAL machine with a 1 MB expansion and
-two POKEY chips. The latest approved release is stereo 133 / v390. The current
-source tree is ahead of prerelease 186. Release 058 / v330 is the documented
-AVG / Atari 1088 Rambo reference. See [Project Status](PLAN_STATUS.md) for the
-current regression baseline and the evidence for each build.
+two POKEY chips. The latest approved numbered release is stereo 133 / v390.
+Prerelease 187 is the latest numbered test build. The final graphics
+baseline adds revised Atari Arena framing, four 160 × 64 eye
+frames and reclaimed ribbon storage. Release 058 / v330 is the documented
+full-run AVG reference on Atari 1088 Rambo. See [Project Status](PLAN_STATUS.md)
+for the baseline and the evidence for each build.
 
 The music uses the original v035 player and a tracker arrangement. Its clock
 advances four evenly spaced update ticks per PAL frame. Visual scene changes
@@ -30,8 +32,9 @@ physical playback or raster timing.
   change palettes without advancing the music clock.
 
 The 192-scanline picture uses the standard 160-color-clock playfield.
-ANTIC reuses each source row three times for the 80 × 64 GTIA title and
-160 × 64 story bitmaps, and twice for the 160 × 96 tunnels and mosaics.
+ANTIC reuses each source row three times for the 80 × 64 GTIA title,
+160 × 64 story bitmaps and the 160 × 64 eye close-up. It reuses each row
+twice for the 160 × 96 tunnels and the other montage bitmaps.
 Water and terminal rows extend below the picture into the vertical overscan
 area. Repeating a row changes the displayed pixel height. The physical
 aspect ratio also depends on the display's scaling.
@@ -45,7 +48,7 @@ aspect ratio also depends on the display's scaling.
 | Practice and basketball | Bitmap poses, PMG basketball, satellites and impact effects |
 | Ribbon dance | Banked base compositions and in-between poses. The single dancer in profile uses double-buffered PMG ribbons and sparks that advance independently every PAL frame. |
 | Trevor | Bitmap poses, PMG impact words and bubbles, protected ball effects |
-| Post-Trevor montage | Banked banana mosaic, tunnel images and eye frames selected by a music-tick director |
+| Post-Trevor montage | Banked banana and tunnel bitmaps and four 160 × 64 eye frames selected by a music-tick director |
 | Main-act terminal | Four scrolling one-bit ANTIC C rows below the picture, with eased ink transitions and double-buffered bitmap rows |
 | Credits and greetings | Four scrolling ANTIC 4 rows below the boy's portrait, with animated rainbow DLI effects and a shoe patch timed to alternate kicks |
 | Final shot | Bitmap portrait with orbiting PMG stars/notes, followed by ending cards with text fades |
@@ -70,9 +73,10 @@ the rows and columns occupied by the dancer.
 Raw `visual-prototype-*.xex` files do not carry the hardware-confirmed AVG
 loading protocol. Package hardware candidates with `tools/build_hardware_xex.py`
 or `make hardware`. That path uses stereo release 058 as an immutable loader
-reference and release 122 with its opening kick muted as the default hardware dev music. Preserve the loading
-screen, 66 INIT wrappers, 64 bank staging clears, deferred low-memory restore
-and final `$4800` bootstrap. See
+reference and release 122 with its opening kick muted as the default hardware
+development music. Preserve the loading screen, 66 INIT wrappers, 64 bank
+staging clears, deferred low-memory restore and the prerelease 187 RUNAD
+handoff to the `$4800` bootstrap. See
 [`HARDWARE_LOADER_CONTRACT.md`](HARDWARE_LOADER_CONTRACT.md).
 
 ## Verification limits

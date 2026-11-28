@@ -4,10 +4,11 @@ Reviewed 2026-11-28 against the development source and build artifacts.
 
 ## Final polish
 
-The approved starting point for the graphics pass is the development build
-listed below. Start the artwork edits on `feature/graphics-polish`. Refine
-silhouettes and edges, shading, palette consistency, and details that remain
-legible on the Atari. Retain the approved poses, keyframes, character
+The approved starting point for the graphics pass is source commit
+`ce13d64` and the development build listed below. Start the artwork edits
+on `feature/graphics-polish`. Refine silhouettes and edges, shading, palette
+consistency, and details that remain legible on the Atari.
+Retain the approved poses, keyframes, character
 proportions, shot framing and timing. Keep the existing native bitmap
 dimensions, scanline repetition and palette-index format for each shot.
 The scene sequencing, soundtrack, terminal and loader are outside this pass.
@@ -177,11 +178,12 @@ full-suite run on build
 `caf644bade27a064f79f09bdfb835535b1a4d8471711f3ff856670697b2f7710`
 reported 207 passes and the same 23 failures as prerelease 186.
 
-### PMG cadence in the current build
+### Earlier PMG cadence measurements
 
-Atari800 sampled active sprite masks and horizontal positions once per PAL
-frame. A change can come from a moving player or missile. Counts use pairs
-of consecutive frames with PMG DMA and GTIA graphics enabled.
+These Atari800 measurements predate the final graphics baseline. The trace
+sampled active sprite masks and horizontal positions once per PAL frame.
+A change can come from a moving player or missile. Counts use pairs of
+consecutive frames with PMG DMA and GTIA graphics enabled.
 
 | Effect | Sampled player ticks | Frames with changed sprite data |
 |---|---:|---:|
@@ -210,9 +212,8 @@ changed almost every frame during the sampled passages.
 
 ## Earlier regression baseline
 
-Use source commit `a0278f2` and its build products for regression comparisons.
-This baseline is ahead of numbered prerelease 183. Preserve its look and
-timing when making unrelated changes.
+Source commit `a0278f2` was the comparison baseline after numbered
+prerelease 183. The build products below identify that snapshot.
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
@@ -273,7 +274,7 @@ configuration. Releases 059 and 060 failed on hardware.
 
 ### Prerelease validation history
 
-Prerelease 187 includes the current opening, title reflection, caption timing,
+Prerelease 187 includes the opening, title reflection, caption timing,
 profile ribbons, banana playback and ending changes. Its main-act terminal uses
 1,120 bytes in RAM under ROM for the double-buffered text rows. The build JSON
 reports 64 allocated banks, 295 shared scanline rows and 2,425 bytes of main

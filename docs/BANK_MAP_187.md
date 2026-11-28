@@ -93,10 +93,9 @@ to bitmaps, padding or runtime scratch.
 
 ## Unused ribbon payloads
 
-The current selector uses midpoint frames during the front solo and never
-selects frames 51–54 during the dance. Their compressed streams are still
-present beside live inbetweens. The ranges below give the exact address of
-each stream.
+In prerelease 187, the selector uses midpoint frames during the front solo.
+Frames 51–54 are unused, and their compressed streams occupy the following
+ranges beside live inbetweens.
 
 | Slot | Frame | Live compressed frame | Reclaimable range | Bytes |
 |---:|---:|---:|---|---:|

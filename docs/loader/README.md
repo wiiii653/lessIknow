@@ -4,7 +4,8 @@ Read the current [hardware loader contract](../HARDWARE_LOADER_CONTRACT.md)
 before using any historical commands in this folder. `make hardware` builds
 the replaceable AVG package `build/hardware-dev.xex`. The [project README](../../README.md)
 describes the stereo build. The current package uses the full-rate star,
-the updated loader credit and a bounded blanking wait for wrapper refreshes.
+the updated loader credit, a bounded blanking wait for wrapper refreshes
+and the prerelease 187 RUNAD handoff to the `$4800` bootstrap.
 See the [loader text](../terminal_opening.md) and
 [current development build](../PLAN_STATUS.md#current-development-build).
 

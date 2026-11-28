@@ -43,6 +43,12 @@ have not yet been verified in a full hardware run.
 | 51,232–51,979 | 4:17–4:21 | Final shot, orbiting sprites and fade |
 | 51,980 onward | 4:21–5:00 | Final card and orbit; music continues to five minutes |
 
+At the Atari Arena, the girl passes in the foreground at tick 4,488.
+The boy whistles as she walks away in two shots starting at ticks 4,862
+and 5,236. She reaches the doorway at tick 5,610. The approved graphics
+baseline lowers her in both walking shots and preserves these cue ticks.
+The generated build JSON lists the exact cuts in `school_phases`.
+
 The [main-act terminal](TERMINAL_MAIN_ACTS_IMPLEMENTATION.md) scrolls a
 continuous log starting at the Atari Arena. Its typing follows the individual shots
 and action cues. The final palette takes over at tick
