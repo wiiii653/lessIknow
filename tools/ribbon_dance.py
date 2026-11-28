@@ -152,6 +152,7 @@ def actor(canvas, pose, center, baseline, scale, mirror=False,side=False,mask=No
     data,outside,w,h=sprite(pose,side,mid=mid)
     sx,sy=scale*1.5,scale
     points={}
+    warm_shadows = []
     for y in range(64):
         oy=round((y-baseline)/sy+402)
         if not 0<=oy<h: continue
@@ -165,6 +166,10 @@ def actor(canvas, pose, center, baseline, scale, mirror=False,side=False,mask=No
             elif b>r*1.15 or g>r*1.15: ink=2
             else:ink=3
             points[x,y]=ink
+            # The reference uses amber for hair shadows and terracotta under
+            # limbs. Keep the light ink for the face and the top of the curl.
+            if side and ink == 3 and r > g > b and 60 < g < 150 and r - b > 75:
+                warm_shadows.append((x, y))
     # A black keyline keeps legs and skirt distinct from the floor/wall.
     for x,y in points:
         for dx,dy in ((-1,0),(1,0),(0,-1),(0,1)):
@@ -188,6 +193,9 @@ def actor(canvas, pose, center, baseline, scale, mirror=False,side=False,mask=No
                   if ink==3 and abs(x-hx)<=4 and abs(y-hy)<=4]
             if not skin:raise ValueError(f'hand missing skin: pose={pose} mid={mid} at {(hx,hy)}')
             _,x,y=min(skin);hands[i]=(x,y)
+    for x, y in warm_shadows:
+        if (x, y) not in hands:
+            canvas[y*160+x] = 1
     return hands
 
 
@@ -214,16 +222,34 @@ def gym(close=False):
 
 def side_gym(phase):
     """Side tracking shot: the wall moves LEFT as she backsteps RIGHT."""
-    p=bytearray(160*64)
+    p = bytearray(160 * 64)
     for y in range(64):
         for x in range(160):
-            u=(x+phase*4)%64
-            if y<42:
-                if (u in (2,3,27,28,51,52) and 4<=y<=35) or (y in (4,19,35) and 2<=u<=52):p[y*160+x]=2
-                if y in (38,39):p[y*160+x]=1
-                if 22<=y<=32 and u in (57,58):p[y*160+x]=1
+            u = (x + phase * 4) % 64
+            ink = 0
+            if y < 42:
+                # Tall clerestory windows with a band of late light. The
+                # lintel and sill cross behind the dancer at different heights.
+                if 3 <= u <= 52 and 4 <= y <= 32:
+                    ink = 1
+                    if 7 <= u <= 49 and 6 <= y <= 29:
+                        ink = 2 if 17 <= u + y // 2 <= 25 else 0
+                    if u in (19, 36) or y == 16:
+                        ink = 1
+                if 2 <= u <= 54 and y == 33:
+                    ink = 2
+                if y in (38, 40) or (54 <= u <= 56 and 6 <= y <= 37):
+                    ink = 1
             else:
-                if y in (44,54,62) or (x+phase*2)%16==0:p[y*160+x]=2
+                # Staggered joints follow the nearer plane at half wall speed.
+                board = (x + phase * 2) % 32
+                if y in (43, 49, 57):
+                    ink = 1
+                if y in (44, 50, 58) and 4 <= board <= 13:
+                    ink = 2
+                if (board + (12 if y < 49 or y >= 57 else 0)) % 32 == 0:
+                    ink = 1
+            p[y * 160 + x] = ink
     return p
 
 
