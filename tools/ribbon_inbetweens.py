@@ -51,7 +51,7 @@ def artwork(index):
         hero=d.actor(p,pose,80,61,.125,mid=sheet)
         hands=[hero[0],hero[1],left[0],right[1]]
     elif pair<10:
-        hero=d.actor(p,pose,80,67,.16,mid=sheet)
+        hero=d.actor(p,pose,80,67,.16,mid=sheet,solo=True)
         hands=[hero[0],hero[1],hero[0],hero[1]]
     else:
         left=d.actor(p,pose,42,61,.10,mid=sheet)

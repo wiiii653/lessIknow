@@ -147,7 +147,7 @@ def sprite(pose,side=False,overhead=False,mid=False):
     return rgb,outside,w,h
 
 
-def actor(canvas, pose, center, baseline, scale, mirror=False,side=False,mask=None,mid=False):
+def actor(canvas, pose, center, baseline, scale, mirror=False,side=False,mask=None,mid=False,solo=False):
     """Sample the fixed-scale source sheet, preserving black facial details."""
     data,outside,w,h=sprite(pose,side,mid=mid)
     sx,sy=scale*1.5,scale
@@ -168,7 +168,7 @@ def actor(canvas, pose, center, baseline, scale, mirror=False,side=False,mask=No
             points[x,y]=ink
             # The reference uses amber for hair shadows and terracotta under
             # limbs. Keep the light ink for the face and the top of the curl.
-            if side and ink == 3 and r > g > b and 60 < g < 150 and r - b > 75:
+            if (side or solo) and ink == 3 and r > g > b and 60 < g < 150 and r - b > 75:
                 warm_shadows.append((x, y))
     # A black keyline keeps legs and skirt distinct from the floor/wall.
     for x,y in points:
@@ -206,6 +206,26 @@ def gym(close=False):
         for i in range(n+1):
             x=round(x0+(x1-x0)*i/n);y=round(y0+(y1-y0)*i/n)
             if 0<=x<160 and 0<=y<64:p[y*160+x]=c
+    if close:
+        # The solo looks toward the same high windows as the profile shot.
+        # Leave the central bay in shadow to separate the face and ribbon.
+        for y in range(4, 35):
+            for x in range(3, 47):
+                ink = 1
+                if 6 <= x <= 43 and 6 <= y <= 30:
+                    ink = 2 if 13 <= x + y // 2 < 21 else 0
+                if x == 23 or y == 17:
+                    ink = 1
+                p[y*160+x] = p[y*160+159-x] = ink
+        for left in (2, 112):
+            line(left,35,left+45,35,2)
+        line(0,40,159,40,1)
+        for y in (44, 50, 59):
+            line(0,y,159,y,1)
+        for x in range(8, 160, 32):
+            line(x,45,x,49,1)
+            line(x+12,51,x+12,58,1)
+        return p
     for x in (4,32,128,156):
         line(x,2,x,39,2)
     for y in (4,19,35):
@@ -302,7 +322,7 @@ def artwork(frame):
         hands=actor(p,pose,99,61,.125,side=True)
         left=hands[0]
         return bytes(p),[left,(left[0]-20,left[1]+8),(left[0]-40,left[1]),hands[1]]
-    p=bytearray(160*64) if frame==12 else gym(frame in range(4,8));anchors=[]
+    p=bytearray(160*64) if frame==12 else gym(frame in (4, 5, 6, 7, 34));anchors=[]
     if frame<4 or frame in (32,33):
         pose={0:0,1:1,2:2,3:3,32:4,33:5}[frame]
         left=actor(p,pose,32,57,.09)
@@ -311,7 +331,7 @@ def artwork(frame):
         anchors=[hero[0],hero[1],left[0],right[1]]
     elif frame<8 or frame==34:
         pose=(0,4,3,2)[frame-4] if frame<8 else 1
-        hero=actor(p,pose,80,67,.16)
+        hero=actor(p,pose,80,67,.16,solo=True)
         anchors=[hero[0],hero[1],hero[0],hero[1]]
     else:
         # The third shot shows the bases, a shared crouch, then the flyer.
