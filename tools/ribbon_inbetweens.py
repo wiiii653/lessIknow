@@ -66,7 +66,7 @@ def packed(index):
     return bytes(sum(p[i+k]<<(6-2*k) for k in range(4)) for i in range(0,len(p),4))
 
 
-def compress(data):
+def compress(data, *, min_match=8, max_literal=128):
     """Literal runs 128..255; matches 1..127 (length+2), LE distance; 0 end."""
     out=bytearray();literal=bytearray();seen={};i=0
     def flush():
@@ -80,11 +80,11 @@ def compress(data):
             if count==129:break
         # Tiny matches cost more CPU than a few extra literal bytes. Prefer
         # long runs: the half-step deadline matters more than minimum size.
-        if length>=8:
+        if length >= min_match:
             flush();out.extend((length-2,(i-pos)&255,(i-pos)>>8));end=i+length
         else:
             literal.append(data[i]);end=i+1
-            if len(literal)==128:flush()
+            if len(literal) == max_literal:flush()
         while i<end:
             seen.setdefault(data[i:i+3],[]).append(i);i+=1
     flush();out.append(0)
@@ -108,7 +108,16 @@ def decompress(data):
 def payloads(*, include_archived=False):
     result=[];region=0;address=0x4600
     for index in range(len(PAIRS)):
-        data=compress(packed(index));assert decompress(data)==packed(index)
+        # Codec choices affect when the foreground returns to the ribbon
+        # updater. The two transitions through solo pose 34 need shorter
+        # literal runs to reproduce its measured PAL publication cadence.
+        if 34 in PAIRS[index]:
+            data = compress(packed(index), min_match=11, max_literal=16)
+        elif 6 <= index < 10:
+            data = compress(packed(index), min_match=10)
+        else:
+            data = compress(packed(index))
+        assert decompress(data) == packed(index)
         if index<7:
             if address+len(data)>0x5e00 and region==0:region=1;address=0x6000
             assert address+len(data)<=(0x5e00 if region==0 else 0x7800)
