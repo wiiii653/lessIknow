@@ -15,19 +15,9 @@ LEFT, TOP, WIDTH = 112, 33, 24
 PORTRAIT = 0x9000
 MUSIC_NEXT_TICK = 0x24A7
 
-# The lifted shoe, traced from the reference on the portrait's native grid.
-LIFTED = (
-    '333332000000000000000200',
-    '033333020020020000200200',
-    '003330222202222222220000',
-    '022330222202202220211011',
-    '022102222220222222211000',
-    '022222202202220001100000',
-    '002222022200001111000000',
-    '002222200011111000000000',
-    '011001111100000000000000',
-    '000110000000000000200000',
-)
+# Keep the generated foot within the original ten-row native patch.
+from credits_illustration import lifted_rows
+LIFTED = lifted_rows()
 ROW_BYTES = WIDTH // 4
 PATCH_BYTES = ROW_BYTES * len(LIFTED)
 # The four-bar break has two kicks per bar. The first attack precedes the

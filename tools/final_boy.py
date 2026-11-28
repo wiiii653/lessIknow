@@ -1,8 +1,6 @@
 """Final shot: defeated boy, alternating orbiting stars/melody, black ending."""
 import math
-from collections import deque
 from functools import lru_cache
-from pathlib import Path
 from build_sequence import Code
 from engine_effects import PMBASE_SHADOW, cached_display_list
 from music_timing import tick_at_bar
@@ -40,78 +38,8 @@ HEAD_X,HEAD_Y=34,74
 
 @lru_cache(maxsize=1)
 def artwork():
-    rgb=Path('build/boy-floor-v145.rgb').read_bytes()
-    assert len(rgb)==144*56*3
-    black=bytearray(max(rgb[i:i+3])<45 for i in range(0,len(rgb),3))
-    outside=bytearray(144*56);queue=deque()
-    for pos in list(range(144))+list(range(55*144,56*144))+[y*144 for y in range(56)]+[y*144+143 for y in range(56)]:
-        if black[pos] and not outside[pos]:outside[pos]=1;queue.append(pos)
-    while queue:
-        pos=queue.popleft();y,x=divmod(pos,144)
-        for xx,yy in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
-            if 0<=xx<144 and 0<=yy<56:
-                n=yy*144+xx
-                if black[n] and not outside[n]:outside[n]=1;queue.append(n)
-    p = bytearray(160*64)
-    # Varnished court boards. Stagger the short end joints and break the
-    # reflected light into long slivers. Keep the raised shoe's original
-    # floor course through its whole board, including the visible seam.
-    for y in range(9, 64):
-        for x in range(160):
-            board = (x + y//3) % 48
-            course = y//12
-            if course % 2:
-                board = (board+24) % 48
-            ink = 0
-            if y == 60:
-                ink = 2
-            elif y % 12 == 0:
-                ink = 1 if board < 12 else 2
-            elif board == 0:
-                ink = 2
-            elif y % 12 == 2 and 4 <= board < 16:
-                ink = 2
-            if 30 <= y < 48 and x + y//3 >= 120:
-                ink = 2 if (x + y//3) % 24 == 0 else int(y % 12 == 0)
-            p[y*160+x] = ink
-    points={}
-    for y in range(56):
-        for x in range(144):
-            if outside[y*144+x]:continue
-            i=(y*144+x)*3;r,g,b=rgb[i:i+3]
-            ink=0 if max(r,g,b)<45 else 1 if r>g*1.15 and b>g*1.15 else 2 if b>r*1.15 or g>r*1.15 else 3
-            points[x+8,y+6]=ink
-    # The body interrupts the reflected seams. Offset the shadow toward the
-    # bottom of the court, with the raised-foot patch retaining its own floor.
-    for x,y in points:
-        xx, yy = x+3, y+2
-        if xx < 160 and yy < 64 and not (credits_foot.LEFT <= xx < credits_foot.LEFT+credits_foot.WIDTH
-                                         and credits_foot.TOP <= yy < credits_foot.TOP+len(credits_foot.LIFTED)):
-            p[yy*160+xx] = 0
-    for x,y in points:
-        for dx,dy in ((-1,0),(1,0),(0,-1),(0,1)):
-            xx,yy=x+dx,y+dy
-            if 0<=xx<160 and 0<=yy<64 and (xx,yy) not in points:p[yy*160+xx]=0
-    for (x,y),ink in points.items():p[y*160+x]=ink
-    # A native-grid trace from the floor drawing restores the arena boy's
-    # fringe and heavy brows. Two finer, slanted lids keep his eyes closed.
-    # The first row is y=21, the first column x=25. Dots retain source ink.
-    # The black pair on row 24 closes a floor seam showing through his hair.
-    face = (
-        '.....0...........',
-        '...000....30.....',
-        '....0.....0.11...',
-        '00...............',
-        '....0...0.0..3...',
-        '....0.00....300..',
-        '........3...0....',
-        '.........3.......',
-    )
-    for y, row in enumerate(face, 21):
-        for x, ink in enumerate(row, 25):
-            if ink != '.':
-                p[y*160+x] = int(ink)
-    return bytes(p)
+    from credits_illustration import portrait
+    return portrait().tobytes()
 
 
 def packed():
