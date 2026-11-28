@@ -9,6 +9,11 @@ eight-pose sheet supplied the animation guide.
 tools/hero_illustration.py converts the RGBA atlas and RGB plates into four
 indexed inks. It fits each actor to the existing stage coordinates, uses one
 shared court, and limits dribble updates to the original 44 × 28 rectangle.
+Prerelease 193 registers the low-palm arm three clocks left at its shoulder.
+Each variant contributes only the connected arm below native row 22. The
+rest of the figure, including the knee inside the copied rectangle, comes
+from pose zero. This corrects the body shifts caused by fitting each full
+silhouette and copying its entire rectangle.
 Hair and outlines retain opaque black. The fracture atlas supplies crack
 coverage inside the stationary board. Its frame and net come from the common
 court, and the player is composited afterward.

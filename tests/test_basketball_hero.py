@@ -104,6 +104,24 @@ class HeroTests(unittest.TestCase):
                     self.assertTrue(DRIBBLE_Y <= offset//40 < DRIBBLE_Y+DRIBBLE_HEIGHT)
                     self.assertTrue(DRIBBLE_X//4 <= offset%40 < (DRIBBLE_X+DRIBBLE_WIDTH)//4)
 
+    def test_dribble_arm_stays_attached_to_the_fixed_shoulder_and_knee(self):
+        art = frames()
+        # These body landmarks lie INSIDE the runtime arm-copy rectangle.
+        # A patch-boundary-only check misses independently scaled body parts.
+        fixed_regions = ((64,16,77,23), (64,23,67,30),
+                         (64,30,75,44), (64,32,76,44))
+        for pose in (1,6,7):
+            for left,top,right,bottom in fixed_regions:
+                for y in range(top,bottom):
+                    for x in range(left,right):
+                        self.assertEqual(art[pose][y*160+x], art[0][y*160+x],
+                                         (pose,x,y))
+            # The moving forearm has a broad skin connection to the fixed
+            # upper arm across its first animated scanline.
+            joined = sum(art[pose][22*160+x] == art[pose][23*160+x] == 3
+                         for x in range(67,76))
+            self.assertGreaterEqual(joined, 3, pose)
+
     def test_four_distinct_arm_poses_follow_ball_phase(self):
         phases = ((0,0),(12,1),(24,6),(40,7))
         hand_rows = []

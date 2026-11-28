@@ -111,7 +111,7 @@ v035 music updates per PAL frame. [Bank map](BANK_MAP_187.md)
    repeating tunnels, bananas, eyes and closing art. Review one whole animation
    cycle and every distinct reuse with captions, palette changes and PMG active.
 4. **Integrate and verify.** Run `make all` and `make check` with the project's
-   virtual-environment Python. Compare against the current 233-pass baseline,
+   virtual-environment Python. Compare against the 234-pass prerelease 193 baseline,
    inspect the build JSON and run the full Atari800 stereo POKEY comparison
    with the saved baseline hardware XEX. Keep the existing loader contract for
    a hardware candidate. Record exact XEX hash, video standard, model, memory,

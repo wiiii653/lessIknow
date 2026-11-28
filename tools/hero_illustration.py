@@ -1,4 +1,5 @@
 """Convert the approved illustrated hero to the existing ANTIC E frame layout."""
+from collections import deque
 from functools import lru_cache
 from pathlib import Path
 
@@ -49,16 +50,52 @@ def court():
     return indexed(Image.open(SOURCE / 'court.png').resize((160, 56), Image.Resampling.BOX))
 
 
+@lru_cache(maxsize=4)
+def dribble_arm(pose):
+    """Keep only the connected moving arm, registered at the fixed shoulder."""
+    actor = actors()[pose]
+    if pose == 6:
+        # The low-palm drawing's shoulder is three clocks right of the base
+        # shoulder after silhouette fitting. Align the shared shoulder joint.
+        registered = Image.new('RGBA', actor.size)
+        registered.paste(actor, (-3, 0))
+        actor = registered
+    alpha = actor.getchannel('A')
+    # The diagonal follows the gap between the arm and the fixed jersey/knee.
+    # Rows above 23 stay in the base portrait, including the shoulder joint.
+    candidates = {(x, y) for y in range(23, ARM[3])
+                  for x in range(min(77, 67+y-23), ARM[2])
+                  if alpha.getpixel((x, y))}
+    root = min(candidates, key=lambda p: (p[0]-70)**2 + (p[1]-23)**2)
+    connected = {root}
+    queue = deque([root])
+    while queue:
+        x, y = queue.popleft()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                point = (x+dx, y+dy)
+                if point in candidates and point not in connected:
+                    connected.add(point)
+                    queue.append(point)
+    # Disconnected fragments at the knee belong to the fixed body.
+    mask = Image.new('L', actor.size)
+    for point in connected:
+        mask.putpixel(point, 255)
+    return indexed(actor), mask
+
+
 @lru_cache(maxsize=8)
 def frame(pose):
-    background = court()
-    composite = background.copy()
-    actor = actors()[pose]
-    composite.paste(indexed(actor), (0, 0), actor.getchannel('A'))
     if pose in (1, 6, 7):
         stable = frame(0).copy()
-        stable.paste(composite.crop(ARM), ARM[:2])
+        _, old_arm = dribble_arm(0)
+        arm, mask = dribble_arm(pose)
+        stable.paste(court(), (0, 0), old_arm)
+        stable.paste(arm, (0, 0), mask)
         return stable
+    composite = court().copy()
+    actor = actors()[pose]
+    composite.paste(indexed(actor), (0, 0), actor.getchannel('A'))
     return composite
 
 
