@@ -91,7 +91,12 @@ def pixels(frame,variant=0):
                     ripple=math.sin(math.log(max(3,radius))*9-2*tunnel_phase+math.sin(theta*3))
                     if radius<5:color=0
                     elif abs(wave)<0.09:color=0
-                    elif ripple>0.92:color=3
+                    # Light grazes the lip of each winding blade. The glint
+                    # narrows into the distance and vanishes before the hole.
+                    elif radius > 12 and 0.10 < wave < 0.42 + 0.22*ripple:
+                        color = 3
+                    elif wave > 0.72 and ripple > 0.93 and radius > 18:
+                        color = 3
                     else:color=1 if wave>0 else 2
                 else:
                     # Warped liquid folds: continuous contours instead of
