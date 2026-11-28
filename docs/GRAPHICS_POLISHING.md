@@ -35,7 +35,7 @@ bring the current integration branch into the scene and the scene into the shot.
 | `tunnels` | 11,967–14,958 | `spiral`, `organic` | Own both shared tunnel textures. Check contours through rotation and the opaque hole through every reversal. |
 | `front-dance` | 14,959–20,941 | `trio`, `solo`, `lift` | Keep the three silhouettes distinct, test the solo at half-beat cadence, then check hands and overlaps through the returning trio and lift. |
 | `pre-dunk-tunnel` | 20,942–21,689 | — | Review the shared tunnel at the cut to the arena. Integrate any texture correction through the tunnels scene. |
-| `basketball-hero` | 21,690–23,933 | `dribble`, `dunk` | Clean figure/background leaks while preserving shoe contact, ball path and the existing backboard fracture patches. |
+| `basketball-hero` | 21,690–23,933 | `dribble`, `dunk` | Preserve shoe contact and ball path. Use the shared boy profile for every pose and keep the three glass stages inside the existing 48 × 24 update area. [PAL comparison](../art-review/prerelease-190/hero-comparison.png) |
 | `trevor` | 23,934–29,655 | `entrance`, `impact` | Read the face on entrance and the fist/ball separation at 26,925. Check impact words and bubbles over all affected poses. |
 | `montage` | 29,656–41,803 | `banana-bunch`, `peeled-banana`, `eyes` | Keep fruit clusters readable through rotation. Compare all four eye phases at 39,379–40,126. Review both cuts around the glance and the recurring shared tunnels against the director sequence. |
 | `credits` | 41,804–51,231 | — | The black preparation interval ends at 41,875. Review the portrait and shoe landing on alternate kicks with the credits visible. |
@@ -111,7 +111,7 @@ v035 music updates per PAL frame. [Bank map](BANK_MAP_187.md)
    repeating tunnels, bananas, eyes and closing art. Review one whole animation
    cycle and every distinct reuse with captions, palette changes and PMG active.
 4. **Integrate and verify.** Run `make all` and `make check` with the project's
-   virtual-environment Python. Compare against the current 233-pass baseline,
+   virtual-environment Python. Compare against the 234-pass prerelease 190 baseline,
    inspect the build JSON and run the full Atari800 stereo POKEY comparison
    with the saved baseline hardware XEX. Keep the existing loader contract for
    a hardware candidate. Record exact XEX hash, video standard, model, memory,
