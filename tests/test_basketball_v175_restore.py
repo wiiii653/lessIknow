@@ -6,7 +6,7 @@ import test_sequence as s
 from extract_music import segments
 from scene_memory import RuntimeMemory
 from basketball_hero import START,DUNK,END,DATA,packed,ORBIT_DATA,helper,ENTRY,reference_art,unpack,scene_frame,DRIBBLE_PATCH_BYTES,DRIBBLE_WIDTH,DRIBBLE_X,DRIBBLE_Y
-from basketball_hero import align_crouch, cleaned_art
+from basketball_hero import align_crouch
 from hero_mask_cleanup import NEGATIVE_SPACE, SHOULDER_SPACE, KNEE_SKIN, SURFACE_REPAIRS, clean
 from arena_art import background
 
@@ -29,7 +29,7 @@ class BasketballV175RestoreTests(unittest.TestCase):
                if (a,b)==(0x8000,0xbfff)]
         old=banks[15]
         self.assertEqual(reference_art(),old[DATA-ENTRY:DATA-ENTRY+len(packed())])
-        repaired=cleaned_art();original=reference_art();plate=background(interior=True);total=0
+        repaired=packed();original=reference_art();plate=background(interior=True);total=0
         for pose in range(5):
             a=unpack(original[pose*2240:(pose+1)*2240]);b=unpack(repaired[pose*2240:(pose+1)*2240])
             if pose==1:
@@ -94,7 +94,7 @@ class BasketballV175RestoreTests(unittest.TestCase):
             self.assertEqual(current.memory[0x83ec],archived.memory[0x83ec],tick)
             self.assertEqual(current.memory[0x83e5],archived.memory[0x83e5],tick)
             actual=current.memory[0xd000:0xd01e];reference=archived.memory[0xd000:0xd01e]
-            self.assertEqual(actual[0x16:0x19],[0x64,0x9a,0x2c],tick)
+            self.assertEqual(actual[0x16:0x19],[0x38,0x68,0x2a],tick)
             # The active effect checks cover the reauthored satellite and glass HPOS.
             for start,end in ((0,4),(8,0x16),(0x19,0x1e)):
                 self.assertEqual(actual[start:end],reference[start:end],tick)

@@ -61,7 +61,7 @@ PAL_SCHOOL = gtia([0x00, 0x38, 0x88, 0x2c])
 PAL_GYM = gtia([0x00, 0x38, 0x68, 0x2a])
 PAL_RIBBON = gtia([0x00, 0x38, 0x4a, 0x2c])
 PAL_TREVOR = [tuple(color) for color in trevor_awakens.COLORS]
-PAL_HERO = gtia(basketball_hero.PALETTE)
+PAL_HERO = gtia([0x00, 0x38, 0x68, 0x2a])
 PAL_FINAL = gtia([0x00, 0x0e, 0x9a, 0x2c])
 PAL_BANANA = gtia([0x00, 0x1a, 0x4a, 0xee])
 PAL_TUNNEL = gtia([0x00, 0x1a, 0x4a, 0x0e])
@@ -87,7 +87,7 @@ PALETTE_NOTES = {
     'gym-4': 'COLBK $00, COLPF0 $38, COLPF1 $68, COLPF2 $2A',
     'ribbon-4': 'base ribbon palette; the scene streams a rainbow palette at runtime',
     'trevor-4': 'quantisation colours from tools/trevor_awakens.py',
-    'hero-4': 'COLBK $00, COLPF0 $64, COLPF1 $9A, COLPF2 $2C',
+    'hero-4': 'COLBK $00, COLPF0 $38, COLPF1 $68, COLPF2 $2A',
     'final-4': 'COLBK $00, COLPF0 $0E, COLPF1 $9A, COLPF2 $2C',
     'banana-4': 'representative banana pulse; hue pairs follow the music',
     'eyes-4': 'Fixed portrait inks for skin, shadow and blonde highlights',
@@ -646,12 +646,12 @@ class Dump:
 
         self.add(Asset(
             f'{gid}/arena', 'arena-exterior', 200, 64, 2,
-            arena_art.background(False), 'gym-4', 'tools/arena_art.py:background()',
+            arena_art.background(False), 'hero-4', 'tools/arena_art.py:background()',
             'zewnętrze Atari Arena, panorama 200 px', None, None,
             '2bpp, 4 px/byte', False))
         self.add(Asset(
             f'{gid}/arena', 'arena-interior', 160, 56, 2,
-            arena_art.background(True), 'gym-4', 'tools/arena_art.py:background()',
+            arena_art.background(True), 'hero-4', 'tools/arena_art.py:background()',
             'wnętrze areny z trybuną', None, None,
             '2bpp, 4 px/byte', False))
 
