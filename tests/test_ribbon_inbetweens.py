@@ -34,6 +34,7 @@ class RibbonInbetweenTests(unittest.TestCase):
         self.assertIsNone(mid.step_midpoint(31));self.assertIsNone(mid.step_midpoint(63))
 
     def test_all_fourteen_new_frames_decode_and_have_new_body_and_hand_shapes(self):
+        self.assertEqual(len(mid.payloads()), 14)
         for index,(a,b) in enumerate(mid.PAIRS):
             pixels,hands=mid.artwork(index)
             self.assertNotEqual(pixels,d.artwork(a)[0])
@@ -42,11 +43,6 @@ class RibbonInbetweenTests(unittest.TestCase):
             encoded=mid.payloads()[index][2]
             self.assertEqual(mid.decompress(encoded),mid.packed(index))
         self.assertEqual(len(set(mid.POSES)),9)
-        for index in range(14,18):
-            bank,source,encoded=mid.payloads()[index]
-            self.assertEqual(bank,32+index-14)
-            self.assertEqual(source,mid.payloads()[index-7][1]+len(mid.payloads()[index-7][2]))
-            self.assertEqual(mid.decompress(encoded),mid.packed(index))
         self.assertLess(sum(len(data) for bank,source,data in mid.payloads()),22000)
 
     def test_live_solo_midpoints_decode_from_banks_with_the_decoder_installed(self):

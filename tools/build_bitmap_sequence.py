@@ -21,6 +21,7 @@ from school_story import (story_frames, SCHOOL_PHASES, girl_front_pixels,
                           SCHOOL_PORTRAIT_END)
 from school_portrait_bank import loader as school_bank_loader, BANK_VALUE, bank_value
 import mosaic
+import girl_eyes
 from outro_text import PREP_START as CREDITS_PREP_START, COLOR_FONT_LOAD, color_font_loader, install_color_font
 import ribbon_dance
 import ribbon_inbetweens
@@ -86,7 +87,8 @@ def bank_manifest():
         (15, 16, 'Basketball hero'),
         (16, 17, 'Trevor entrance, montage director and ribbon selector'),
         (17, 25, 'Banana bunch frames'),
-        (25, 33, 'Tunnel and eyes frames'),
+        (25, 32, 'Tunnel frames'),
+        (32, 33, 'Eyes portrait frames and triple-row mosaic renderer'),
         (33, 38, 'School panorama, star phases and title masks'),
         (38, 54, 'Trevor poses, ribbon assets, title masks and final portrait'),
         (54, 55, 'Title plasma, reflection and fireworks'),
@@ -122,7 +124,7 @@ def bank_manifest():
     copy_end = copy_start + len(banana_variants.raw_copy())
     for slots, end in (
         (range(17, 25), banana_variants.ENTRY + len(banana_variants.raw_helper())),
-        (range(25, 33), mosaic.ENTRY + len(mosaic.helper())),
+        (range(25, 32), mosaic.ENTRY + len(mosaic.helper())),
         (range(55, 63), banana_variants.ENTRY + len(banana_variants.raw_helper(peeled=True))),
     ):
         for slot in slots:
@@ -135,6 +137,16 @@ def bank_manifest():
                 banks[slot]['verified_free_ranges'] = [[lo, hi] for lo, hi in gaps if lo < hi]
             else:
                 banks[slot]['verified_free_ranges'] = [[end, 0x8000]]
+    eye_bank = banks[14 + girl_eyes.BANK_INDEX]
+    eye_data_end = 0x4000 + girl_eyes.FRAME_COUNT*girl_eyes.FRAME_BYTES
+    eye_code_end = mosaic.ENTRY + len(mosaic.helper(eye_shot=True))
+    eye_bank['verified_free_ranges'] = [[eye_data_end, mosaic.ENTRY], [eye_code_end, 0x8000]]
+    # Slots 46–49 hold one live stream each and have no title mask pages.
+    for index, address, data in ribbon_inbetweens.payloads():
+        if 32 <= index <= 35:
+            banks[14+index]['verified_free_ranges'] = [
+                [address+len(data), ribbon_inbetweens.TREVOR_STREAM_END],
+            ]
     return banks
 
 
@@ -1074,8 +1086,9 @@ def build(output_path=Path('build/visual-prototype-dev.xex'), replace=False):
         'ribbon_frame_bytes': 2560, 'ribbon_frames_per_bank': 6,
         'ribbon_control_bytes': len(ribbon_dance.helper(c.labels['ribbon_copy'],c.labels['ribbon_palette'])),
         'ribbon_anchor_bytes': len(ribbon_dance.metadata()),
-        'ribbon_inbetween_count': 18, 'ribbon_inbetween_source_poses': 13,
-        'ribbon_quarter_inbetween_count': 4,
+        'ribbon_inbetween_count': len(ribbon_inbetweens.PAIRS),
+        'ribbon_inbetween_source_poses': len(set(ribbon_inbetweens.POSES)),
+        'ribbon_quarter_inbetween_count': 0,
         'ribbon_inbetween_packed_bytes': sum(len(data) for bank,source,data in ribbon_inbetweens.payloads()),
         'ribbon_inbetween_selector': ribbon_inbetweens.BANK_ENTRY,
         'ribbon_inbetween_selector_bytes': len(ribbon_inbetweens.selector()),

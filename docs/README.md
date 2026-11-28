@@ -7,12 +7,14 @@ maintained project documentation in English.
 
 - [Project status](PLAN_STATUS.md) — approved release, current development
   state, validation limits and memory/loader constraints.
-- [Final polish](PLAN_STATUS.md#final-polish) — pending graphics work and
-  hardware validation.
+- [Final polish](PLAN_STATUS.md#final-polish) — approved baseline, graphics
+  scope, artwork exports and verification.
 - [Current demo timeline](TIMELINE_MAP.md) — concise scene overview.
 - [Post-Trevor montage](CURRENT_MONTAGE_V330.md) — detailed current cuts.
 - [Technical overview](TECHNICAL_OVERVIEW_EN.md) — rendering and runtime
   architecture.
+- [Prerelease 187 bank map](BANK_MAP_187.md) — all 64 expansion banks,
+  verified free ranges and unused ribbon payloads.
 - [Hardware loader contract](HARDWARE_LOADER_CONTRACT.md) — mandatory rules
   for AVG loading and hardware packaging.
 - [Loader documentation](loader/README.md) — XEX layout, bank handling,

@@ -132,28 +132,37 @@ class SequenceTests(unittest.TestCase):
             pixels = self.raster(cpu)
             self.assertEqual(pixels, frames[scene - 7])
             if scene == 9:
-                left, top = JACKET_BADGE_ORIGIN
+                girl_left, girl_top, _, _ = GIRL_PLACEMENTS[0]
+                badge_left, badge_top = JACKET_BADGE_ORIGIN
+                left, top = girl_left + badge_left, girl_top + badge_top
                 for y, row in enumerate(JACKET_BADGE, top):
                     for x, ink in enumerate(row, left):
                         if ink in JACKET_THREAD_INKS:
                             self.assertEqual(pixels[y * 3 * 160 + x], JACKET_THREAD_INKS[ink])
 
-    def test_first_girl_view_crops_at_waist(self):
+    def test_first_girl_view_starts_below_boy_and_crops_at_waist(self):
+        from arena_art import PORTRAIT_OUTLINES
+
         _, top, width, height = GIRL_PLACEMENTS[0]
         self.assertGreater(height + top, 64)
         inks, mask = foreground_girl()
+        head_row = next(row for row in range(height) if any(mask[row*width:(row+1)*width]))
+        boy_crown = min(y for _, y in PORTRAIT_OUTLINES['turned'])
+        self.assertGreater(top + head_row, boy_crown)
         ending = (63 - top) * width
         self.assertTrue(mask[ending+46])
         self.assertIn(inks[ending+46], (0, 1, 2))
         self.assertTrue(any(mask[110*width:111*width]))
 
     def test_girl_stays_left_of_boy_and_recedes_to_school(self):
-        frames = story_frames()
         last_area = float('inf')
         last_distance = float('inf')
         for index, (left, top, width, height) in enumerate(GIRL_PLACEMENTS):
             self.assertGreaterEqual(left, 0)
             self.assertLessEqual(left + width, 104)
+            self.assertEqual(width * 4, height * 3)
+            if index:
+                self.assertLessEqual(top + height, 64)
             self.assertLess(width * height, last_area)
             last_area = width * height
             distance = (left + width / 2 - 82) ** 2 + (top + height - 52) ** 2

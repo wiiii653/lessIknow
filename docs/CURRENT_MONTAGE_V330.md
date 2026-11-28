@@ -14,7 +14,7 @@ after timing edits.
 | 29,656–41,803 | Post-Trevor montage; bananas begin on the first callback after the fight, preserving phase |
 | 29,917–41,803 | Short passages: peeled/golden bananas, spiral and organic tunnels, changing directions |
 | 38,705–39,378 | Bananas before the eyes, with yellow fruit and a slowly cycling backdrop and BUM/BAM from bar 104 |
-| 39,379–40,126 | Girl's eyes within the montage |
+| 39,379–40,126 | Girl's eyes within the montage, four 160 × 64 portrait frames |
 | 40,127–41,135 | Bananas after the eyes, with yellow fruit and a slowly cycling backdrop, BUM/BAM and departing bubbles; motion changes on bars 108–109 |
 | 41,804–41,875 | Brief black transition while the credits bitmap and terminal are prepared |
 | 41,876–51,231 | Credits portrait and terminal. The shoe lifts before the first kick and lands on it. |
@@ -32,6 +32,11 @@ publishes the list when `124 <= VCOUNT < 128`. A late draw keeps the old
 list visible until the next window. The 24 montage banks share 381 bytes of
 row and palette lookup tables at `$DFC0–$E13C`. The build JSON lists the
 reclaimable tail of each bank.
+
+The eye close-up uses the 160 × 64 ANTIC E layout of the story portraits.
+Its display list fetches each source row three times across 192 scanlines.
+The other montage bitmaps use 160 × 96 and fetch each row twice. The shot's
+four glance and blink phases still advance every 32 player ticks.
 
 Earlier editorial decisions are recorded in the historical V248, V260 and V330
 notes. Those records are archival and may describe superseded edits.

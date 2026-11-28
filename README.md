@@ -12,7 +12,7 @@ composition.
 
 See [Project Status](docs/PLAN_STATUS.md) for the current regression baseline,
 build hashes and playback evidence. See [Final polish](docs/PLAN_STATUS.md#final-polish)
-for the remaining graphics work and hardware validation.
+for the graphics branch, baseline artwork exports and verification.
 
 The source currently builds stereo only. All 64 expansion banks are allocated.
 The music clock advances four evenly spaced updates per PAL frame. Scene

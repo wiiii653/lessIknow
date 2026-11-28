@@ -270,8 +270,8 @@ def build_groups():
     groups.append(pompoms)
 
     eyes = Group('girl-eyes', 'Oczy dziewczyny (4 fazy)', 'girl_eyes.pixels()', EYES)
-    for index in range(4):
-        eyes.add_indexed(f'eyes-{index}', 160, 96, girl_eyes.pixels(index))
+    for index in range(girl_eyes.FRAME_COUNT):
+        eyes.add_indexed(f'eyes-{index}', girl_eyes.WIDTH, girl_eyes.HEIGHT, girl_eyes.pixels(index))
     groups.append(eyes)
 
     return groups

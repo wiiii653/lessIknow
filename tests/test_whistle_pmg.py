@@ -1,7 +1,7 @@
 """Execute PMG code: lip sync, finite arcs, fading, safe buffers and cutoff."""
 import unittest
 import test_sequence as s
-from school_story import boy_poses
+from school_story import BOY_LIFT_ROWS, WHISTLE_LIP_TOP, boy_poses
 from whistle_pmg import START,END,path,age_at,luminance
 
 @unittest.skipIf(s.MPU is None,'py65 required')
@@ -9,17 +9,22 @@ class WhistleTests(unittest.TestCase):
     def test_melody_is_not_painted_on_building(self):
         _,turned,whistle=boy_poses()
         for y in range(192):
-            self.assertEqual(turned[y*160:y*160+104],whistle[y*160:y*160+104])
+            # The left edge of the raised jacket can enter the bottom rows.
+            width=104 if y < 47*3 else 81
+            self.assertEqual(turned[y*160:y*160+width],whistle[y*160:y*160+width])
 
     def test_first_note_and_puckered_lips_begin_together(self):
         turned,whistle=boy_poses()[1:]
-        self.assertNotEqual(turned[99*160+119:99*160+123],whistle[99*160+119:99*160+123])
+        lip_line=(WHISTLE_LIP_TOP-BOY_LIFT_ROWS)*3
+        self.assertEqual(whistle[lip_line*160+119:lip_line*160+123],bytes((3,0,0,3)))
+        self.assertNotEqual(turned[lip_line*160+119:lip_line*160+123],
+                            whistle[lip_line*160+119:lip_line*160+123])
         cpu=s.execute(START-1)
         self.assertEqual(cpu.memory[0xd01d],0)
         for tick,pose in ((START,whistle),(END,turned)):
             cpu=s.execute(tick,cpu)
             pixels=s.SequenceTests().raster(cpu)
-            for y in range(99,114):
+            for y in range(lip_line,lip_line+15):
                 self.assertEqual(pixels[y*160+119:y*160+123],pose[y*160+119:y*160+123])
             self.assertEqual(cpu.memory[0xd01d],3 if tick==START else 0)
             if tick==START:

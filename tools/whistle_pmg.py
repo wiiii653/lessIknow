@@ -2,7 +2,7 @@
 import math
 from engine_effects import PMBASE_SHADOW
 from build_sequence import Code
-from school_story import WHISTLE_START, WHISTLE_END
+from school_story import BOY_LIFT_ROWS, WHISTLE_START, WHISTLE_END
 ENTRY=0x6a00
 START=WHISTLE_START
 END=WHISTLE_END
@@ -29,8 +29,9 @@ def path(age,plane=0):
     # Large symbols clear the face rapidly, then fan across the open sky.
     drift=1-(1-t)**1.4
     sway=math.sin(t*math.pi*2)*(3+plane)
+    lift=BOY_LIFT_ROWS*3//2  # Three scanlines per source row, two per PMG row.
     return (101-round((48+plane*10)*drift)+round(sway),
-            44-round(40*(.5*t+.5*math.sin(t*math.pi/2))))
+            44-lift-round(40*(.5*t+.5*math.sin(t*math.pi/2))))
 
 
 def luminance(age):

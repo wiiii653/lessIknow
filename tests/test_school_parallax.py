@@ -36,18 +36,24 @@ class SchoolParallaxTests(unittest.TestCase):
         self.assertEqual(sequence.execute(4488,cpu).memory[0x83e0],9)
 
     def test_boy_hair_and_jacket_stay_opaque_in_both_portraits(self):
-        from school_story import load_rgb
+        from school_story import BOY_LIFT_ROWS, load_rgb
         cpu=None
         for tick,path in ((2992,'build/school-neutral.rgb'),(4114,'build/school-neutral.rgb'),
                           (4488,'build/school.rgb'),(4862,'build/school-front.rgb'),
                           (5236,'build/school-front.rgb'),(5610,'build/school.rgb')):
             source=load_rgb(path);cpu=sequence.execute(tick,cpu)
             pixels=sequence.SequenceTests().raster(cpu)
+            lift=0 if path=='build/school.rgb' else BOY_LIFT_ROWS
             for x0,y0,x1,y1 in ((120,8,147,19),(117,56,130,64),(149,55,158,64)):
                 for y in range(y0,y1):
                     for x in range(x0,x1):
                         for dy in range(3):
-                            self.assertEqual(pixels[(y*3+dy)*160+x],source[y*160+x],(tick,x,y))
+                            self.assertEqual(pixels[((y-lift)*3+dy)*160+x],source[y*160+x],(tick,x,y))
+            for y in range(64-lift,64):
+                for dy in range(3):
+                    offset=(y*3+dy)*160
+                    self.assertEqual(pixels[offset+117:offset+158],
+                                     source[63*160+117:63*160+158],(tick,y))
             for y in range(55,64):
                 self.assertEqual(pixels[(y*3)*160+158:(y*3)*160+160],bytes((1,1)))
 

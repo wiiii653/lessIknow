@@ -13,15 +13,18 @@ SCHOOL_PORTRAIT_END = tick_at_bar(11)
 SCHOOL_PASS_START = tick_at_bar(12)
 WHISTLE_START = tick_at_bar(13)  # after the foreground pass
 WHISTLE_END = tick_at_bar(15)  # arrival at the doorway
+BOY_LIFT_ROWS = 2
+WHISTLE_LIP_TOP = 33
 SCHOOL_PHASES = ((tick_at_bar(8), 8), (SCHOOL_PORTRAIT_TICK, GIRL_PORTRAIT_SCENE),
                  (SCHOOL_PORTRAIT_END, 8), (SCHOOL_PASS_START, 9),
                  (tick_at_bar(13), 10), (tick_at_bar(14), 11),
                  (tick_at_bar(15), 12), (PRACTICE_TICK, PRACTICE_SCENE))
 # (left, top, width, height), in the 160x64 school artwork's coordinates.
-# The foreground crops at the waist. The distant poses place the soles
-# along the sloping pavement and end at the doorway sill.
-GIRL_PLACEMENTS = ((0, 0, 96, 128), (43, 19, 33, 44),
-                   (60, 28, 21, 28), (75, 38, 12, 16))
+# The foreground starts below the boy's crown and crops at the waist.
+# The first walking shot is slightly smaller so both shoes fit at the
+# lower placement. The next shot follows the pavement up to the doorway.
+GIRL_PLACEMENTS = ((0, 4, 96, 128), (44, 24, 30, 40),
+                   (60, 32, 21, 28), (75, 38, 12, 16))
 # Bright running stitches (#) and a few darker thread ends (+).
 JACKET_BADGE = (
     "#....# .#........#+ #....# ####..",
@@ -63,27 +66,20 @@ def expand(pixels):
 def boy_poses():
     """Forward gaze, turn, then puckered lips while she approaches the doorway."""
     from arena_art import portrait
-    turned=portrait(load_rgb('build/school.rgb'))
+    turn_art=load_rgb('build/school.rgb')
     poses=[]
-    for name in ('build/school-neutral.rgb',None,'build/school-front.rgb'):
-        canvas=bytearray(turned)
+    for pose, name in (('neutral','build/school-neutral.rgb'),('turned',None),
+                       ('whistle','build/school-front.rgb')):
+        source=load_rgb(name) if name else turn_art
         if name:
-            source=portrait(load_rgb(name),'neutral' if name=='build/school-neutral.rgb' else 'whistle')
             for y in range(64):
-                canvas[y*160+104:(y+1)*160]=source[y*160+104:(y+1)*160]
-        if name=='build/school-front.rgb':
-            # Remove the old source image's whistle rays outside the face.
-            from arena_art import background,inside,PORTRAIT_OUTLINES
-            bg=background()
-            for y in range(31,43):
-                for x in range(104,116):
-                    if not inside(x+.5,y+.5,PORTRAIT_OUTLINES['whistle']):
-                        canvas[y*160+x]=bg[y*200+x]
-            # A clean, deliberately drawn puckered mouth survives 160x64.
+                source[y*160:y*160+104]=turn_art[y*160:y*160+104]
+        if pose=='whistle':
             lips=(".##.","#...",".##.","#...",".##.")
-            for y,row in enumerate(lips):
-                for x,cell in enumerate(row):canvas[(33+y)*160+119+x]=0 if cell=='#' else 3
-        poses.append(expand(canvas))
+            for y,row in enumerate(lips, WHISTLE_LIP_TOP):
+                for x,cell in enumerate(row, 119):
+                    source[y*160+x]=0 if cell=='#' else 3
+        poses.append(expand(portrait(source, pose, lift=BOY_LIFT_ROWS if name else 0)))
     return tuple(poses)
 
 

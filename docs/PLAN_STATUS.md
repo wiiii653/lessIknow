@@ -4,27 +4,87 @@ Reviewed 2026-11-28 against the development source and build artifacts.
 
 ## Final polish
 
-- Prerelease 187 is byte-identical to the RUNAD package the user reported
-  working on Atari 1088 Rambo with AVGCart. A detailed physical timing and
-  cadence report should record the machine, video standard and stereo
-  setup with the exact XEX hash.
-- Graphics fixes and polish remain pending. The poses and keyframes are
-  approved. The remaining scope is the appearance and visual quality of the
-  existing artwork.
+The approved starting point for the graphics pass is the development build
+listed below. Start the artwork edits on `feature/graphics-polish`. Refine
+silhouettes and edges, shading, palette consistency, and details that remain
+legible on the Atari. Retain the approved poses, keyframes, character
+proportions, shot framing and timing. Keep the existing native bitmap
+dimensions, scanline repetition and palette-index format for each shot.
+The scene sequencing, soundtrack, terminal and loader are outside this pass.
+
+From the baseline source, keep a comparison copy before changing the art.
+The exports contain native indexed bitmaps, character sprites, enlarged
+previews and contact sheets. Use the manifests and the Makefile to trace a
+frame back to its source in `assets/art/` or its generator in `tools/`.
+
+```sh
+make all PYTHON=/path/to/venv/bin/python
+mkdir -p build/graphics-polish-baseline
+cp build/hardware-dev.xex build/visual-prototype-dev.xex \
+  build/visual-prototype-dev.json build/graphics-polish-baseline/
+/path/to/venv/bin/python tools/dump_bitmap_assets.py \
+  --source build/graphics-polish-baseline/visual-prototype-dev.xex \
+  --output build/graphics-polish-baseline/bitmaps
+/path/to/venv/bin/python tools/dump_character_frames.py \
+  --output build/graphics-polish-baseline/characters
+```
+
+Review edited frames at native resolution and in motion in Atari800 on PAL
+1088XE. Use `make check` for runtime regressions, check the generated JSON
+for scanline-pool and bank usage, and compare the stereo POKEY trace with
+the baseline hardware XEX. Prerelease 187 is the hardware loader reference
+reported working on Atari 1088 Rambo with AVGCart. Record the exact XEX hash,
+machine, memory expansion, video standard and stereo setup for future
+physical playback checks.
 
 ## Current development build
 
-The current runtime is packaged in numbered prerelease 187. It includes the
+The development build is based on numbered prerelease 187. It includes the
 revised opening, main-act and credits transcripts, PAL-frame profile ribbons, a
 tapered title reflection, the ending card on bitmap resolutions and scanline
 repetition, the shoe landing on every second kick during the credits, and
 the Atari Arena captions.
 
+The development build frees 3,945 bytes by removing four unused front-solo
+streams. The newly verified ranges in slots 46–49 include the adjoining
+padding and total 6,059 bytes. The eye close-up now uses four 160 × 64
+portrait frames with tripled scanlines. The bitmap data occupies 10,240
+bytes in slot 32. The allocator reports 18,871 verified free bytes across
+all banks. [Bank ranges](BANK_MAP_187.md#development-eye-portrait-bank)
+
+With the ribbon change alone, Atari800 7.2.1 on PAL 1088XE matched
+prerelease 187 across 13,400 sampled
+frames, including all 1,500 samples from the front dance. The samples
+tracked scene and pose selection, bitmap data, ribbons and sparks.
+Stereo POKEY output also matched over the full track.
+
+For the eye portrait change, Atari800 captured all four phases and the
+stereo POKEY trace matched the preceding build over the full track. Some
+bitmap publications within the eye shot moved by one PAL frame. The
+player-tick cues retain their original values. All 233 tests passed.
+
+During the foreground pass at the Atari Arena, the girl is composited four
+160 × 64 source rows lower. The sprite retains its native scale, and her
+head now sits below the boy's crown. The front-facing and whistling boy
+are composited two source rows higher at their original scale. The last
+jacket row extends to the bottom of the frame, and the whistle notes rise
+six scanlines with the mouth. Atari800 on PAL 1088XE captured both raised
+poses, and its stereo POKEY trace matched the preceding build. All 233 tests
+passed.
+
+After the pass, the girl's head is five source rows lower in the first
+walking shot and four rows lower in the second. The first walking view uses
+a 30 × 40 sprite at the original aspect ratio to keep both shoes inside the
+frame. The final view still places her at the doorway threshold. The
+development build uses 289 shared scanline rows. Atari800 on PAL 1088XE
+captured both walking views and matched the previous build's doorway
+frame and stereo POKEY trace. All 233 tests passed.
+
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
 | [Prerelease 187](../releases/less-i-know-demo-prerelease-187-stereo.xex) | 1,031,138 | `89af0d1babcc4d5f820f2cdf5a999c67be152f31c1ff9d4bf1868fa0c5bb39d3` |
-| `build/hardware-dev.xex` | 1,031,138 | `89af0d1babcc4d5f820f2cdf5a999c67be152f31c1ff9d4bf1868fa0c5bb39d3` |
-| `build/visual-prototype-dev.xex` | 1,107,949 | `7f5d26d4c7993750c4c0a307b297fe9f77f852fffd3292659a9d16d8c92f6e5c` |
+| `build/hardware-dev.xex` | 1,024,035 | `53f52e0fceda3f240f9a904fe4c7066dcfc536606869a06964dea79862e0f6d3` |
+| `build/visual-prototype-dev.xex` | 1,107,934 | `355e5da363e2e9ccc01f54ecc5067b870b93d696ee66761195b29db0ebc5e68f` |
 
 The main-act terminal uses a one-color ANTIC C bitmap. Four rows keep the
 same placement and timing. Two pages of four row slots use 1,120 bytes of
@@ -204,7 +264,7 @@ exact artifact exercised.
 | [Prerelease 184](../releases/less-i-know-demo-prerelease-184-stereo.xex) | Audited build with the synced main-act terminal. The user reported clean physical playback. Machine and loader details for this run were not recorded. |
 | [Prerelease 185](../releases/less-i-know-demo-prerelease-185-stereo.xex) | Adds the credits foot tap on alternate kicks. |
 | [Prerelease 186](../releases/less-i-know-demo-prerelease-186-stereo.xex) | Hardware test candidate with a bounded montage swap, shared montage tables and lighter terminal redraws. Retains the credits foot tap. |
-| [Prerelease 187](../releases/less-i-know-demo-prerelease-187-stereo.xex) | Current runtime with the one-color main-act terminal and the AVG-tested RUNAD handoff. |
+| [Prerelease 187](../releases/less-i-know-demo-prerelease-187-stereo.xex) | Numbered baseline with the one-color main-act terminal and the AVG-tested RUNAD handoff. |
 | [Release 058 / v330](../releases/less-i-know-demo-release-058-stereo.xex) | Documented full run from AVG on Atari 1088 Rambo and immutable loader reference |
 
 The user also reported successful machine playback during later prerelease work.

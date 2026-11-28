@@ -83,7 +83,8 @@ class MosaicTests(unittest.TestCase):
             sequence.execute(tick,cpu)
             art=(eye_pixels(frame_expected-60) if frame_expected>=60 else
                  pixels(frame_expected,variant_at(tick) if frame_expected<32 else 0))
-            expected=bytes(art[y//2*160+x] for y in range(192) for x in range(160))
+            repeat = 3 if frame_expected>=60 else 2
+            expected=bytes(art[y//repeat*160+x] for y in range(192) for x in range(160))
             self.assertEqual(sequence.SequenceTests().raster(cpu),expected,frame)
             self.assertFalse(any(old_frame<=a<old_frame+3840 for a in cpu.memory.writes),frame)
             self.assertLess(cpu.processorCycles-before,90000)

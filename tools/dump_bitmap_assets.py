@@ -480,11 +480,14 @@ class Dump:
                 'kadr przycięty do x=4..71, y=8..63; segment XEX %d'
                 % segment_of(bank)))
 
-        for index, (owner, address, payload) in enumerate(ribbon_inbetweens.payloads()):
+        for index, (owner, address, payload) in enumerate(
+                ribbon_inbetweens.payloads(include_archived=True)):
             offset = address - 0x4000
-            self.check(f'dance inbetween {index}', payload,
-                       self.banks[segment_of(owner)][offset:offset + len(payload)],
-                       segment_of(owner), offset)
+            stored = self.banks[segment_of(owner)][offset:offset + len(payload)]
+            if index >= len(ribbon_inbetweens.PAIRS) and self.source_path != BUILD_COPY:
+                if stored != payload:
+                    continue
+            self.check(f'dance inbetween {index}', payload, stored, segment_of(owner), offset)
             raw = ribbon_inbetweens.decompress(payload)
             if len(raw) != 2560:
                 raise SystemExit(f'inbetween {index}: unexpected size {len(raw)}')
@@ -503,20 +506,26 @@ class Dump:
         gid = '04-kaleidoscope'
         self.group(gid, 'Mozaika, tunel i oczy',
                    'scena 6 i montaż; banki 11-18, klatki 32-63')
+        eye_bank = self.banks[segment_of(girl_eyes.BANK_INDEX)]
+        # Prerelease 187 and the older dumps stored 96-row eye portraits.
+        native = eye_bank[:girl_eyes.FRAME_BYTES] == pack2(girl_eyes.pixels(0))
         for index in range(32):
             frame = 32 + index
-            pixels = (girl_eyes.pixels(frame - 60) if frame >= 60
+            eyes = frame >= girl_eyes.FIRST_FRAME
+            height = girl_eyes.HEIGHT if eyes and native else 96
+            pixels = (girl_eyes.pixels(frame - girl_eyes.FIRST_FRAME, height=height) if eyes
                       else mosaic.pixels(frame))
             group, slot = divmod(index, 4)
-            offset = slot * 3840
+            size = 160 * height // 4
+            offset = slot * size
             self.check(f'kaleidoscope {frame}', pack2(pixels),
-                       self.banks[segment_of(11 + group)][offset:offset + 3840],
+                       self.banks[segment_of(11 + group)][offset:offset + size],
                        segment_of(11 + group), offset)
             usage = ('portret oczu' if frame >= 60 else
                      'organiczny tunel' if frame >= 48 else 'mozaika / tunel')
             self.add(Asset(
-                f'{gid}/frames', f'kaleido-{index:02d}', 160, 96, 2, pixels,
-                'tunnel-4', 'tools/mosaic.py:pixels()',
+                f'{gid}/frames', f'kaleido-{index:02d}', 160, height, 2, pixels,
+                'tunnel-4', 'tools/girl_eyes.py:pixels()' if eyes else 'tools/mosaic.py:pixels()',
                 f'klatka {frame}: {usage}', 11 + group, offset,
                 '2bpp, 4 px/byte', True,
                 note='segment XEX %d' % segment_of(11 + group)))

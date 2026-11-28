@@ -36,10 +36,11 @@ prerelease 187. It replaces the last two XEX records, `INITAD=$4800` and
 disables IRQ, NMI and display DMA, selects base RAM with `PORTB=$FF` and
 jumps to `$4800`. Its payload is
 `78 A9 00 8D 0E D4 8D 00 D4 8D 2F 02 A9 FF 8D 01 D3 4C 00 48`.
-All preceding XEX records match the INIT package. The current `make hardware`
-output compares byte for byte with the archived prerelease 187. The two
-loading-speed experiments below are closed and their changes are absent
-from prerelease 187.
+All preceding XEX records match the INIT package for the same payload.
+At source commit `06976a8`, `make hardware` reproduced prerelease 187
+byte for byte. The development build uses the same RUNAD handoff.
+The two loading-speed experiments below are closed and their changes
+are absent from prerelease 187.
 
 ## Selective clear test
 

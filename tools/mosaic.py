@@ -1,4 +1,4 @@
-"""Banked rotozoom and polar mosaic. 64 runtime frame IDs, 160x96, ANTIC E.
+"""Banked ANTIC E mosaic, tunnels and eye close-ups.
 
 Banana banks hold four raw frames from either of the two 32-phase motifs.
 Tunnel banks keep four raw frames and $7C00
@@ -8,6 +8,7 @@ ANTIC never fetches from a banked window.
 import math
 from pmg_preview import atari_rgb
 from functools import lru_cache
+import girl_eyes
 from engine_effects import COPY_PAGES, cached_display_list
 from scene_palette_io import emit as emit_scene_io
 from build_sequence import Code
@@ -142,7 +143,7 @@ def shared_tables():
     assert SHARED_TABLES + len(data) <= TABLE_LIMIT
     return bytes(data), labels
 
-def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,cache_address=0x83fa,raw=False,peeled=False):
+def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,cache_address=0x83fa,raw=False,peeled=False,eye_shot=False):
     c=Code(origin)
     c.labels.update(shared_tables()[1])
     def a(op,address):emit_scene_io(c,op,address)
@@ -164,30 +165,34 @@ def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,c
     c.label('changed');a(0x8d,cache_address)
     if not banana_only or raw:
         a(0xad,0x83ed);c.emit(0x29,3,0xaa)
-        c.jump(0xbd,'source_hi');c.emit(0x48)
+        c.jump(0xbd,'eye_source_hi' if eye_shot else 'source_hi');c.emit(0x48)
     a(0xad,0x83e6);c.emit(0x29,4,0x0a,0x0a,0x0a,0x49,0xb0);a(0x8d,0x83fe)
-    if not banana_only or raw:c.emit(0x68,0xa2,3)
+    if not banana_only or raw:c.emit(0x68,0xa2,2 if eye_shot else 3)
     a(0x20,copy_entry)
-    cached_display_list(c, 1)
-    lms = ('first_lo', 'first_hi', 'second_lo', 'second_hi')
+    # The eye bank uses the same 192 scanlines with three fetches per row.
+    # Use a distinct key so cuts cannot reuse a doubled-row list.
+    cached_display_list(c, 9 if eye_shot else 1)
+    repeat = 3 if eye_shot else 2
+    lms = tuple(f'line{line}_{part}' for line in range(repeat) for part in ('lo', 'hi'))
     a(0xad,0x83e6)
     for name in lms:
         c.jump(0x8d,name+'_page')
-    for name, offset in zip(lms, (3,4,6,7)):
+    for offset, name in enumerate(lms):
+        offset = 3 + (offset//2)*3 + offset%2
         c.emit(0xa9,offset);c.jump(0x8d,name+'_offset')
     c.emit(0xa0,0)
     c.label('rows')
     c.jump(0xb9,'row_lo')
-    for name in ('first_lo', 'second_lo'):
+    for name in lms[::2]:
         c.label(name);c.emit(0x8d,0,0)
     c.jump(0xb9,'row_hi');c.emit(0x18);a(0x6d,0x83fe)
-    for name in ('first_hi', 'second_hi'):
+    for name in lms[1::2]:
         c.label(name);c.emit(0x8d,0,0)
     for name in lms:
-        c.emit(0x18);c.jump(0xad,name+'_offset');c.emit(0x69,6)
+        c.emit(0x18);c.jump(0xad,name+'_offset');c.emit(0x69,3*repeat)
         c.jump(0x8d,name+'_offset');c.branch(0x90,name+'_ready')
         c.jump(0xee,name+'_page');c.label(name+'_ready')
-    c.emit(0xc8,0xc0,96);c.branch(0xd0,'rows')
+    c.emit(0xc8,0xc0,192//repeat);c.branch(0xd0,'rows')
     # Keep the old display list live if the copy finishes after early blanking.
     c.label('swap');a(0xad,0xd40b)
     c.emit(0xc9,PUBLISH_START);c.branch(0x90,'swap')
@@ -261,6 +266,9 @@ def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,c
     for name in lms:
         c.labels[name+'_offset']=c.labels[name]+1
         c.labels[name+'_page']=c.labels[name]+2
+    if eye_shot:
+        c.label('eye_source_hi')
+        c.emit(*(0x40+i*(girl_eyes.FRAME_BYTES//256) for i in range(girl_eyes.FRAME_COUNT)))
     result=c.finish();assert len(result)<=1024,len(result)
     return result
 
@@ -272,13 +280,15 @@ def banks():
             yield banana_bank(bank)
             continue
         out=bytearray(16384)
-        out[0x3c00:0x3c00+len(code)]=code
-        for half,offset in enumerate((0,0x0f00,0x1e00,0x2d00)):
-            frame=bank*4+half
-            if frame>=60:
-                from girl_eyes import pixels as eye_pixels
-                p=eye_pixels(frame-60)
-            else:
-                p=pixels(frame)
-            out[offset:offset+3840]=bytes(sum(p[i+k]<<(6-k*2) for k in range(4)) for i in range(0,len(p),4))
+        eye_shot = bank*4 == girl_eyes.FIRST_FRAME
+        renderer = helper(eye_shot=True) if eye_shot else code
+        out[0x3c00:0x3c00+len(renderer)]=renderer
+        frame_bytes = girl_eyes.FRAME_BYTES if eye_shot else 3840
+        assert 4*frame_bytes <= 0x3c00
+        for phase in range(4):
+            offset = phase*frame_bytes
+            art = girl_eyes.pixels(phase) if eye_shot else pixels(bank*4+phase)
+            assert len(art) == 4*frame_bytes
+            out[offset:offset+frame_bytes]=bytes(
+                sum(art[i+k]<<(6-k*2) for k in range(4)) for i in range(0,len(art),4))
         yield bytes(out)

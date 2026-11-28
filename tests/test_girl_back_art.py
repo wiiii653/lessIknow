@@ -35,8 +35,12 @@ class GirlBackArtTests(unittest.TestCase):
                             for i in range(y * width, (y + 1) * width)))
 
     def test_three_distant_views_show_the_blue_skirt_and_small_bolt(self):
-        self.assertEqual([sha256(frame).hexdigest() for frame in story_frames()[3:]], [
-            '324745d54a9c135ee93ab82ade1980abae3af78ddb09b80362be022f695e0654',
-            '125afce7b31cc22ef2af679ad0f11e2282879f47dbf5fa696b4d94838f437926',
+        first, second, doorway = story_frames()[3:]
+        # The first two shots also contain the raised whistling boy.
+        girl_views = [b''.join(frame[y*160:y*160+81] for y in range(192))
+                      for frame in (first, second)]
+        self.assertEqual([sha256(frame).hexdigest() for frame in (*girl_views, doorway)], [
+            'b3eb1ead217a5bb3b4ae8b823d07c5d801a4fc1e7289e640848a18dd76c8e047',
+            'd6fe6cb193f034cf65005f7279be15744f7ab33e69bc3611345725baeb5ca356',
             '7b9432eae267cb9b89614cd553a30c3d6ee77e75043ce8b507439f4344f3e18a',
         ])

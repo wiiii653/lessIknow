@@ -112,10 +112,8 @@ def frame_for_step(step):
 def frame_at(tick):
     if SIDE_PREP_START<=tick<SIDE_END:
         return 16+((tick>>4)&15)
-    from ribbon_inbetweens import midpoint_at,quarter_at
+    from ribbon_inbetweens import midpoint_at
     step=bisect_right(FRONT_PREP_STEPS,tick)-1
-    quarter=quarter_at(tick,step)
-    if quarter is not None:return 45+quarter
     mid=midpoint_at(tick,step)
     return 37+mid if mid is not None else frame_for_step(step)
 

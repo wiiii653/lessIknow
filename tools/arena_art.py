@@ -115,18 +115,21 @@ PORTRAIT_OUTLINES={
 }
 
 
-def portrait(image,pose='turned'):
+def portrait(image,pose='turned', *, lift=0):
     # The black hair and jacket are opaque inside the traced silhouette.
     # Everything outside comes from the clean arena plate.
     guide=PORTRAIT_OUTLINES[pose]
     bg=background()
-    out=bytearray(image[y*160+x] if inside(x+.5,y+.5,guide) else bg[y*200+x]
+    mask=bytearray(inside(x+.5,y+.5,guide) for y in range(64) for x in range(160))
+    out=bytearray(image[y*160+x] if mask[y*160+x] else bg[y*200+x]
                   for y in range(64) for x in range(160))
     # Blue inside the head guide belongs to the old school background.
     for y in range(17,40):
         for x in range(105,159):
-            if inside(x+.5,y+.5,guide) and image[y*160+x]==2:
-                out[y*160+x]=bg[y*200+x]
+            pixel=y*160+x
+            if mask[pixel] and image[pixel]==2:
+                out[pixel]=bg[y*200+x]
+                mask[pixel]=0
     # Separate the skin from the blue arena with the portrait's black keyline.
     before=bytes(out)
     for y in range(18,40):
@@ -134,8 +137,19 @@ def portrait(image,pose='turned'):
             if (inside(x+.5,y+.5,guide) and before[y*160+x]==2 and
                 any(before[(y+dy)*160+x+dx]==3 for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)))):
                 out[y*160+x]=0
+                mask[y*160+x]=1
     # The source is cropped at the right border. Continue the jacket fabric
     # behind its dark seam so the cutout reaches the edge of the picture.
     for y in range(51,64):
-        for x in (158,159):out[y*160+x]=1
-    return out
+        for x in (158,159):
+            out[y*160+x]=1
+            mask[y*160+x]=1
+    if not lift:
+        return out
+
+    # Continue the jacket and its seams from the last source row.
+    lifted=bytearray()
+    for y in range(64):
+        source=min(y+lift,63)*160
+        lifted.extend(out[source+x] if mask[source+x] else bg[y*200+x] for x in range(160))
+    return lifted

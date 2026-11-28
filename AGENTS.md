@@ -12,6 +12,11 @@ prereleases and the current regression baseline. Release 058 / v330 is
 the documented full run and loader reference for Atari 1088 Rambo using AVG.
 See `docs/TIMELINE_MAP.md` and `docs/CURRENT_MONTAGE_V330.md` for current timing.
 
+The final graphics pass is scoped to the look and quality of existing art.
+Preserve the approved poses, keyframes, proportions, framing and timing.
+See the final polish section of `docs/PLAN_STATUS.md` for baseline exports
+and verification.
+
 ## Hardware loader contract
 
 Read `docs/HARDWARE_LOADER_CONTRACT.md` before changing bank loading or XEX

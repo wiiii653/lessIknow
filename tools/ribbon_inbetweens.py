@@ -1,4 +1,4 @@
-"""Four additional solo inbetweens, packed in existing ribbon-bank tails.
+"""Pack live dance inbetweens into existing ribbon-bank tails.
 
 Original poses/ticks remain authoritative. A small unbanked adapter selects
 half-step frames, restores/updates hand anchors and routes a fast LZ copy.
@@ -9,6 +9,7 @@ from build_sequence import Code
 SELECT,COPY,PRIVATE=0x0d60,0x0db0,0x0dc0
 BANK_ENTRY,DECODER=0x4040,0x5e00
 SOURCE,VALUE,STEP,INDEX,ANCHORS=PRIVATE,PRIVATE+2,PRIVATE+3,PRIVATE+4,PRIVATE+8
+TREVOR_STREAM_END = 0x5400
 PAIRS=((0,32),(1,32),(1,33),(3,33),(2,3),(2,32),
        (4,5),(5,34),(6,34),(6,7),(8,9),(9,35),(10,35),(8,10))
 POSES=(0,1,2,3,4,5,0,1,6,4,7,0,8,4)
@@ -35,17 +36,6 @@ def midpoint_at(tick,step):
     import ribbon_dance as d
     mid=step_midpoint(step)
     return mid if mid is not None and tick>=(d.STEPS[step]+d.STEPS[step+1])//2 else None
-
-
-def quarter_at(tick,step):
-    import ribbon_dance as d
-    # Match the trio's single inbetween per half beat during the solo.
-    if 32<=step<64:return None
-    mid=step_midpoint(step)
-    if mid is None or not 6<=mid<10:return None
-    quarter=(3*d.STEPS[step]+d.STEPS[step+1])//4
-    # Match the shipped selector: it gates quarter selection on midpoint first.
-    return mid if tick>=max(quarter,(d.STEPS[step]+d.STEPS[step+1])//2) else None
 
 
 @lru_cache(maxsize=28)
@@ -114,10 +104,10 @@ def decompress(data):
     return bytes(out)
 
 
-@lru_cache(maxsize=1)
-def payloads():
+@lru_cache(maxsize=2)
+def payloads(*, include_archived=False):
     result=[];region=0;address=0x4600
-    for index in range(14):
+    for index in range(len(PAIRS)):
         data=compress(packed(index));assert decompress(data)==packed(index)
         if index<7:
             if address+len(data)>0x5e00 and region==0:region=1;address=0x6000
@@ -125,21 +115,26 @@ def payloads():
             bank=2;source=address;address+=len(data)
         else:
             bank=32+index-7;source=0x4a00
-            assert source+len(data)<=0x5400
+            assert source+len(data)<=TREVOR_STREAM_END
         result.append((bank,source,data))
-    # Keep streams in loader banks with an installed decoder. Four solo poses
-    # fit beside the existing compressed frames in indices 32–35.
-    for index in range(14,18):
-        data=compress(packed(index));assert decompress(data)==packed(index)
-        owner=32+index-14
-        source=max(address+len(blob) for bank,address,blob in result if bank==owner)
-        assert source+len(data)<=0x5400,(owner,hex(source),len(data))
-        result.append((owner,source,data))
+    if include_archived:
+        # Used by the asset dumper for builds that shipped the four alternates.
+        for alternate in range(len(QUARTER_POSES)):
+            data = compress(packed(len(PAIRS)+alternate))
+            owner, start, live = result[7+alternate]
+            source = start+len(live)
+            assert source+len(data) <= TREVOR_STREAM_END
+            result.append((owner,source,data))
     return tuple(result)
 
 
 def selector():
     import ribbon_dance as d
+
+    # Keep the selector's code and table layout for raster timing. Retired
+    # alternate entries resolve to the corresponding live midpoint.
+    indices = (*range(len(PAIRS)), *range(6, 10))
+    streams = payloads()
     c=Code(BANK_ENTRY)
     def a(op,addr):c.emit(op,addr&255,addr>>8)
     c.emit(0xa9,0);a(0x8d,0x83e5)
@@ -173,7 +168,7 @@ def selector():
     for plane in range(8):
         c.label('mid_meta'+str(plane))
         c.emit(*((max(0,min(255,artwork(i)[1][plane][0]+34)) if plane<4 else
-                  ((artwork(i)[1][plane-4][1]*3+17)//2-32)&255) for i in range(18)))
+                  ((artwork(i)[1][plane-4][1]*3+17)//2-32)&255) for i in indices))
     c.label('mid_ids');c.emit(*(255 if step_midpoint(step) is None else step_midpoint(step) for step in range(128)))
     times=[(d.STEPS[step]+d.STEPS[step+1])//2 if step<127 else 65535 for step in range(128)]
     c.label('mid_lo');c.emit(*(t&255 for t in times))
@@ -183,9 +178,9 @@ def selector():
     c.label('q3_lo');c.emit(*(t&255 for t in q3))
     c.label('q3_hi');c.emit(*(t>>8 for t in q3))
     c.label('banks')
-    c.emit(*(bank for bank,source,data in payloads()))
+    c.emit(*(streams[index][0] for index in indices))
     for name,shift in (('sources_lo',0),('sources_hi',8)):
-        c.label(name);c.emit(*((source>>shift)&255 for bank,source,data in payloads()))
+        c.label(name);c.emit(*((streams[index][1]>>shift)&255 for index in indices))
     code=c.finish();assert BANK_ENTRY+len(code)<=0x4600
     return code
 
