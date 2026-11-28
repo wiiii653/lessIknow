@@ -93,6 +93,24 @@ def artwork():
             xx,yy=x+dx,y+dy
             if 0<=xx<160 and 0<=yy<64 and (xx,yy) not in points:p[yy*160+xx]=0
     for (x,y),ink in points.items():p[y*160+x]=ink
+    # A native-grid trace from the floor drawing restores the arena boy's
+    # fringe and heavy brows. Two finer, slanted lids keep his eyes closed.
+    # The first row is y=21, the first column x=25. Dots retain source ink.
+    # The black pair on row 24 closes a floor seam showing through his hair.
+    face = (
+        '.....0...........',
+        '...000....30.....',
+        '....0.....0.11...',
+        '00...............',
+        '....0...0.0..3...',
+        '....0.00....300..',
+        '........3...0....',
+        '.........3.......',
+    )
+    for y, row in enumerate(face, 21):
+        for x, ink in enumerate(row, 25):
+            if ink != '.':
+                p[y*160+x] = int(ink)
     return bytes(p)
 
 
