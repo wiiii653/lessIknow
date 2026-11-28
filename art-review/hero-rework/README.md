@@ -2,7 +2,9 @@
 
 Reference-based study produced with built-in ImageGen from the restored
 dribble and the original v024 illustration. This is an artistic study.
-It has not been integrated into the demo.
+The user approved this direction. Prerelease 191 develops it into eight
+registered poses on a shared gym plate. See assets/art/source/hero-191
+for the production sources and prompts.
 
 The prompt requested the original boy's face, wavy swept hair, anatomical
 detail and jersey folds in the existing pose, with quieter background

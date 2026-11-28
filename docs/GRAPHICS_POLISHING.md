@@ -35,7 +35,7 @@ bring the current integration branch into the scene and the scene into the shot.
 | `tunnels` | 11,967–14,958 | `spiral`, `organic` | Own both shared tunnel textures. Check contours through rotation and the opaque hole through every reversal. |
 | `front-dance` | 14,959–20,941 | `trio`, `solo`, `lift` | Keep the three silhouettes distinct, test the solo at half-beat cadence, then check hands and overlaps through the returning trio and lift. |
 | `pre-dunk-tunnel` | 20,942–21,689 | — | Review the shared tunnel at the cut to the arena. Integrate any texture correction through the tunnels scene. |
-| `basketball-hero` | 21,690–23,933 | `dribble`, `dunk` | Clean figure/background leaks while preserving shoe contact, ball path and the existing backboard fracture patches. |
+| `basketball-hero` | 21,690–23,933 | `dribble`, `dunk` | Develop the approved illustrated dribble study across the sequence. Register poses to ball contacts and keep dribble and glass updates within the existing patch rectangles. |
 | `trevor` | 23,934–29,655 | `entrance`, `impact` | Read the face on entrance and the fist/ball separation at 26,925. Check impact words and bubbles over all affected poses. |
 | `montage` | 29,656–41,803 | `banana-bunch`, `peeled-banana`, `eyes` | Keep fruit clusters readable through rotation. Compare all four eye phases at 39,379–40,126. Review both cuts around the glance and the recurring shared tunnels against the director sequence. |
 | `credits` | 41,804–51,231 | — | The black preparation interval ends at 41,875. Review the portrait and shoe landing on alternate kicks with the credits visible. |

@@ -40,11 +40,34 @@ physical playback checks.
 
 ## Current development build
 
-The basketball redraw in prerelease 190 was rejected by the user. Its simplified
-polygon artwork changed the anatomy, character likeness and visual style beyond
-the final-polish scope. The current source restores the prerelease 189 basketball
-art and palette. Further basketball polish remains pending.
+[Prerelease 191](../releases/less-i-know-demo-prerelease-191-stereo.xex)
+develops the user-approved dribble illustration into the full basketball
+sequence. The boy wears a cyan jersey against a wine-colored gym. The eight
+generated pose illustrations share his dark swept hair and face reference.
+They are registered to the existing stage extents and ball contacts. A common
+head and body are used for all four dribble phases outside the arm patch.
+The backboard cracks in three stages.
+[Matched PAL captures](../art-review/prerelease-191/hero-comparison.png) ·
+[Animated PAL excerpt](../art-review/prerelease-191/hero-playback.gif)
 
+The stereo hardware XEX is 1,025,108 bytes, SHA-256
+`d10ac2a572a3a539fbcd446d1cfa9a80112a3d4ebfa258db49ef82362bc07c8c`.
+The raw development XEX has SHA-256
+`abd6e34818443e3bbc547d0da93b94f120c5b6439b6d784495bb898e2d183e5a`.
+Only slot 15 differs from 189 among the 64 reconstructed bank images.
+Its five 160 × 56 keyframes, three 44 × 28 arm patches and three 48 × 24
+glass patches occupy the existing 12,988 bytes at $4B80–$7E3B. Three palette
+operands select $44/$9A/$2C. The manifest reports 18,997 verified free bytes,
+289 shared rows and 2,425 main-code bytes. Additional overscan is zero.
+
+All 233 tests and 300 bitmap bank comparisons passed. Atari800 7.2.1 in PAL 1088XE mode
+with Altirra OS supplied the review captures. The full-track stereo check
+matched 3,956,688 aligned POKEY bytes against 189. Physical AVG/Rambo
+playback of 191 is pending. The high-resolution illustrations are available
+with their built-in ImageGen prompts and conversion notes in
+[the production source directory](../assets/art/source/hero-191/README.md).
+
+### Graphics prerelease 189
 
 [Prerelease 189](../releases/less-i-know-demo-prerelease-189-stereo.xex)
 carries the lead dancer's swept forelock, tapered upper lids and arched
@@ -344,6 +367,7 @@ exact artifact exercised.
 | [Prerelease 187](../releases/less-i-know-demo-prerelease-187-stereo.xex) | Numbered baseline with the one-color main-act terminal and the AVG-tested RUNAD handoff. |
 | [Prerelease 188](../releases/less-i-know-demo-prerelease-188-stereo.xex) | Graphics-polish candidate with paired PAL emulator captures. |
 | [Prerelease 189](../releases/less-i-know-demo-prerelease-189-stereo.xex) | Girl and boy portrait continuity with matched character references. |
+| [Prerelease 191](../releases/less-i-know-demo-prerelease-191-stereo.xex) | Basketball sequence developed from the approved illustrated dribble study. |
 | [Release 058 / v330](../releases/less-i-know-demo-release-058-stereo.xex) | Documented full run from AVG on Atari 1088 Rambo and immutable loader reference |
 
 The user also reported successful machine playback during later prerelease work.
