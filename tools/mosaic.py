@@ -155,15 +155,6 @@ def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,c
     c=Code(origin)
     c.labels.update(shared_tables()[1])
     def a(op,address):emit_scene_io(c,op,address)
-    def highlight_index():
-        a(0xad,0x83e3);c.emit(0x0a,0x0a);a(0x8d,0x83ea)
-        a(0xad,0x83e2);c.emit(*([0x4a]*HIGHLIGHT_SHIFT))
-        a(0x0d,0x83ea);c.emit(0x29,15,0xaa)
-    def before_late(early, late):
-        a(0xad,0x83e3);c.emit(0xc9,LATE_BANANA_START>>8)
-        c.branch(0x90,early);c.branch(0xd0,late)
-        a(0xad,0x83e2);c.emit(0xc9,LATE_BANANA_START&255)
-        c.branch(0x90,early)
     # Frame number is computed from the coherent music clock by the main callback.
     a(0xad,0x83ed)
     if cache_key is None:c.emit(0x09,0x80)
@@ -208,6 +199,39 @@ def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,c
     c.emit(0xa9,0);a(0x8d,0xd402);a(0xad,0x83e6);a(0x8d,0xd403);c.emit(0x49,4);a(0x8d,0x83e6)
     c.emit(0xa9,255);a(0x8d,0x83f8);a(0x8d,0x83f9)
     c.label('colors')
+    if eye_shot:
+        c.label('portrait_wait');a(0xad,0xd40b);c.emit(0xc9,PUBLISH_START)
+        c.branch(0x90,'portrait_wait')
+        for register, ink in enumerate(girl_eyes.PORTRAIT_INKS, 0xd016):
+            c.emit(0xa9,ink);a(0x8d,register)
+    else:
+        emit_rotator_colors(c, banana_only, raw, peeled)
+    # Keep the previous ball and its DMA alive until the PMG helper can
+    # safely update it. A second wait may cross an entire frame boundary.
+    for addr,val in ((0xd01a,0),):
+        c.emit(0xa9,val);a(0x8d,addr)
+    if raw:c.emit(0xa9,0xff);a(0x8d,0x83fa)
+    c.emit(0x60)
+    for name in lms:
+        c.labels[name+'_offset']=c.labels[name]+1
+        c.labels[name+'_page']=c.labels[name]+2
+    if eye_shot:
+        c.label('eye_source_hi')
+        c.emit(*(0x40+i*(girl_eyes.FRAME_BYTES//256) for i in range(girl_eyes.FRAME_COUNT)))
+    result=c.finish();assert len(result)<=1024,len(result)
+    return result
+
+def emit_rotator_colors(c, banana_only, raw, peeled):
+    def a(op,address):emit_scene_io(c,op,address)
+    def highlight_index():
+        a(0xad,0x83e3);c.emit(0x0a,0x0a);a(0x8d,0x83ea)
+        a(0xad,0x83e2);c.emit(*([0x4a]*HIGHLIGHT_SHIFT))
+        a(0x0d,0x83ea);c.emit(0x29,15,0xaa)
+    def before_late(early, late):
+        a(0xad,0x83e3);c.emit(0xc9,LATE_BANANA_START>>8)
+        c.branch(0x90,early);c.branch(0xd0,late)
+        a(0xad,0x83e2);c.emit(0xc9,LATE_BANANA_START&255)
+        c.branch(0x90,early)
     # Preserve v051's visual pulse phase; scene dispatch uses the corrected clock.
     a(0xad,0x0dd4);c.emit(0xc9,32912>>8);c.branch(0x90,'intro_base')
     c.emit(0xa2,16);a(0xad,0x0dd3);c.emit(0x38,0xe9,32912&255);a(0x8d,0x83ea)
@@ -265,20 +289,6 @@ def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,c
     # Bright yellow flesh with a lighter yellow highlight.
     c.emit(0xa9,0xec if not peeled else 0xea);a(0x8d,0xd016)
     c.label('highlight_done')
-    # Keep the previous ball and its DMA alive until the PMG helper can
-    # safely update it. A second wait may cross an entire frame boundary.
-    for addr,val in ((0xd01a,0),):
-        c.emit(0xa9,val);a(0x8d,addr)
-    if raw:c.emit(0xa9,0xff);a(0x8d,0x83fa)
-    c.emit(0x60)
-    for name in lms:
-        c.labels[name+'_offset']=c.labels[name]+1
-        c.labels[name+'_page']=c.labels[name]+2
-    if eye_shot:
-        c.label('eye_source_hi')
-        c.emit(*(0x40+i*(girl_eyes.FRAME_BYTES//256) for i in range(girl_eyes.FRAME_COUNT)))
-    result=c.finish();assert len(result)<=1024,len(result)
-    return result
 
 def banks():
     code=helper()

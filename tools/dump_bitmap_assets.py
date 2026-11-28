@@ -77,6 +77,7 @@ PALETTES = {
     'final-4': PAL_FINAL,
     'banana-4': PAL_BANANA,
     'tunnel-4': PAL_TUNNEL,
+    'eyes-4': gtia((0, *girl_eyes.PORTRAIT_INKS)),
 }
 
 PALETTE_NOTES = {
@@ -89,6 +90,7 @@ PALETTE_NOTES = {
     'hero-4': 'COLBK $00, COLPF0 $38, COLPF1 $68, COLPF2 $2A',
     'final-4': 'COLBK $00, COLPF0 $0E, COLPF1 $9A, COLPF2 $2C',
     'banana-4': 'representative banana pulse; hue pairs follow the music',
+    'eyes-4': 'Fixed portrait inks for skin, shadow and blonde highlights',
     'tunnel-4': 'representative hue pair; served colours change every frame',
 }
 
@@ -525,7 +527,8 @@ class Dump:
                      'organiczny tunel' if frame >= 48 else 'mozaika / tunel')
             self.add(Asset(
                 f'{gid}/frames', f'kaleido-{index:02d}', 160, height, 2, pixels,
-                'tunnel-4', 'tools/girl_eyes.py:pixels()' if eyes else 'tools/mosaic.py:pixels()',
+                'eyes-4' if eyes and native else 'tunnel-4',
+                'tools/girl_eyes.py:pixels()' if eyes else 'tools/mosaic.py:pixels()',
                 f'klatka {frame}: {usage}', 11 + group, offset,
                 '2bpp, 4 px/byte', True,
                 note='segment XEX %d' % segment_of(11 + group)))

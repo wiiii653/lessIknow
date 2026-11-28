@@ -49,7 +49,7 @@ TREVOR = [tuple(c) for c in trevor_awakens.COLORS]
 HERO = [atari_rgb(c) for c in (0x00, 0x38, 0x68, 0x2a)]
 FINAL = [atari_rgb(c) for c in (0x00, 0x0e, 0x9a, 0x2c)]
 ART = [tuple(c) for c in ART_PALETTE]
-EYES = [atari_rgb(c) for c in (0x00, 0x1a, 0x4a, 0x0e)]
+EYES = [atari_rgb(c) for c in (0, *girl_eyes.PORTRAIT_INKS)]
 
 
 def unpack2(data: bytes):

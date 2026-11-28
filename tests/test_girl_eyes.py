@@ -17,10 +17,7 @@ class GirlEyesTests(unittest.TestCase):
             self.assertEqual(m[0xd301],0xff)
             if START<=tick<END:
                 seen.add(expected)
-                palette={START:(0xf6,0xba,0x9a),START+32:(0x86,0x4a,0x9a),
-                         START+64:(0x86,0x4a,0x1a),START+96:(0x86,0x4a,0x1a),
-                         END-1:(0x16,0x7a,0x1a)}
-                self.assertEqual(m[0xd016:0xd019],list(palette[tick]))
+                self.assertEqual(m[0xd016:0xd019], [0x2c, 0x36, 0x1e], tick)
                 art=pixels(expected-60)
                 self.assertEqual(len(art), WIDTH*HEIGHT)
                 wanted=bytes(art[y//3*WIDTH+x] for y in range(192) for x in range(WIDTH))
