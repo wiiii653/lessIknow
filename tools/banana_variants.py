@@ -27,7 +27,7 @@ def peeled_tile():
         mask={(x,y) for y in range(64) for x in range(64) if inside(x+.5,y+.5,poly)}
         for x,y in mask:
             edge=any((x+dx,y+dy) not in mask for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)))
-            shadow=shade and (x+2,y) not in mask
+            shadow=shade and (x+3,y+2) not in mask
             tile[y*64+x]=0 if edge else 1 if shadow else ink
     # Curved exposed upper half and the still-covered lower half.
     shape(((37,5),(42,4),(46,9),(47,16),(45,24),(41,32),(35,39),
@@ -48,6 +48,13 @@ def peeled_tile():
         for y in range(64):
             for x in range(64):
                 if inside(x+.5,y+.5,poly):tile[y*64+x]=3
+    # The exposed flesh curves away from the light. Keep the longitudinal
+    # groove inside the flesh and the folded-back peel edges uninterrupted.
+    groove = ((41,8),(43,11),(42,18),(39,24),(35,28),(38,21),(40,15))
+    for y in range(8, 29):
+        for x in range(35, 44):
+            if tile[y*64+x] == 3 and inside(x+.5, y+.5, groove):
+                tile[y*64+x] = 1
     return bytes(tile)
 
 
