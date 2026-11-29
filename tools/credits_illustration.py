@@ -10,6 +10,27 @@ SOURCE = Path('assets/art/source/credits-192')
 SHOE = (112, 33, 136, 43)
 
 
+def shoe_finish(image, lifted):
+    """Trace the user's shoe corrections on the native 160 x 64 grid."""
+    # Fixed cuff, shared by the resting and raised shoe.
+    cyan = [(117,32),(110,33),(111,33),(118,33)]
+    # Alternate lace pairs follow the toe's upward tilt in the tap pose.
+    lace_rows = ((35,(122,123,126,127)),(36,(120,121,124,125))) if lifted else (
+        (36,(120,121,124,125)),(37,(122,123,126,127)))
+    cyan += [(x,y) for y,xs in lace_rows for x in xs]
+    # Extended shoe: connect the lace strip and give the side panel a
+    # continuous edge. The magenta sole remains the original silhouette.
+    cyan += [(139,49),(140,49),(133,50),(134,50),(135,50),(138,50),
+             (136,51),(134,52),(135,52),(136,52),
+             (130,53),(131,53),(132,53),(134,53),
+             (128,54),(129,54),(130,54),(131,54),(132,54)]
+    for point in cyan:
+        image.putpixel(point,2)
+    for point in ((125,49),(131,49),(132,49),(122,53)):
+        image.putpixel(point,0)
+    return image
+
+
 @lru_cache(maxsize=2)
 def actor(lifted=False):
     name = 'lifted.png' if lifted else 'rest.png'
@@ -64,7 +85,7 @@ def portrait(lifted=False):
     # away from the contour. Source black stays opaque inside the hair.
     image.paste(0, (11, 8), alpha)
     image.paste(indexed(figure), (8, 6), alpha)
-    return image
+    return shoe_finish(image,lifted)
 
 
 def lifted_rows():

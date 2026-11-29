@@ -40,6 +40,31 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 206](../releases/less-i-know-demo-prerelease-206-stereo.xex)
+applies the user's shoe corrections to the reclining boy: a fuller cuff,
+alternating cyan lace pairs on the bent-leg shoe, and a connected lace/side
+panel on the extended shoe. Resting details match the supplied screenshot on
+the native grid; the lifted toe carries the same pattern along its tilted
+upper. The current neon grid, body, face and magenta sole outlines are retained.
+[Before/after shoe details](../art-review/prerelease-206/shoe-details.png) ·
+[PAL playback](../art-review/prerelease-206/shoe-playback.gif) ·
+[User reference and registration](../assets/art/reference/credits-shoes-206/README.md)
+
+The resting portrait changes 35 native pixels, all confined to the shoes.
+Only 31 packed bytes differ in loader slot 53, including the shoe patches.
+The 24 × 10 animated patch remains 60 bytes per pose. Resolution, overscan,
+main code (2,425 bytes), shared rows (291), timing and verified free bank space
+(17,626 bytes) remain unchanged. The hardware XEX is 1,025,876 bytes, SHA-256
+`ac9dbafc14d4b3aaabaa061be0b65d4300cae87f001120511aecd83a75309012`.
+
+All 29 credits/finale tests and 300 bitmap bank comparisons passed. PAL 1088XE
+captures cover the tap, greetings and closing orbit/fade (125 samples), using
+Atari800 7.2.1, Altirra OS and stereo POKEY. Audio comparison with 205 yielded
+10,966,176 identical aligned stereo POKEY bytes (approximately 3,054.7 emulated
+seconds). Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 205
+
 [Prerelease 205](../releases/less-i-know-demo-prerelease-205-stereo.xex)
 adds beat-staggered PMG laughter during Trevor's entrance. Two “HA!” words
 launch at different times, arc outward, bounce and fade from cream through
