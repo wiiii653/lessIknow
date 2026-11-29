@@ -6,6 +6,7 @@ composition.
 
 ## Current builds
 
+- [Silly Venture 2026 WE final package](releases/less-i-know-sv2026we-final-release-135.tar.gz) contains stereo release 135, organizer documentation, PAL screenshots and checksums.
 - [Release 135](releases/less-i-know-demo-release-135-stereo.xex) fixes the black line on the girl’s jacket during the opening profile walk. [Comparison and test notes](art-review/release-135/README.md)
 - [Release 134](releases/less-i-know-demo-release-134-stereo.xex) is the latest release confirmed working on physical hardware by the user. It includes the graphics polish through prerelease 218 and the updated final card. [Hardware test notes](art-review/release-134/README.md)
 - [Release 133 / v390](releases/less-i-know-demo-release-133-stereo.xex) is the previous approved numbered release.
