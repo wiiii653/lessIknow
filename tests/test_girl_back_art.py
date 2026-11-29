@@ -1,6 +1,7 @@
 """Compare the encounter artwork with the actual v330 raster."""
 from hashlib import sha256
 import unittest
+from unittest.mock import patch
 
 from school_story import GIRL_PLACEMENTS, boy_poses, foreground_girl, party_girl, story_frames
 
@@ -35,7 +36,23 @@ class GirlBackArtTests(unittest.TestCase):
                             for i in range(y * width, (y + 1) * width)))
 
     def test_three_distant_views_show_the_blue_skirt_and_small_bolt(self):
-        first, second, doorway = story_frames()[3:]
+        from arena_art import background
+        current = story_frames()[3:]
+        with patch('arena_art.background', return_value=background(polished=False)):
+            reference = story_frames()[3:]
+        first, second, doorway = reference
+        # Keep the historical full-frame hashes below, and verify every opaque
+        # girl pixel independently of the newly polished arena behind her.
+        _, mask = party_girl()
+        for before, after, (left, top, width, height) in zip(reference, current, GIRL_PLACEMENTS[1:]):
+            for y in range(min(height,64-top)):
+                sy = (2*y+1)*64//(2*height)
+                for x in range(width):
+                    sx = (2*x+1)*48//(2*width)
+                    if left+x < 104 and mask[sy*48+sx]:
+                        for dy in range(3):
+                            n = ((top+y)*3+dy)*160+left+x
+                            self.assertEqual(before[n], after[n], (left,x,y,dy))
         # The first two shots also contain the raised whistling boy.
         girl_views = [b''.join(frame[y*160:y*160+81] for y in range(192))
                       for frame in (first, second)]

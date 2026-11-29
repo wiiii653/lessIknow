@@ -21,8 +21,8 @@ def logo(pixels,width,left,top,ink=3,small=False,alpha=None):
             if bit=='1' and (alpha is None or alpha[n]):pixels[n]=ink
 
 
-@lru_cache(maxsize=2)
-def background(interior=False):
+@lru_cache(maxsize=4)
+def background(interior=False, *, polished=True):
     name='arena-interior-v151.rgb' if interior else 'arena-exterior-v151.rgb'
     rgb=Path('build',name).read_bytes()
     assert len(rgb)==(160*56 if interior else 200*64)*3
@@ -37,7 +37,69 @@ def background(interior=False):
                 elif ink==1:p[n]=1 if 32<=y<=33 else 0
         for y in range(50,56):
             for x in range(160):p[y*160+x]=3
+    elif polished:
+        p = exterior_finish(p)
     return bytes(p)
+
+
+def exterior_finish(original):
+    """Model the existing facade on its 200x64 grid, retaining sign and curb."""
+    out = bytearray(original)
+    for y in range(64):
+        for x in range(200):
+            n = y*200+x
+            ink = original[n]
+            # Reflected sky breaks across the glazing, behind existing mullions.
+            glass = (24 <= y <= 27 and (x < 48 or x > 151)) or 39 <= y <= 49
+            if ink == 2 and glass:
+                band = (x + y//2) % 26
+                inset = all(original[n+d] == 2 for d in (-201,-200,-199,-1,1,199,200,201))
+                if band >= 17 and inset:
+                    out[n] = 0
+                elif band in (4, 5) and inset and y in (25, 26, 40, 41, 46, 47):
+                    out[n] = 3
+            # A dark lower lip makes the canopy project over the entrance.
+            if ink == 1 and y == 31 and 49 <= x <= 150:
+                out[n] = 0
+            # Shade the sides of the entrance piers, preserving their light faces.
+            if ink == 3 and 38 <= y <= 50 and x in (68, 69, 99, 100, 128, 129):
+                out[n] = 1
+            # Receding paving courses use the original perspective stripes.
+            if ink == 1 and y in (56, 61) and 8 < x < 192:
+                out[n] = 0
+            if ink == 1 and ((57 <= y <= 60 and (x+y//2) % 28 == 0) or
+                             (62 <= y <= 63 and (x+y//2+14) % 36 == 0)):
+                out[n] = 0
+    return out
+
+
+def restore_pan_background(frame, camera):
+    """Replace border-connected plate pixels, protecting enclosed actor ink."""
+    old = background(polished=False)
+    new = background()
+    available = {y*160+x for y in range(64) for x in range(160)
+                 if frame[y*160+x] == old[y*200+x+camera]}
+    # Matching blue can also occur inside the jacket. Protect each occupied
+    # actor row through its outermost non-plate pixels before flood filling.
+    for y in range(64):
+        occupied = [x for x in range(160) if y*160+x not in available]
+        if occupied:
+            available.difference_update(range(y*160+min(occupied), y*160+max(occupied)+1))
+    border = list(range(160)) + list(range(63*160,64*160))
+    border += [y*160+x for y in range(64) for x in (0,159)]
+    outside = set(border) & available
+    queue = deque(outside)
+    while queue:
+        n = queue.popleft(); x,y = n%160,n//160
+        for xx,yy in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+            j = yy*160+xx
+            if 0 <= xx < 160 and 0 <= yy < 64 and j in available and j not in outside:
+                outside.add(j);queue.append(j)
+    out = bytearray(frame)
+    for n in outside:
+        y,x = divmod(n,160)
+        out[n] = new[y*200+x+camera]
+    return out
 
 
 def inside(x,y,polygon):

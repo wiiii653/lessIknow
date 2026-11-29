@@ -16,6 +16,7 @@ COPY_FROM_BANK = DISPATCH + 15
 START=tick_at_bar(19,2)
 # Horizontal displacement of the face in the precomposed walk.
 FACE_OFFSETS = (0, 2, 4, 6, 8, 11, 13, 15, 17, 20, 22, 24, 26, 29, 31, 33, 35, 38)
+CAMERA_OFFSETS = (*range(17), 18)
 PARTY_FACE = ((53, 12, 0), (55, 14, 1), (54, 16, 1))
 # A softer temple/ear break and a clean chin highlight.
 PROFILE_POLISH = ((50, 11, 1), (50, 12, 1), (49, 13, 1), (54, 16, 3))
@@ -37,9 +38,10 @@ def party_frames():
 
 
 def frames():
+    from arena_art import restore_pan_background
     result = []
-    for original, offset in zip(party_frames(), FACE_OFFSETS):
-        frame = bytearray(original)
+    for original, offset, camera in zip(party_frames(), FACE_OFFSETS, CAMERA_OFFSETS):
+        frame = restore_pan_background(original, camera)
         for x, y, ink in PROFILE_POLISH:
             frame[y * 160 + x + offset] = ink
         # Remove the light Fuji stitching from the moving near sleeve.

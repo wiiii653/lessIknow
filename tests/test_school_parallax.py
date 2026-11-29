@@ -2,13 +2,15 @@
 from hashlib import sha256
 import unittest
 import test_sequence as sequence
-from school_parallax import FACE_OFFSETS, PROFILE_POLISH, frames, party_frames
+from school_parallax import CAMERA_OFFSETS, FACE_OFFSETS, PROFILE_POLISH, frames, party_frames
 
 class SchoolParallaxArtTests(unittest.TestCase):
     def test_v330_walk_with_profile_and_sleeve_polish(self):
         original = party_frames()
         self.assertEqual(sha256(b''.join(original)).hexdigest(),
                          'ca87ddba2adaed2cf082f42c4c013b3db221ce48e43803a956a1954b36b02fa4')
+        from arena_art import background
+        plate = background(polished=False)
         for i, (before, after, offset) in enumerate(zip(original, frames(), FACE_OFFSETS)):
             changed = {n: b for n, (a, b) in enumerate(zip(before, after)) if a != b}
             expected = {y * 160 + x + offset: ink for x, y, ink in PROFILE_POLISH}
@@ -17,7 +19,25 @@ class SchoolParallaxArtTests(unittest.TestCase):
                     pixel = y * 160 + x + offset
                     if before[pixel] == 3:
                         expected[pixel] = 1
-            self.assertEqual(changed, expected, i)
+            # Keep every character row intact, including jacket pixels which
+            # happen to match the original glass color.
+            camera = CAMERA_OFFSETS[i]
+            protected = set()
+            for y in range(64):
+                occupied = [x for x in range(160) if before[y*160+x] != plate[y*200+x+camera]]
+                if occupied:
+                    protected.update(range(y*160+min(occupied), y*160+max(occupied)+1))
+            self.assertEqual({n:v for n,v in changed.items() if n in protected}, expected, i)
+            self.assertTrue(set(changed)-protected, i)
+
+    def test_arena_finish_preserves_lettering_sky_and_interior(self):
+        from arena_art import background
+        old,new = background(polished=False),background()
+        self.assertEqual(len(new),200*64)
+        self.assertEqual(old[:12*200],new[:12*200])
+        for y in range(22,31):
+            self.assertEqual(old[y*200+49:y*200+151],new[y*200+49:y*200+151])
+        self.assertEqual(background(True,polished=False),background(True))
 
 
 @unittest.skipIf(sequence.MPU is None,'py65 required')

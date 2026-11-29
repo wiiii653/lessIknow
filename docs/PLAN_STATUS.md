@@ -40,6 +40,41 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 197](../releases/less-i-know-demo-prerelease-197-stereo.xex)
+refines the arena exterior in the first scene after the title. Inset glass
+shadows and small reflections, shaded entrance piers and perspective paving
+add depth to the existing building. The sign, clouds, building silhouette,
+character artwork, poses, camera offsets and musical staging are preserved.
+The treatment follows the original background through all eighteen panorama
+frames and the six encounter compositions.
+[Matched PAL comparison](../art-review/prerelease-197/arena-comparison.png) ·
+[Arrival panorama excerpt](../art-review/prerelease-197/arena-comparison.gif)
+
+The hardware XEX is 1,025,594 bytes, SHA-256
+`208026ddb89247c1ca675cf41c75a2fd9f25798a9ac648599e2089fd766a7d28`.
+The raw development XEX has SHA-256
+`7e7d6bbdaa5c3e48e80e759e9c60178c131c716d042adbe71a871f5e1eb561e8`.
+Changes occupy panorama banks 33–37 and the encounter's shared scanline
+artwork/tables. The shared pool remains at 289 rows, main code at 2,425 bytes
+and verified free space at 18,786 bytes. The existing 200 × 64 background is
+cropped into the original 160 × 64 compositions. Palette, row repetition,
+bank ownership and zero additional overscan remain unchanged.
+
+The full suite passed 234 of 235 checks; the remaining check included the
+old background in its character hashes. It now retains those historical hashes
+with the original plate and separately verifies every visible distant-girl pixel
+against the polished compositions. All three tests in that artwork module then
+passed. No production code changed after the full suite run.
+All 300 bitmap bank comparisons passed. Atari800 7.2.1, PAL 1088XE,
+Altirra OS and stereo POKEY produced 6,710,472 identical aligned POKEY bytes
+against 196, covering the full track. Matched captures cover the opening,
+arrival, foreground pass, whistle and doorway; the animated comparison has
+72 panorama samples. Character protection checks include the jacket pixels
+that share the glass color and the original boy portrait regions.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 196
+
 [Prerelease 196](../releases/less-i-know-demo-prerelease-196-stereo.xex)
 refines the montage eye close-up. Smaller pupils reveal the auburn irises;
 warm reflected light and paired catchlight pixels give the glance more depth.
