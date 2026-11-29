@@ -40,6 +40,43 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 198](../releases/less-i-know-demo-prerelease-198-stereo.xex)
+refines Trevor's near entrance, forward punch and raised-fist artwork. Broad
+fur highlights model the shoulders and forearms; chest, belly and fist shadow
+planes add depth. Small knuckle highlights follow the existing hand contours.
+The opposite-hand poses mirror the same refined art. Facial details, all black
+contours, silhouette geometry, the distant entrance and backgrounds are preserved.
+[Matched PAL comparison](../art-review/prerelease-198/trevor-comparison.png) ·
+[Punch combination excerpt](../art-review/prerelease-198/trevor-comparison.gif)
+
+The hardware XEX is 1,025,594 bytes, SHA-256
+`e7b1ab6ddda3ba6ab1ba47e39bdb7ee68342ade4b6d310a4669268401b24d000`.
+The raw development XEX has SHA-256
+`434ee183bf00cd4062a49483b2695b957886485407ea0d73f4441065f1542e8b`.
+All reconstructed bank differences are confined to the existing action bitmap
+slots in banks 38–53 and the 2,560-byte near entrance at $4A00–$53FF in bank 63.
+Runtime code, impact glyphs, ball contacts, palette and bank ownership are
+unchanged. The build retains 160 × 64 compositions, 289 shared rows,
+2,425 main-code bytes and 18,786 verified free bytes. Additional overscan is zero.
+
+The full suite passed 234 of 235 checks. The remaining flight check compared
+all pixels to historical v288 artwork; it now permits colored actor shading
+while retaining that reference for backgrounds and black contours. It also
+checks that every published bitmap is a complete current pose, allowing the
+existing cached tunnel-phase cadence. The revised flight check passed across
+five hits and nine flight ages. No production code changed after the full run.
+
+The three source poses re-ink 351, 552 and 632 existing colored pixels.
+A direct comparison verifies their facial regions, every black pixel and all
+pixels outside the actor masks against 197. All 300 bitmap bank comparisons
+passed. Atari800 7.2.1, PAL 1088XE, Altirra OS and stereo POKEY produced
+6,462,216 identical aligned POKEY bytes against 197, covering the full track.
+The review includes 152 matched PAL captures across entrance, action and both
+surrounding cuts, with 145 samples in the animated punch comparison.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 197
+
 [Prerelease 197](../releases/less-i-know-demo-prerelease-197-stereo.xex)
 refines the arena exterior in the first scene after the title. Inset glass
 shadows and small reflections, shaded entrance piers and perspective paving

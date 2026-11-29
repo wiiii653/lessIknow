@@ -110,6 +110,9 @@ class TrevorBangTests(unittest.TestCase):
 
     @unittest.skipUnless((sequence.ROOT/'build/visual-prototype-v288.xex').exists(), 'v288 comparison XEX required')
     def test_flight_preserves_front_buffer_and_trevor_graphics(self):
+        from trevor_polished import tunnel_frames, POLYGONS, CUTOUTS, inside
+        phase_art = [tunnel_frames(phase) for phase in range(16)]
+        valid_art = {pose: {phase[pose-2] for phase in phase_art} for pose in range(2,6)}
         reference = sequence.ROOT/'build/visual-prototype-v288.xex'
         cpu=sequence.MPU(memory=TrackedMemory(sequence.XEX.read_bytes()))
         old=sequence.MPU(memory=sequence.RuntimeMemory(reference.read_bytes()))
@@ -122,13 +125,25 @@ class TrevorBangTests(unittest.TestCase):
                 m.writes.clear(); sequence.execute(tick,cpu); sequence.execute(tick,old)
                 if enabled:self.assertFalse(any(active+0x180<=a<active+0x400 for a in m.writes),(index,age))
                 current=sequence.SequenceTests().raster(cpu);previous=sequence.SequenceTests().raster(old)
-                # v292 redraws Trevor's mouth, including mirrored punch poses.
+                # Flight callbacks must show the complete current illustration.
+                # Keep v288 as a geometry/background reference while allowing
+                # the intentional colored shading planes added in prerelease 198.
+                pose=m[0x83ed]
+                # A cached bitmap can retain the previous tunnel phase until
+                # publication; it must still be one complete approved frame.
+                native=b''.join(current[y*480:y*480+160] for y in range(64))
+                self.assertIn(native,valid_art[pose],(index,age))
+                self.assertEqual(current,bytes(native[y//3*160+x] for y in range(192) for x in range(160)),(index,age))
                 for y in range(192):
-                    if 57<=y<75:
-                        self.assertEqual(current[y*160:y*160+54],previous[y*160:y*160+54],(index,age,y))
-                        self.assertEqual(current[y*160+106:(y+1)*160],previous[y*160+106:(y+1)*160],(index,age,y))
-                    else:
-                        self.assertEqual(current[y*160:(y+1)*160],previous[y*160:(y+1)*160],(index,age,y))
+                    for x in range(160):
+                        a,b=current[y*160+x],previous[y*160+x]
+                        if a==b or (57<=y<75 and 54<=x<106):continue
+                        sx=159-x if pose in (4,5) else x
+                        shape=(pose-2)%2
+                        self.assertTrue(inside(sx+.5,y//3+.5,POLYGONS[shape]),(index,age,x,y))
+                        self.assertFalse(any(inside(sx+.5,y//3+.5,gap) for gap in CUTOUTS[shape]),(index,age,x,y))
+                        self.assertNotEqual(a,0,(index,age,x,y))
+                        self.assertNotEqual(b,0,(index,age,x,y))
 
     def test_flight_registers_commit_in_early_blanking(self):
         for age in (-48,-36,-1,80,120,135,136):
