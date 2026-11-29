@@ -40,6 +40,33 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 196](../releases/less-i-know-demo-prerelease-196-stereo.xex)
+refines the montage eye close-up. Smaller pupils reveal the auburn irises;
+warm reflected light and paired catchlight pixels give the glance more depth.
+Temple planes, short cheek accents and closed-lid shading model the face.
+The swept blonde hair, eye contours, brow placement, framing and four-phase
+animation remain in place.
+[Matched PAL comparison](../art-review/prerelease-196/eyes-comparison.png) ·
+[Full close-up excerpt](../art-review/prerelease-196/eyes-comparison.gif)
+
+The hardware XEX is 1,025,722 bytes, SHA-256
+`bcafe7589d3bfb0604c09ea45605091aa13a3225a451218c94b287e0f6ba0dff`.
+The raw development XEX has SHA-256
+`3a284bbb97330f8fd837cce2dabee79096a0150d29d349f0a4c93ab96543c6e2`.
+Only the four 2,560-byte eye bitmaps in bank 32 differ from 195; the rest
+of that bank, including its helper code, is identical. The 160 × 64 grid,
+four-color palette, three-scanline row repetition and zero additional overscan
+are unchanged. The build retains 289 shared rows, 2,425 main-code bytes
+and 18,786 verified free bytes.
+
+All 234 tests and 300 bitmap bank comparisons passed. Atari800 7.2.1, PAL 1088XE,
+Altirra OS and stereo POKEY produced 4,272,048 identical aligned POKEY bytes
+against 195, covering the full track. The playback comparison contains
+190 matched PAL frame captures through the complete eye window; additional
+captures cover both surrounding cuts. Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 195
+
 [Prerelease 195](../releases/less-i-know-demo-prerelease-195-stereo.xex)
 restores the pre-polish profile and front-solo gym backgrounds from `ce13d64`
 while retaining the polished dancer graphics. The original window outlines,

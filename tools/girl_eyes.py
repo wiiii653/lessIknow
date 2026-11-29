@@ -57,6 +57,15 @@ def portrait(phase):
     pen = ImageDraw.Draw(image)
     pen.rectangle((16, 12, 144, 51), fill=1)
 
+    # Broad native-pixel planes model the temples without changing the crop.
+    # Keep the bridge clear for the existing moving PMG ornament.
+    pen.polygon([(16,24),(21,30),(24,39),(30,44),(23,43),(19,39),(16,36)], fill=2)
+    pen.polygon([(144,25),(139,32),(138,38),(131,44),(139,42),(144,37)], fill=2)
+    pen.line([(28,41),(33,43),(38,43)], fill=2)
+    pen.line([(122,43),(127,42),(130,40)], fill=2)
+    pen.line([(35,41),(40,42),(45,42)], fill=3)
+    pen.line([(115,42),(120,41),(123,40)], fill=3)
+
     # Trace the swept forelock and tapered upper lid from the lead dancer
     # (act2_ribbon_dancer_v136, top-left pose). Keep the crop and eye centres
     # fixed as the irises travel and the lids close.
@@ -65,7 +74,10 @@ def portrait(phase):
     pen.polygon([(125,12),(144,12),(144,42),(141,34),(135,24),(137,32),
                  (132,23),(133,20)], fill=3)
     pen.line([(127,12),(134,17),(139,25)], fill=2)
+    pen.line([(29,13),(24,18),(21,24)], fill=1)
+    pen.line([(133,13),(138,19),(141,26)], fill=1)
     pen.line([(78,36),(77,41),(74,45)], fill=2)
+    pen.line([(81,38),(81,42),(80,44)], fill=3)
 
     for center in (47, 113):
         inward = 1 if center == 47 else -1
@@ -81,8 +93,11 @@ def portrait(phase):
         contour([(-20,25),(-10,23),(-2,23),(-9,24)], 2)
 
         if phase == 2:
+            contour([(-18,29),(-9,31),(2,32),(14,31),(19,30),
+                     (13,33),(2,34),(-9,33)], 2)
             contour([(-24,30),(-17,33),(-7,35),(2,35),(14,34),(22,32),
                      (15,35),(4,37),(-7,37),(-17,35)], 0)
+            contour([(-21,34),(-25,33),(-23,36),(-19,36)], 0)
             continue
 
         # The dark line sits mainly above the iris. The lighter lower lid
@@ -96,10 +111,16 @@ def portrait(phase):
             for x in range(pupil-8, pupil+9):
                 distance = ((x-pupil)/7)**2 + ((y-32)/7)**2
                 if distance <= 1 and image.getpixel((x, y)) == 3:
-                    image.putpixel((x, y), 0 if distance < .52 else 2)
-        pen.point((pupil-2, 30), fill=3)
+                    # A smaller pupil leaves an auburn iris visible; the
+                    # lower iris catches reflected warm light from the cheek.
+                    ink = 0 if distance < .30 else 2
+                    if .40 < distance < .84 and y >= 35:
+                        ink = 1
+                    image.putpixel((x, y), ink)
         contour([(-26,29),(-20,30),(-11,27),(-2,26),(8,27),(16,29),
                  (22,32),(13,30),(5,29),(-3,28),(-12,29),(-20,33)], 0)
+        pen.line([(pupil-2,31),(pupil-1,31)], fill=3)
+        pen.point((pupil+2,35), fill=1)
     return image.tobytes()
 
 
