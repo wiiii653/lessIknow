@@ -40,6 +40,28 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 216](../releases/less-i-know-demo-prerelease-216-stereo.xex)
+adds a repeating brightness swell to the restored spiral ring. Its existing
+hue cycle continues while luminance rises to $0E and returns to the original
+$08 early / $0A late baseline over 64 PAL frames. The ring shares its ink
+with the spiral blade highlights, which brighten with it. The two base
+colors, organic tunnel, PMG, bitmap geometry and scene timing remain unchanged.
+[PAL comparison](../art-review/prerelease-216/ring-pulse-comparison.png) ·
+[PAL animation](../art-review/prerelease-216/ring-pulse-pal.gif) ·
+[Validation](../art-review/prerelease-216/README.md)
+
+Only renderer code/data in slots 25–31 changes: $7C00–$7E1E, 543 bytes,
+64 more per bank (448 total). No additional bank is used. The build retains
+291 shared rows and 2,425 main-code bytes; every bitmap is identical to 215.
+All 249 regression tests and 300 bitmap comparisons passed. Atari800 PAL
+1088XE stereo output matched
+10,629,648 aligned POKEY bytes against 215; 81 paired PAL captures
+cover the pulse. Physical AVG/Rambo playback is pending.
+The hardware XEX is 1,030,368 bytes, SHA-256
+`070d11091fbe869d7f952c544b0a5ff14848d37553a4909fb7c2cc12abdcef8d`.
+
+### Graphics prerelease 215
+
 [Prerelease 215](../releases/less-i-know-demo-prerelease-215-stereo.xex)
 refines Trevor's first two entrance shots. The distant face gains a readable
 brow, eyes, nose and grin where the original sampling erased those features.

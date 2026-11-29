@@ -2,7 +2,7 @@
 from artifact import XEX, METADATA
 import unittest
 import test_sequence as sequence
-from mosaic import pixels, KALEIDO_START, palette_pairs, HIGHLIGHT_SHIFT
+from mosaic import pixels, KALEIDO_START, palette_pairs, HIGHLIGHT_SHIFT, RING_LUMA_BOOST
 from crush_portraits import START as CRUSH_START
 from test_engine_cache import TrackedMemory
 from school_portrait_bank import loader, bank_value
@@ -57,7 +57,36 @@ class MosaicTests(unittest.TestCase):
         for tick, luma in ((tick_at_bar(96)+16, 8), (tick_at_bar(110)+16, 10)):
             cpu = sequence.execute(tick, cpu)
             expected_hue = palette_pairs()[(tick >> HIGHLIGHT_SHIFT) & 15][0]
+            if 32 <= cpu.memory[0x83ed] < 48:
+                luma = min(14, luma + RING_LUMA_BOOST[(tick >> 3) & 31])
             self.assertEqual(cpu.memory[0xd018] & 0xfe, (expected_hue << 4) | luma)
+
+    def test_spiral_ring_brightens_and_returns_without_pulsing_organic_tunnel(self):
+        from post_trevor_director import LATE_BANANA_START
+        cpu = None
+        levels = []
+        for tick in range(12032, 12288, 4):
+            cpu = sequence.execute(tick, cpu)
+            self.assertTrue(32 <= cpu.memory[0x83ed] < 48)
+            ink = cpu.memory[0xd018]
+            self.assertEqual(ink >> 4, palette_pairs()[(tick >> 6) & 15][0])
+            levels.append(ink & 14)
+        self.assertEqual((levels[0], levels[32], levels[-1]), (8, 14, 8))
+        self.assertEqual(set(levels), {8, 10, 12, 14})
+        self.assertEqual(levels[:33], sorted(levels[:33]))
+        self.assertEqual(levels[32:], sorted(levels[32:], reverse=True))
+        # Exercise both the original late base brightness and the unaffected
+        # organic motif, including a callback immediately after the pulse.
+        for late in (False, True):
+            for organic in (False, True):
+                if late and organic:
+                    continue  # The current director has no late organic cut.
+                tick = next(t for t in range(LATE_BANANA_START if late else 11968, END)
+                            if (48 <= frame_at(t) < 60 if organic else 32 <= frame_at(t) < 48)
+                            and ((t >> 3) & 31) == 16)
+                cpu = sequence.execute(tick, cpu)
+                self.assertEqual(cpu.memory[0xd018] & 14,
+                                 (10 if late else 8) if organic else 14)
 
     def test_all_frames_and_inactive_buffer_ownership(self):
         cpu=sequence.MPU(memory=TrackedMemory(XEX.read_bytes()))

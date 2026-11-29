@@ -1,0 +1,106 @@
+{
+  "reference": "prerelease-215",
+  "candidate": "less-i-know-demo-prerelease-216-stereo.xex",
+  "sha256": "070d11091fbe869d7f952c544b0a5ff14848d37553a4909fb7c2cc12abdcef8d",
+  "size": 1030368,
+  "bank_changes": [
+    {
+      "slot": 25,
+      "changed_bytes": 103
+    },
+    {
+      "slot": 26,
+      "changed_bytes": 103
+    },
+    {
+      "slot": 27,
+      "changed_bytes": 103
+    },
+    {
+      "slot": 28,
+      "changed_bytes": 103
+    },
+    {
+      "slot": 29,
+      "changed_bytes": 103
+    },
+    {
+      "slot": 30,
+      "changed_bytes": 103
+    },
+    {
+      "slot": 31,
+      "changed_bytes": 103
+    }
+  ],
+  "bank_count": 64,
+  "unique_rows": 291,
+  "main_code_bytes": 2425,
+  "helper_bytes": 543,
+  "helper_growth_bytes_per_bank": 64,
+  "total_bank_growth_bytes": 448,
+  "bitmap_data_unchanged": true,
+  "ring_luminance_boost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    4,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+  ],
+  "period_player_ticks": 256,
+  "period_pal_frames": 64,
+  "sample_player_ticks": 8,
+  "early_luminance_range": [
+    8,
+    14
+  ],
+  "late_luminance_range": [
+    10,
+    14
+  ],
+  "shared_ink": "Spiral ring and blade highlights (PF2)",
+  "base_tunnel_inks_unchanged": true,
+  "physical_playback": "not tested",
+  "bitmap_comparisons_passed": 300,
+  "aligned_stereo_POKEY_bytes": 10629648,
+  "paired_pal_samples": 81,
+  "capture_ticks": [
+    12000,
+    12320
+  ],
+  "emulator": "Atari800 7.2.1, PAL 1088XE, Altirra OS",
+  "pal_changed_pixels_at_baseline_peak_return": {
+    "12032": 0,
+    "12160": 53304,
+    "12288": 0
+  },
+  "regression_tests_passed": 249,
+  "regression_seconds": 190.22
+}

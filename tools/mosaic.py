@@ -20,6 +20,10 @@ TABLE_LIMIT=0xe180
 PUBLISH_START=124
 PUBLISH_LIMIT=128
 HIGHLIGHT_SHIFT=6  # Hold each hue for 16 PAL frames.
+# One gentle brightness swell over 64 PAL frames, sampled every two frames.
+# The existing hue cycle remains independent. Atari luminance uses even steps.
+RING_LUMA_BOOST = tuple(2*round(3*(0.5-0.5*math.cos(i*math.tau/32)))
+                        for i in range(32))
 KALEIDO_START=tick_at_bar(32)
 TREVOR_START=tick_at_bar(88)-4000
 
@@ -223,6 +227,8 @@ def helper(origin=ENTRY,copy_entry=COPY_PAGES,cache_key=None,banana_only=False,c
     if eye_shot:
         c.label('eye_source_hi')
         c.emit(*(0x40+i*(girl_eyes.FRAME_BYTES//256) for i in range(girl_eyes.FRAME_COUNT)))
+    elif not banana_only:
+        c.label('ring_luma_boost');c.emit(*RING_LUMA_BOOST)
     result=c.finish();assert len(result)<=1024,len(result)
     return result
 
@@ -285,6 +291,15 @@ def emit_rotator_colors(c, banana_only, raw, peeled):
         c.emit(0xa9,0x08)
         c.label('tunnel_luma')
         c.jump(0x8d,'highlight_luma')
+        # Only the spiral (IDs 32–47) contains the restored party ring.
+        # Add to its original early/late luminance and cap at maximum brightness.
+        a(0xad,0x83ed);c.emit(0xc9,48);c.branch(0xb0,'ring_luma_ready')
+        a(0xad,0x83e2);c.emit(0x4a,0x4a,0x4a,0x29,31,0xaa)
+        c.jump(0xbd,'ring_luma_boost');c.emit(0x18)
+        c.jump(0x6d,'highlight_luma');c.emit(0xc9,15)
+        c.branch(0x90,'ring_luma_store');c.emit(0xa9,14)
+        c.label('ring_luma_store');c.jump(0x8d,'highlight_luma')
+        c.label('ring_luma_ready')
         highlight_index()
         c.jump(0xbd,'hue_pairs');c.emit(0x29,0xf0,0x09)
         c.label('highlight_luma');c.emit(0)
