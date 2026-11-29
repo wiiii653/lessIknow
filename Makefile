@@ -47,8 +47,8 @@ build/kaleidoscope.xex: less-i-know-release-v035.xex build/kaleidoscope.gray too
 clean:
 	rm -f build/kaleidoscope.gray build/visual-prototype-dev.xex build/visual-prototype-dev.json build/title.gray build/title.pgm build/kaleidoscope.xex
 
-build/practice-storyboard.rgb: assets/art/source/act1_practice_storyboard_v011.png
-	$(CONVERT) $< -filter point -resize 160x192\! -depth 8 rgb:$@
+build/practice-storyboard.rgb: assets/art/source/act1_practice_storyboard_v011.png tools/prepare_practice_art.py
+	$(PYTHON) tools/prepare_practice_art.py
 
 build/crush-portraits.rgb: assets/art/source/act2_cheer_performance_v015.png
 	$(CONVERT) $< -filter point -resize 160x104\! -depth 8 rgb:$@

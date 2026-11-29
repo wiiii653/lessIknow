@@ -40,6 +40,31 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 204](../releases/less-i-know-demo-prerelease-204-stereo.xex)
+normalizes the training storyboard's screen coverage. Previously ImageMagick
+resized the whole 944 × 1667 sheet to 160 × 192, including uneven black panel
+gutters; only the close-up had a one-column matte workaround. All three shots
+already used 160 × 64 native pixels, but their artwork did not fill equal bounds.
+
+The converter now extracts three equal 936 × 547 artwork windows and samples
+each independently to 160 × 64. Each native row still occupies exactly three
+scanlines: all shots use the same 160-color-clock × 192-scanline picture, with
+the same proportions and no added overscan. The obsolete close-up-only edge
+patch is removed. Camera compositions, cuts, overlay positions and timing are
+preserved. [Matched PAL shots](../art-review/prerelease-204/training-resolution-comparison.png)
+
+Only bank 7 changes: the training atlas and the close-up overlay masks derived
+from its pixels. The build retains 291 shared rows and 2,425 main-code bytes;
+no new buffers or bank allocations are introduced. The hardware XEX is
+1,025,801 bytes, SHA-256
+`ca8a111d9536384dd8a4bc678f183a42f290fbf765d3fccdd6b1f0767e6d7710`.
+All 239 tests and 300 bitmap bank comparisons passed. PAL 1088XE emulator
+captures check all three shots at ticks 6100, 7100 and 8100. With Altirra OS and
+stereo POKEY, 10,990,440 aligned register bytes match 203 (approximately
+3,061.5 emulated seconds). Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 203
+
 [Prerelease 203](../releases/less-i-know-demo-prerelease-203-stereo.xex)
 restores the original TRON-style cyan/magenta grid behind the credits and
 greetings, replacing the staggered wooden court. The grid matches the renderer
