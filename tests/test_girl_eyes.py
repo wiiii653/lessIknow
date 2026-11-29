@@ -4,6 +4,29 @@ import test_sequence as sequence
 from girl_eyes import START, END, HEIGHT, WIDTH, frame_at, pixels
 import post_trevor_director as director
 
+class EyeArtworkTests(unittest.TestCase):
+    def test_glances_move_together_and_blink_keeps_face_registered(self):
+        from girl_eyes_art import frames, eye_layers, EYE_WINDOWS
+        art = frames()
+        master, layers = eye_layers()
+        self.assertEqual(art[1], master)
+        self.assertEqual(len(set(art)), 4)
+        windows = {y*WIDTH+x for x0,y0,x1,y1 in EYE_WINDOWS
+                   for y in range(y0,y1) for x in range(x0,x1)}
+        for frame in art:
+            self.assertEqual(len(frame), WIDTH*HEIGHT)
+            self.assertEqual(set(frame), {0,1,2,3})
+            self.assertTrue(all(frame[n] == master[n]
+                                for n in range(len(master)) if n not in windows))
+        for aperture, iris in layers:
+            pupil = {n for n, ink in iris.items() if ink == 0}
+            self.assertGreater(len(pupil), 12)
+            for phase, offset in ((0,-6),(3,6)):
+                self.assertTrue(all(n+offset in aperture and art[phase][n+offset] == 0
+                                    for n in pupil))
+            # A closed lid must remove all cream sclera and iris catchlights.
+            self.assertFalse(any(art[2][n] == 3 for n in aperture))
+
 @unittest.skipIf(sequence.MPU is None, 'py65 required')
 class GirlEyesTests(unittest.TestCase):
     def test_scene_boundaries_animation_and_bank_restoration(self):

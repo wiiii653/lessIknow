@@ -40,6 +40,30 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 218](../releases/less-i-know-demo-prerelease-218-stereo.xex)
+refines the eye close-up using the launch/kiss girl's illustration as its
+style and identity reference. Rounder irises, smaller pupils, tapered lashes,
+cleaner brows and lighter lower lids improve the portrait. All four phases
+share one registered face: the irises shift inside fixed apertures, while
+the blink changes only the eyelid windows. The full-screen framing, original
+four-ink palette, phase timing and PMG overlay remain.
+[PAL comparison](../art-review/prerelease-218/eyes-pal-comparison.png) ·
+[PAL animation](../art-review/prerelease-218/eyes-pal-playback.gif) ·
+[Source and prompts](../assets/art/source/eyes-218/README.md) ·
+[Validation](../art-review/prerelease-218/README.md)
+
+Only bitmap data in slot 32, $4000–$67FF, changes: four 160 × 64 images,
+10,240 bytes total, displayed over 192 scanlines. No runtime memory is added.
+The build retains 64 banks, 292 shared rows and 2,425 main-code bytes; all
+other prototype segments are identical to 217. All 251 regression tests and
+300 bitmap comparisons passed. Atari800 PAL 1088XE stereo output matched 10,792,728 aligned POKEY
+bytes against 217; 104 paired PAL samples cover the glance/blink sequence.
+Physical AVG/Rambo playback is pending.
+The hardware XEX is 1,030,320 bytes, SHA-256
+`4cf89e59cb6b634bef8d7d87d84dcbc30fcd504affc540d954712a78f3a305a7`.
+
+### Graphics prerelease 217
+
 [Prerelease 217](../releases/less-i-know-demo-prerelease-217-stereo.xex)
 replaces the mixed sports-court markings and paving overlay in front of
 ATARI ARENA with one paved pedestrian forecourt. Native rows 54–63 of the
