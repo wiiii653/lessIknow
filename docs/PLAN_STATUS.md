@@ -40,6 +40,31 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 215](../releases/less-i-know-demo-prerelease-215-stereo.xex)
+refines Trevor's first two entrance shots. The distant face gains a readable
+brow, eyes, nose and grin where the original sampling erased those features.
+The near face has clearer eyes and a stronger smile; both actors gain interior
+fur shading. The original gym, silhouette, door grips, body contours, hair,
+ears, palette, timing, laughter and later action poses remain.
+[PAL comparison](../art-review/prerelease-215/trevor-pal-comparison.png) ·
+[PAL excerpts](../art-review/prerelease-215/trevor-pal-playback.gif) ·
+[Sources and prompts](../assets/art/source/trevor-215/README.md) ·
+[Validation](../art-review/prerelease-215/README.md)
+
+The source changes affect 67 distant-shot pixels and 538 near-shot pixels.
+Only the existing entrance images in slot 63, $4000–$53FF, differ from 214;
+all other banks and code are byte-identical. Resource use remains 64 banks,
+291 shared rows, 2,425 main-code bytes and 160 × 64 images displayed over
+192 scanlines. There is no additional overscan or runtime memory.
+All 248 regression tests and 300 bitmap comparisons passed. Atari800 PAL
+1088XE stereo output
+matched 10,376,280 aligned POKEY bytes against 214; 72 matched PAL captures
+cover excerpts of both shots. Physical AVG/Rambo playback is pending.
+The hardware XEX is 1,029,948 bytes, SHA-256
+`5cce31e4cf3ce4d86bd51d3fa7c3880ecbb6722abd142779d84d5385f5ae4ec8`.
+
+### Graphics prerelease 214
+
 [Prerelease 214](../releases/less-i-know-demo-prerelease-214-stereo.xex)
 restores the party version's expanding oval ring over the current spiral
 blades. The ring uses release 058's original coordinates, phase and highlight

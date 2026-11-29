@@ -155,6 +155,9 @@ def frames():
                         pixels[y*160+x] = 3
         if i:
             pixels = model_actor(pixels, i)
+        if i < 2:
+            from trevor_entrance_art import refine
+            pixels = refine(pixels, i)
         out.append(bytes(pixels))
     mask = entrance_mask()
     near = out[1]
