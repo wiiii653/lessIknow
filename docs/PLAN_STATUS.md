@@ -63,6 +63,11 @@ captures check all three shots at ticks 6100, 7100 and 8100. With Altirra OS and
 stereo POKEY, 10,990,440 aligned register bytes match 203 (approximately
 3,061.5 emulated seconds). Physical AVG/Rambo playback is pending.
 
+A subsequent [whole-demo resolution audit](../art-review/resolution-audit-204/README.md)
+checked all 299 asset geometries, 300 bank comparisons, 80 runtime bitmap
+display lists and 82 PAL captures. No further fitting defect was found; no
+production art or release binary changed for the audit.
+
 ### Graphics prerelease 203
 
 [Prerelease 203](../releases/less-i-know-demo-prerelease-203-stereo.xex)

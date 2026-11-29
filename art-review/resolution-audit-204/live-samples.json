@@ -1,0 +1,330 @@
+[
+  {
+    "requested": 512,
+    "captured": 512
+  },
+  {
+    "requested": 1100,
+    "captured": 1100
+  },
+  {
+    "requested": 1600,
+    "captured": 1600
+  },
+  {
+    "requested": 2800,
+    "captured": 2800
+  },
+  {
+    "requested": 3100,
+    "captured": 3100
+  },
+  {
+    "requested": 3704,
+    "captured": 3704
+  },
+  {
+    "requested": 4250,
+    "captured": 4252
+  },
+  {
+    "requested": 4500,
+    "captured": 4500
+  },
+  {
+    "requested": 4900,
+    "captured": 4900
+  },
+  {
+    "requested": 5300,
+    "captured": 5300
+  },
+  {
+    "requested": 5700,
+    "captured": 5700
+  },
+  {
+    "requested": 6100,
+    "captured": 6100
+  },
+  {
+    "requested": 7100,
+    "captured": 7100
+  },
+  {
+    "requested": 8100,
+    "captured": 8100
+  },
+  {
+    "requested": 9300,
+    "captured": 9300
+  },
+  {
+    "requested": 10100,
+    "captured": 10100
+  },
+  {
+    "requested": 11500,
+    "captured": 11500
+  },
+  {
+    "requested": 11991,
+    "captured": 11992
+  },
+  {
+    "requested": 12365,
+    "captured": 12368
+  },
+  {
+    "requested": 12739,
+    "captured": 12740
+  },
+  {
+    "requested": 13113,
+    "captured": 13116
+  },
+  {
+    "requested": 13487,
+    "captured": 13488
+  },
+  {
+    "requested": 13861,
+    "captured": 13864
+  },
+  {
+    "requested": 14235,
+    "captured": 14236
+  },
+  {
+    "requested": 14609,
+    "captured": 14612
+  },
+  {
+    "requested": 15100,
+    "captured": 15100
+  },
+  {
+    "requested": 16200,
+    "captured": 16200
+  },
+  {
+    "requested": 17500,
+    "captured": 17500
+  },
+  {
+    "requested": 18700,
+    "captured": 18700
+  },
+  {
+    "requested": 19900,
+    "captured": 19900
+  },
+  {
+    "requested": 20500,
+    "captured": 20500
+  },
+  {
+    "requested": 20966,
+    "captured": 20968
+  },
+  {
+    "requested": 21340,
+    "captured": 21340
+  },
+  {
+    "requested": 21800,
+    "captured": 21800
+  },
+  {
+    "requested": 22500,
+    "captured": 22500
+  },
+  {
+    "requested": 23200,
+    "captured": 23200
+  },
+  {
+    "requested": 23700,
+    "captured": 23700
+  },
+  {
+    "requested": 24200,
+    "captured": 24200
+  },
+  {
+    "requested": 25500,
+    "captured": 25500
+  },
+  {
+    "requested": 27000,
+    "captured": 27000
+  },
+  {
+    "requested": 28500,
+    "captured": 28500
+  },
+  {
+    "requested": 29680,
+    "captured": 29680
+  },
+  {
+    "requested": 29941,
+    "captured": 29944
+  },
+  {
+    "requested": 30315,
+    "captured": 30316
+  },
+  {
+    "requested": 30689,
+    "captured": 30692
+  },
+  {
+    "requested": 31063,
+    "captured": 31064
+  },
+  {
+    "requested": 31437,
+    "captured": 31440
+  },
+  {
+    "requested": 31811,
+    "captured": 31812
+  },
+  {
+    "requested": 32185,
+    "captured": 32188
+  },
+  {
+    "requested": 32559,
+    "captured": 32560
+  },
+  {
+    "requested": 32933,
+    "captured": 32936
+  },
+  {
+    "requested": 33307,
+    "captured": 33308
+  },
+  {
+    "requested": 33680,
+    "captured": 33680
+  },
+  {
+    "requested": 34054,
+    "captured": 34056
+  },
+  {
+    "requested": 34428,
+    "captured": 34428
+  },
+  {
+    "requested": 34802,
+    "captured": 34804
+  },
+  {
+    "requested": 35176,
+    "captured": 35176
+  },
+  {
+    "requested": 35550,
+    "captured": 35552
+  },
+  {
+    "requested": 35924,
+    "captured": 35924
+  },
+  {
+    "requested": 36298,
+    "captured": 36300
+  },
+  {
+    "requested": 36672,
+    "captured": 36672
+  },
+  {
+    "requested": 37046,
+    "captured": 37048
+  },
+  {
+    "requested": 37420,
+    "captured": 37420
+  },
+  {
+    "requested": 37794,
+    "captured": 37796
+  },
+  {
+    "requested": 38168,
+    "captured": 38168
+  },
+  {
+    "requested": 38542,
+    "captured": 38544
+  },
+  {
+    "requested": 38729,
+    "captured": 38732
+  },
+  {
+    "requested": 39290,
+    "captured": 39292
+  },
+  {
+    "requested": 39500,
+    "captured": 39500
+  },
+  {
+    "requested": 39664,
+    "captured": 39664
+  },
+  {
+    "requested": 39900,
+    "captured": 39900
+  },
+  {
+    "requested": 40038,
+    "captured": 40040
+  },
+  {
+    "requested": 40412,
+    "captured": 40412
+  },
+  {
+    "requested": 40786,
+    "captured": 40788
+  },
+  {
+    "requested": 41160,
+    "captured": 41160
+  },
+  {
+    "requested": 41534,
+    "captured": 41536
+  },
+  {
+    "requested": 42552,
+    "captured": 42552
+  },
+  {
+    "requested": 47520,
+    "captured": 47520
+  },
+  {
+    "requested": 51352,
+    "captured": 51352
+  },
+  {
+    "requested": 51960,
+    "captured": 51960
+  },
+  {
+    "requested": 52100,
+    "captured": 52100
+  },
+  {
+    "requested": 53000,
+    "captured": 53000
+  }
+]

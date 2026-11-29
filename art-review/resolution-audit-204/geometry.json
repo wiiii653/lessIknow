@@ -1,0 +1,2989 @@
+{
+  "manifest_sha256": "eb381a428aa2464f501d800b618264a8acfb4377128a22a276c303a3f35e47a5",
+  "source": {
+    "xex": "build/visual-prototype-dev.xex",
+    "sha256": "d88c9280e2dfec9a6175112086a4ea74cd1bf7ac94ecd3884717d4f2b42a45e6",
+    "bank_segments": 64
+  },
+  "assets_checked": 299,
+  "geometry_failures": 0,
+  "assets": [
+    {
+      "path": "01-intro/plasma/plasma-00.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-01.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-02.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-03.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-04.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-05.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-06.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-07.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-08.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-09.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-10.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-11.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-12.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-13.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-14.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/plasma/plasma-15.png",
+      "native": [
+        80,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-00.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-01.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-02.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-03.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-04.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-05.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-06.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "bottom",
+        "left"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-07.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-08.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-09.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-10.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-11.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-12.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-13.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-14.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-15.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-16.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-17.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left"
+      ]
+    },
+    {
+      "path": "01-intro/title-masks/title-mask-18.png",
+      "native": [
+        80,
+        32
+      ],
+      "role": "mask",
+      "black_edges_for_review": [
+        "bottom",
+        "left"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-00.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-01.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-02.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-03.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-04.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-05.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-06.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-07.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-08.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-09.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-10.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-11.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-12.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-13.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-14.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-15.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-16.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/pan/pan-17.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/story/story-00.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/story/story-01.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "02-school/story/story-02.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/story/story-03.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "02-school/story/story-04.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "02-school/story/story-05.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/portrait/girl-portrait.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "02-school/practice/practice-storyboard.png",
+      "native": [
+        160,
+        192
+      ],
+      "role": "atlas",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "03-dance/front/front-00.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-01.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-02.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-03.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-04.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-05.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-06.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-07.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-08.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-09.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-10.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-11.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-12.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-13.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-14.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-15.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-16.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-17.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-18.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-19.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-20.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-21.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-22.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-23.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-24.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-25.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-26.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-27.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-28.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-29.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-30.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-31.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-32.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-33.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-34.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/front/front-35.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-00.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-01.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-02.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-03.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-04.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-05.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-06.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/side/side-07.png",
+      "native": [
+        68,
+        56
+      ],
+      "role": "sprite",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-00.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-01.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-02.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-03.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-04.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-05.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-06.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-07.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-08.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-09.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-10.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-11.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-12.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "03-dance/inbetweens/inbetween-13.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-00.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-01.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-02.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-03.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-04.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-05.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-06.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-07.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-08.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-09.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-10.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-11.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-12.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-13.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-14.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-15.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-16.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-17.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-18.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-19.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-20.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-21.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-22.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-23.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-24.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-25.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-26.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-27.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-28.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-29.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-30.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "04-kaleidoscope/frames/kaleido-31.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "path": "05-bananas/v0/frame-00.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-01.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-02.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-03.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-04.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-05.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-06.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-07.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-08.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-09.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-10.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-11.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-12.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-13.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-14.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-15.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-16.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-17.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-18.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-19.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-20.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-21.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-22.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-23.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-24.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-25.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-26.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-27.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-28.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-29.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-30.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v0/frame-31.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-00.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-01.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-02.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-03.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-04.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-05.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-06.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-07.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-08.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-09.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-10.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-11.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-12.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-13.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-14.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-15.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-16.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-17.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-18.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-19.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-20.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-21.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-22.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-23.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-24.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-25.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-26.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-27.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-28.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-29.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-30.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "05-bananas/v1/frame-31.png",
+      "native": [
+        160,
+        96
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/panels/panel-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/panels/panel-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/panels/panel-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/panels/panel-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-00-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-00-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-00-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-00-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-01-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-01-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-01-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-01-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-02-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-02-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-02-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-02-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-03-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-03-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-03-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-03-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-04-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-04-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-04-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-04-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-05-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-05-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-05-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-05-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-06-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-06-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-06-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-06-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-07-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-07-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-07-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-07-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-08-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-08-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-08-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-08-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-09-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-09-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-09-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-09-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-10-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-10-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-10-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-10-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-11-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-11-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-11-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-11-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-12-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-12-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-12-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-12-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-13-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-13-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-13-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-13-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-14-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-14-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-14-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-14-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-15-stage-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-15-stage-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-15-stage-2.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/tunnel/phase-15-stage-3.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "06-trevor/legacy/legacy-0.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "legacy",
+      "black_edges_for_review": [
+        "right"
+      ]
+    },
+    {
+      "path": "06-trevor/legacy/legacy-1.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "legacy",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-0.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-1.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-2.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-3.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-4.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-5.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-6.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/poses/pose-7.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/shatter/shatter-1.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/shatter/shatter-2.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/shatter/shatter-3.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "picture",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "07-hero/arena/arena-exterior.png",
+      "native": [
+        200,
+        64
+      ],
+      "role": "plate",
+      "black_edges_for_review": [
+        "top"
+      ]
+    },
+    {
+      "path": "07-hero/arena/arena-interior.png",
+      "native": [
+        160,
+        56
+      ],
+      "role": "plate",
+      "black_edges_for_review": []
+    },
+    {
+      "path": "08-final/scene/final-boy.png",
+      "native": [
+        160,
+        64
+      ],
+      "role": "picture",
+      "black_edges_for_review": [
+        "top"
+      ]
+    }
+  ]
+}

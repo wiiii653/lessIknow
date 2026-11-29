@@ -1,0 +1,642 @@
+[
+  {
+    "tick": 512,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 15,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 1100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 15,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 1600,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 15,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 2800,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 15,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 3100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 3704,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 4252,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 4500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 63
+  },
+  {
+    "tick": 4900,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 5300,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 5700,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 63
+  },
+  {
+    "tick": 6100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 7100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 8100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 9300,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 10100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 11500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 11992,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 12368,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 12740,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 13116,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 13488,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 13864,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 14236,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 14612,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 15100,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 16200,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 17500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 18700,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 19900,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 20500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 20968,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 21340,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 21800,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 56
+  },
+  {
+    "tick": 22500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 56
+  },
+  {
+    "tick": 23200,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 56
+  },
+  {
+    "tick": 23700,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 56
+  },
+  {
+    "tick": 24200,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 25500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 27000,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 28500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 29680,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 29944,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 30316,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 30692,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 31064,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 31440,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 31812,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 32188,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 32560,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 32936,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 33308,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 33680,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 34056,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 34428,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 34804,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 35176,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 35552,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 35924,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 36300,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 36672,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 37048,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 37420,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 37796,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 38168,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 38544,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 38732,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 39292,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 39500,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 39664,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 39900,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 40040,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 40412,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 40788,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 41160,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 41536,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 96
+  },
+  {
+    "tick": 42552,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 47520,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 51352,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  },
+  {
+    "tick": 51960,
+    "scanlines": 192,
+    "row_bytes": 40,
+    "dma_width": "normal",
+    "mode": 14,
+    "distinct_row_addresses": 64
+  }
+]
