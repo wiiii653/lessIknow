@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import test_sequence as sequence
 from test_tunnel_raster import BeamMemory
-from trevor_laugh import STARTS, DURATION, ENTRY, LIMIT, SLOT, helper
+from trevor_laugh import STARTS, DURATION, ENTRY, LIMIT, SLOT, SPARK_PHASE, helper
 from trevor_awakens import MIDPOINT, FLIGHT_START
 from trevor_polished import bang_art, frames
 from pmg_preview import player_masks
@@ -24,6 +24,27 @@ class TrevorLaughTests(unittest.TestCase):
         belt = memory[base+0x180+row+9:base+0x180+row+23]
         self.assertTrue(all(value & 0xbd == 0xbd for value in belt))
         self.assertEqual(bytes(memory[base+0x280+row+9:base+0x280+row+23]), glyphs[1])
+
+    def test_lettered_hold_shrinks_into_fanning_missiles(self):
+        start = STARTS[4]
+        cpu = None
+        widths = []
+        for age, expected_mode in ((104, 0xff), (124, 0xff), (132, 0x55), (156, 0)):
+            cpu = sequence.execute(start + age, cpu)
+            memory = cpu.memory
+            base = (memory[0xd407] & 0xfc) << 8
+            missiles = memory[base+0x180:base+0x200]
+            glyphs = memory[base+0x200:base+0x400]
+            self.assertEqual(memory[0xd00c], expected_mode)
+            self.assertTrue(any(missiles), age)
+            self.assertEqual(bool(any(glyphs)), age == 104)
+            if age >= SPARK_PHASE*4:
+                for plane in range(4):
+                    self.assertTrue(any(value & (3 << (2*plane)) for value in missiles))
+                widths.append(memory[0xd007] - memory[0xd004])
+        self.assertGreater(widths[1], widths[0])
+        cpu = sequence.execute(start + DURATION, cpu)
+        self.assertEqual(cpu.memory[0xd01d], 0)
 
     def test_music_interrupts_preserve_banked_laugh_and_portrait(self):
         tick=STARTS[8]+32

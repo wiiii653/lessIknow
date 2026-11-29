@@ -40,6 +40,33 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 208](../releases/less-i-know-demo-prerelease-208-stereo.xex)
+gives each Trevor laugh 160 player ticks (about 0.8 seconds on PAL) and
+extends readable lettering to 104 ticks. Each burst grows, holds, contracts
+through two smaller apertures, then breaks into four fading missiles that fan
+away from the original corners. The cues are spaced two beats apart within
+each group so the tails finish. The final burst clears before the basketball.
+[PAL playback](../art-review/prerelease-208/laugh-playback.gif)
+
+The entrance helper now prepares inactive PMG before waiting for blanking.
+It publishes the palette and overlay together at VCOUNT 124–127. A continuous
+Atari800 PAL trace recorded 373 PMBASE changes over 390 consecutive frame
+pairs inside the ten burst windows. The previous PMG page held in the
+remaining 17 frame pairs. Captures at ticks 26960 and 27008 match 207 pixel for pixel.
+
+Slots 49 and 63 contain the only changes. Slot 49 uses 1,231 bytes at
+$4F20–$53EE and has 26 verified free bytes in the original gap. The build has
+17,555 verified free bank bytes, 291 shared rows and 2,425 main-code bytes.
+The stereo hardware XEX is 1,029,777 bytes, SHA-256
+`74364b79f0f406511ccfb1fa2be78f20cef9f7d501ce43ae67fa09f19741bedc`.
+
+All 245 tests and 300 bitmap comparisons passed. Atari800 7.2.1 with PAL
+1088XE, Altirra OS
+and stereo POKEY matched 10,888,344 aligned register bytes against 207.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 207
+
 [Prerelease 207](../releases/less-i-know-demo-prerelease-207-stereo.xex)
 reworks Trevor's laugh using the BUM/BAM impact style. The existing flash and
 growth masks lead into an inked starburst. Three black glyphs sit over six

@@ -7,11 +7,14 @@ from trevor_awakens import START, MIDPOINT, FLIGHT_START
 
 SLOT = 49
 ENTRY, LIMIT = 0x4f20, 0x5400
-# Paired calls with space between phrases, ending in a final triplet.
-STARTS = tuple(START + tick_at_beat(beat) for beat in (1,2,9,10,17,18,23,24,28,29,30))
-DURATION = 80
+# Leave two beats between calls so the entire burst and tail fit.
+STARTS = tuple(START + tick_at_beat(beat) for beat in (1,3,9,11,17,19,23,25,27,29))
+DURATION = 160
 PHASES = DURATION // 4
-SIDE = (0,1,1,0,0,1,1,0,0,1,0)
+SPARK_PHASE = 33
+SIDE = (0,1,1,0,0,1,1,0,0,1)
+assert all(a + DURATION < b for a,b in zip(STARTS, STARTS[1:]))
+assert STARTS[-1] + DURATION < FLIGHT_START
 H = (0xcc,0xcc,0xcc,0xfc,0xcc,0xcc,0xcc)
 
 
@@ -66,33 +69,53 @@ def helper():
         pmg(0x9d, base)
     c.emit(0xca); c.branch(0x10, 'clear')
 
+    c.jump(0xae, 'phase'); c.emit(0xe0, SPARK_PHASE)
+    c.branch(0x90, 'bubble_frame'); c.jump(0x4c, 'sparks')
     # Use the BUM/BAM aperture masks and stack three black glyphs over them.
-    c.jump(0xae, 'phase'); c.jump(0xbd, 'aperture'); c.emit(0xaa)
+    c.label('bubble_frame'); c.jump(0xbd, 'aperture'); c.emit(0xaa)
     a(0xad, 0x83eb); c.emit(0xa8, 0x18, 0x69, 32); a(0x8d, 0x83ef)
     c.label('bubble')
     c.jump(0xbd, 'burst'); pmg(0x99, 0x980)
     c.emit(0xe8, 0xc8); a(0xcc, 0x83ef); c.branch(0xd0, 'bubble')
     c.jump(0xae, 'phase'); c.jump(0xbd, 'aperture'); c.emit(0xc9, 64)
-    c.branch(0xd0, 'publish')
+    c.branch(0xf0, 'draw_letters'); c.jump(0x4c, 'publish')
+    c.label('draw_letters')
     a(0xad, 0x83eb); c.emit(0x18, 0x69, 9, 0xa8, 0xa2, 0)
     c.label('letters')
     for plane, label in enumerate(('glyph_h','glyph_a','glyph_bang')):
         c.jump(0xbd,label); pmg(0x99,0xa00+plane*128)
     c.emit(0xe8, 0xc8, 0xe0, 14); c.branch(0xd0, 'letters')
+    c.jump(0x4c, 'publish')
+
+    # The four missiles detach from opposite corners, spread and thin out.
+    c.label('sparks')
+    for plane in range(4):
+        upper = plane in (0, 2)
+        c.emit(0xa9, 10 if upper else 22, 0x18); a(0x6d, 0x83eb)
+        c.emit(0x38 if upper else 0x18)
+        c.jump(0xfd if upper else 0x7d, 'spark_spread'); c.emit(0xa8)
+        for step, bits in enumerate((1,3,1)):
+            if step:
+                c.emit(0xc8)
+            c.emit(0xa9, bits << (2*plane)); pmg(0x19, 0x980); pmg(0x99, 0x980)
 
     c.label('publish'); c.jump(0x20, 'blank')
     a(0xad, 0x83e9); c.emit(0x09, 8); a(0x8d, PMBASE_SHADOW); a(0x8d, 0xd407)
-    a(0xad, 0x83ec)
+    c.jump(0xae, 'phase')
     for plane in range(4):
+        c.jump(0xbd, f'missile_x{plane}'); c.emit(0x18); a(0x6d, 0x83ec)
         a(0x8d, 0xd004+plane)
         if plane < 3:
-            c.emit(0x18, 0x69, 5); a(0x8d, 0xd000+plane)
-            c.emit(0x18, 0x69, 3)
+            a(0xad, 0x83ec); c.emit(0x18, 0x69, 5+plane*8); a(0x8d, 0xd000+plane)
     c.emit(0xa9, 0)
     for plane in range(4):
         a(0x8d, 0xd008+plane); a(0x8d, 0xd012+plane)
-    c.jump(0xae, 'phase'); c.jump(0xbd, 'colors'); a(0x8d, 0xd019)
-    for addr, val in ((0xd00c,0xff),(0xd01b,0x11),(0xd01d,3),(0xd400,0x2e)):
+    c.jump(0xbd, 'colors'); a(0x8d, 0xd019)
+    c.emit(0xa9, 0xff, 0xe0, SPARK_PHASE); c.branch(0x90, 'size_ready')
+    c.emit(0xa9, 0x55, 0xe0, SPARK_PHASE+3); c.branch(0x90, 'size_ready')
+    c.emit(0xa9, 0)
+    c.label('size_ready'); a(0x8d, 0xd00c)
+    for addr, val in ((0xd01b,0x11),(0xd01d,3),(0xd400,0x2e)):
         c.emit(0xa9,val); a(0x8d,addr)
     c.emit(0x60)
     c.label('hide_wait'); c.jump(0x20,'blank')
@@ -101,7 +124,11 @@ def helper():
     c.emit(0x60)
     c.label('blank')
     a(0xad,0xd40b); c.emit(0xc9,124); c.branch(0x90,'blank')
-    c.emit(0xc9,128); c.branch(0xb0,'blank'); c.emit(0x60)
+    c.emit(0xc9,128); c.branch(0xb0,'blank')
+    # Publish the entrance palette in the same window as the overlay.
+    for addr, value in ((0xd016,0x48),(0xd017,0x68),(0xd018,0x2a)):
+        c.emit(0xa9,value); emit(c,0x8d,addr)
+    c.emit(0x60)
 
     c.label('prepare')
     for high in (9,10,11):
@@ -116,15 +143,26 @@ def helper():
     c.label('start_lo'); c.emit(*(t&255 for t in STARTS))
     c.label('start_hi'); c.emit(*(t>>8 for t in STARTS))
     c.label('side_offset'); c.emit(*(side*PHASES for side in SIDE))
-    # An outward hop overshoots, settles, and rises again as the burst vanishes.
-    travel = (0,2,5,9,13,16,18,19,19,18,17,16,16,17,18,20,22,24,26,28)
+    # Jump outward, hang in place long enough to read, then drift up.
+    travel = (0,2,5,8,11,13,15,16,17,17,16,16,15,15,14,14,14,15,15,16,
+              16,17,17,18,18,19,19,20,20,21,21,22,22,22,22,22,22,22,22,22)
+    height = (24,23,21,19,17,16,15,15,16,17,18,19,19,19,18,18,17,17,17,17,
+              17,17,17,17,17,16,16,15,15,14,13,12,11,11,11,11,11,11,11,11)
+    spread = (0,1,2,3,4,6,8)
+    aperture = (0,32,32) + (64,)*26 + (32,32,0,0)
+    colors = (0x28,0x1c,0x1e,0x0e,0x0e,0x0e) + (0x1e,)*8 + (0x2e,)*8 + (0x3e,)*7 + (
+        0x3c,0x3a,0x48,0x46,0x4e,0x4c,0x4a,0x48,0x46,0x44,0x42)
+    assert len(travel) == len(height) == len(colors) == PHASES
+    assert len(aperture) == SPARK_PHASE and len(spread) == PHASES-SPARK_PHASE
     c.label('position_x')
     c.emit(*(48+36-step for step in travel), *(48+93+step for step in travel))
-    c.label('position_y'); c.emit(24,23,21,19,17,16,15,15,16,17,18,19,19,18,17,16,15,13,11,10)
-    c.label('aperture'); c.emit(0,32,*([64]*14),32,32,0,0)
-    c.label('colors')
-    c.emit(0x28,0x1c,0x0e,0x0e,0x1e,0x1e,0x1e,0x2e,0x2e,0x2e,
-           0x3e,0x3e,0x4e,0x4c,0x4a,0x4a,0x58,0x56,0x54,0x52)
+    c.label('position_y'); c.emit(*height)
+    c.label('aperture'); c.emit(*aperture)
+    c.label('colors'); c.emit(*colors)
+    c.label('spark_spread'); c.emit(*([0]*SPARK_PHASE),*spread)
+    for plane, x in enumerate((3,9,21,27)):
+        c.label(f'missile_x{plane}')
+        c.emit(*([plane*8]*SPARK_PHASE),*((x+(-d if plane<2 else d))&255 for d in spread))
     c.label('burst'); c.emit(*burst)
     c.label('glyph_h'); c.emit(*(b for row in H for b in (row,row)))
     c.label('glyph_a'); c.emit(*glyphs[1])
@@ -144,7 +182,7 @@ def entrance_helper(bank_wrapper):
     a(0xad,0x83e2);c.emit(0xc9,MIDPOINT&255);c.branch(0x90,'far')
     c.label('near');c.emit(0xa9,1);c.jump(0x4c,'stage')
     c.label('far');c.emit(0xa9,0)
-    c.label('stage');a(0x8d,0x83ed);c.emit(0x09,0x70);a(0xcd,0x83fa);c.branch(0xd0,'changed');c.jump(0x4c,'colors')
+    c.label('stage');a(0x8d,0x83ed);c.emit(0x09,0x70);a(0xcd,0x83fa);c.branch(0xd0,'changed');c.jump(0x4c,'overlay')
     c.label('changed');a(0x8d,0x83fa);a(0xad,0x83ed);a(0x8d,0x83fb);c.emit(0xaa)
     c.jump(0xbd,'source_hi');c.emit(0x48)
     a(0xad,0x83e6);c.emit(0x29,4,0x0a,0x0a,0x0a,0x49,0xb0);a(0x8d,0x83fe)
@@ -159,9 +197,9 @@ def entrance_helper(bank_wrapper):
     c.label('swap');a(0xad,0xd40b);c.emit(0xc9,124);c.branch(0x90,'swap')
     c.emit(0xa9,0);a(0x8d,0xd402);a(0xad,0x83e6);a(0x8d,0xd403);c.emit(0x49,4);a(0x8d,0x83e6)
     c.emit(0xa9,255);a(0x8d,0x83f8);a(0x8d,0x83f9)
-    c.label('colors');a(0xad,0xd40b);c.emit(0xc9,124);c.branch(0x90,'colors');c.emit(0xc9,128);c.branch(0xb0,'colors')
-    for addr,value in ((0xd016,0x48),(0xd017,0x68),(0xd018,0x2a)):
-        c.emit(0xa9,value);a(0x8d,addr)
+    # Prepare the inactive PMG before waiting for blanking. The helper
+    # commits its palette with the sprites in one publication window.
+    c.label('overlay')
     selector=bank_value(SLOT-14)
     for addr,value in ((bank_wrapper+5,selector&255),(bank_wrapper+6,selector>>8),(bank_wrapper+11,ENTRY&255),(bank_wrapper+12,ENTRY>>8)):
         c.emit(0xa9,value);a(0x8d,addr)

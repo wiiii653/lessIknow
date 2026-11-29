@@ -7,7 +7,7 @@ composition.
 ## Current builds
 
 - [Release 133 / v390](releases/less-i-know-demo-release-133-stereo.xex) is the latest approved numbered release.
-- [Prerelease 207](releases/less-i-know-demo-prerelease-207-stereo.xex) adds BUM/BAM-style laugh bursts to Trevor’s entrance and fills the picture with the eye close-up. [PAL captures and validation](docs/PLAN_STATUS.md#current-development-build)
+- [Prerelease 208](releases/less-i-know-demo-prerelease-208-stereo.xex) lengthens Trevor’s laugh and gives each burst a missile fade. [PAL captures and validation](docs/PLAN_STATUS.md#current-development-build)
 - [Prerelease 187](releases/less-i-know-demo-prerelease-187-stereo.xex) includes the one-color terminal and is byte-identical to the RUNAD package tested on Atari 1088 Rambo with AVGCart.
 - `make all` builds the current development snapshot with shot-synced captions, PAL-frame profile ribbons, and the credits shoe landing on every second kick.
 
