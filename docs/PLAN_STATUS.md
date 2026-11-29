@@ -40,6 +40,33 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 199](../releases/less-i-know-demo-prerelease-199-stereo.xex)
+reduces the basketball hero's skin brightness and softens his plum shadows.
+The skin ink changes from $2C to $2A, matching the gym/credits luminance;
+the plum shadow ink rises from $44 to $46. Black contours and teal remain
+unchanged. These shared playfield inks also affect the court and arena surfaces.
+[Matched PAL comparison](../art-review/prerelease-199/palette-comparison.png) ·
+[Dribble and dunk excerpts](../art-review/prerelease-199/palette-comparison.gif)
+
+The hardware XEX is 1,025,594 bytes, SHA-256
+`978a2b0b1f790a438bd26371033014e158df2a87880489fab50fc5558c802462`.
+The raw development XEX has SHA-256
+`3c3001ab509aeaa38da1076695874bd3471e6aff251804bc54c4f498d57e5306`.
+Exactly two bytes differ across the reconstructed banks: slot 15, $453B
+($44 to $46) and $4545 ($2C to $2A). Every indexed bitmap, arm patch and
+fracture patch is identical to 198. Instruction layout, timing and memory
+allocations are unchanged: 289 shared rows, 2,425 main-code bytes and
+18,786 verified free bytes, with no additional overscan.
+
+All 15 basketball tests passed, including live palette writes, the complete
+pose sequence and dribble registration. The full suite was not rerun for this
+two-byte palette adjustment. Atari800 7.2.1, PAL 1088XE, Altirra OS and stereo
+POKEY produced 6,345,360 identical aligned POKEY bytes against 198, covering
+the full track. The animated comparison contains 52 matched PAL samples.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 198
+
 [Prerelease 198](../releases/less-i-know-demo-prerelease-198-stereo.xex)
 refines Trevor's near entrance, forward punch and raised-fist artwork. Broad
 fur highlights model the shoulders and forearms; chest, belly and fist shadow

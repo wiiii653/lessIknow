@@ -7,7 +7,9 @@ from PIL import Image
 
 SOURCE = Path('assets/art/source/hero-191')
 INKS = ((0, 0, 0), (106, 26, 53), (0, 190, 211), (250, 173, 118))
-PALETTE = (0x00, 0x44, 0x9a, 0x2c)
+# Keep the indexed art fixed: soften plum shadows and use the warmer gym/
+# credits skin luminance instead of the brighter arena-portrait highlight.
+PALETTE = (0x00, 0x46, 0x9a, 0x2a)
 # Full actor extents in the existing 160 by 56 stage. The three dribble
 # variants share the initial pose outside the fixed 44 by 28 arm update.
 PLACEMENTS = ((29, 5, 96, 55), (29, 5, 96, 55), (45, 14, 86, 54),
