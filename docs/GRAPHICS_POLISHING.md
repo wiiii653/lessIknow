@@ -8,6 +8,10 @@ checkout, use the export recipe at the approved baseline. [Baseline and hashes](
 
 ## Character faces
 
+The first scene after the title is **ATARI ARENA**. Preserve that name on the
+building and in visible captions throughout future polishing. Its setting is
+an arena, not a school; legacy `school_*` source identifiers are historical.
+
 Use the arena profile and the lead ribbon dancer as the girl's model. Carry
 her swept blonde hair, narrow upper lid and gently arched brow through changes
 of scale and gaze. Use the arena boy's neutral, turned and whistling poses
