@@ -45,12 +45,18 @@ def floor():
     for y in range(9, 64):
         for x in range(160):
             board = (x + y//3 + (24 if y//12 % 2 else 0)) % 48
-            if y % 12 == 0 and board < 18:
-                image.putpixel((x, y), 1)
-            elif board == 0 and y % 12 > 6:
-                image.putpixel((x, y), 1)
-            elif y == 60 and board < 28:
-                image.putpixel((x, y), 2)
+            # Continuous courses and staggered end joints restore the wood
+            # surface. Short pink glints sit beside the cyan seams.
+            ink = 0
+            if y == 60:
+                ink = 2
+            elif y % 12 == 0:
+                ink = 1 if board < 12 else 2
+            elif board == 0:
+                ink = 2
+            elif y % 12 == 2 and 4 <= board < 16:
+                ink = 2
+            image.putpixel((x, y), ink)
     return image
 
 

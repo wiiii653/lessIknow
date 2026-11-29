@@ -1,6 +1,6 @@
 # Project Status
 
-Reviewed 2026-11-28 against the development source and build artifacts.
+Reviewed 2026-11-29 against the development source and build artifacts.
 
 ## Final polish
 
@@ -39,6 +39,31 @@ machine, memory expansion, video standard and stereo setup for future
 physical playback checks.
 
 ## Current development build
+
+[Prerelease 194](../releases/less-i-know-demo-prerelease-194-stereo.xex)
+corrects the credits background after the user rejected its sparse pink
+dashes. Connected plank courses, staggered end joints and short reflections
+restore a readable wooden court around the boy. Both shoe patches use the
+same floor. All opaque figure pixels in both poses match 193.
+[Matched PAL comparison](../art-review/prerelease-194/credits-comparison.png) ·
+[Playback excerpts](../art-review/prerelease-194/credits-playback.gif)
+
+The hardware XEX is 1,025,062 bytes, SHA-256
+`7bdfde428f77e200fad7770dc8f9446559518767e3dfdd2ad2ab71009d3123ee`.
+The raw development XEX has SHA-256
+`8a90bf03388447520f3b9ba802b5e13160a5cad4d64956fa9af55bc0786c5225`.
+Only bank 53 differs from 193 among the 64 reconstructed bank images.
+The 2,560-byte portrait and two 60-byte shoe patches retain their allocations.
+The manifest reports 289 shared rows, 2,425 main-code bytes and
+18,997 verified free bytes. Additional overscan is zero.
+
+All 234 tests and 300 bitmap bank comparisons passed. Atari800 7.2.1, PAL 1088XE,
+Altirra OS and stereo POKEY produced 4,013,280 identical aligned POKEY bytes
+against 193, covering the full track. The matched captures cover credits,
+greetings, the shoe tap, the closing orbit and fade.
+Physical AVG/Rambo playback of 194 is pending.
+
+### Graphics prerelease 193
 
 [Prerelease 193](../releases/less-i-know-demo-prerelease-193-stereo.xex)
 fixes the dribbling arm separating from the fixed body. Fitting each generated
@@ -425,6 +450,7 @@ exact artifact exercised.
 | [Prerelease 191](../releases/less-i-know-demo-prerelease-191-stereo.xex) | Basketball sequence developed from the approved illustrated dribble study. |
 | [Prerelease 192](../releases/less-i-know-demo-prerelease-192-stereo.xex) | Refined credits and greetings portrait, matching shoe tap, and shared closing shot. |
 | [Prerelease 193](../releases/less-i-know-demo-prerelease-193-stereo.xex) | Registered dribble arm with fixed shoulder, torso and knee across all four phases. |
+| [Prerelease 194](../releases/less-i-know-demo-prerelease-194-stereo.xex) | Connected wooden court background restored around the credits portrait. |
 | [Release 058 / v330](../releases/less-i-know-demo-release-058-stereo.xex) | Documented full run from AVG on Atari 1088 Rambo and immutable loader reference |
 
 The user also reported successful machine playback during later prerelease work.
