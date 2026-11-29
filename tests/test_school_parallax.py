@@ -1,6 +1,7 @@
 """Verify all precomposed two-layer frames and their clocked transitions."""
 from hashlib import sha256
 import unittest
+from unittest.mock import patch
 import test_sequence as sequence
 from school_parallax import CAMERA_OFFSETS, FACE_OFFSETS, PROFILE_POLISH, frames, party_frames
 
@@ -27,8 +28,26 @@ class SchoolParallaxArtTests(unittest.TestCase):
                 occupied = [x for x in range(160) if before[y*160+x] != plate[y*200+x+camera]]
                 if occupied:
                     protected.update(range(y*160+min(occupied), y*160+max(occupied)+1))
-            self.assertEqual({n:v for n,v in changed.items() if n in protected}, expected, i)
+            from arena_profile import LEFT,TOP,WIDTH,HEIGHT
+            face = {y*160+x+offset for y in range(TOP,TOP+HEIGHT) for x in range(LEFT,LEFT+WIDTH)}
+            self.assertEqual({n:v for n,v in changed.items() if n in protected and n not in face},
+                             {n:v for n,v in expected.items() if n not in face}, i)
             self.assertTrue(set(changed)-protected, i)
+
+    def test_generated_profile_stays_registered_and_preserves_every_pixel_outside_its_patch(self):
+        from arena_profile import LEFT,TOP,WIDTH,HEIGHT,patch as face_patch
+        actual=frames();inks,mask=face_patch()
+        with patch('arena_profile.apply', side_effect=lambda frame,offset,camera:bytes(frame)):
+            previous=frames()
+        for before,after,offset in zip(previous,actual,FACE_OFFSETS):
+            for y in range(64):
+                for x in range(160):
+                    pos=y*160+x
+                    if LEFT+offset<=x<LEFT+offset+WIDTH and TOP<=y<TOP+HEIGHT:
+                        n=(y-TOP)*WIDTH+x-LEFT-offset
+                        if mask[n]:self.assertEqual(after[pos],inks[n],(offset,x,y))
+                    else:self.assertEqual(after[pos],before[pos],(offset,x,y))
+            self.assertNotEqual(before,after)
 
     def test_arena_finish_preserves_lettering_sky_and_interior(self):
         from arena_art import background

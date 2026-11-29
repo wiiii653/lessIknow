@@ -39,6 +39,7 @@ def party_frames():
 
 def frames():
     from arena_art import restore_pan_background
+    from arena_profile import apply as profile
     result = []
     for original, offset, camera in zip(party_frames(), FACE_OFFSETS, CAMERA_OFFSETS):
         frame = restore_pan_background(original, camera)
@@ -50,7 +51,7 @@ def frames():
                 pixel = y*160+x+offset
                 if frame[pixel] == 3:
                     frame[pixel] = 1
-        result.append(bytes(frame))
+        result.append(profile(frame,offset,camera))
     return result
 
 

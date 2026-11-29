@@ -40,6 +40,36 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 201](../releases/less-i-know-demo-prerelease-201-stereo.xex)
+replaces the girl's arrival profile with a generated face study reduced and
+registered to the existing panorama. The 11 × 17 patch gives the eye, nose,
+lips and chin distinct contours, with native-grid brow/lid/pupil cleanup.
+It follows the original face offsets in all eighteen frames. Pixels outside
+the patch are identical to 200, preserving long hair, body, clothing, arena,
+rear-view hair and XL/XE lettering.
+[Enlarged PAL face comparison](../art-review/prerelease-201/profile-detail.png) ·
+[Full-frame comparison](../art-review/prerelease-201/profile-comparison.png) ·
+[Panorama playback](../art-review/prerelease-201/profile-comparison.gif) ·
+[Source and registration notes](../assets/art/source/arena-profile-201/README.md)
+
+The hardware XEX is 1,025,641 bytes, SHA-256
+`d25b80009fbc5dff7e5e39268cb7a3aefb0c368b222581f925ab6400b3d09740`.
+The raw development XEX has SHA-256
+`46dbe5704fccb4fae88be67f351d7fb02bbfe29fa0f6574ead07808ae78fa38e`.
+Only panorama bitmap banks 33–37 differ from 200; their helper code is
+unchanged. No new runtime patching is introduced: all eighteen frames remain
+precomposed at 160 × 64. The build retains 291 shared rows, 2,425 main-code
+bytes and 18,786 verified free bytes, with no additional overscan.
+
+All 237 tests and 300 bitmap bank comparisons passed. Registration checks verify the face
+layer and every pixel outside its rectangle across all eighteen frames.
+Atari800 7.2.1, PAL 1088XE, Altirra OS and stereo POKEY produced 6,609,312
+identical aligned POKEY bytes against 200, covering the full track. The animated
+comparison contains 72 matched PAL panorama samples; separate captures check
+the following rear view. Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 200
+
 [Prerelease 200](../releases/less-i-know-demo-prerelease-200-stereo.xex)
 corrects the girl's hair continuity in the ATARI ARENA encounter. The rear
 views previously used a short bob while the arrival panorama showed long,
