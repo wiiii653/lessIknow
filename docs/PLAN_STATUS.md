@@ -40,6 +40,31 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 214](../releases/less-i-know-demo-prerelease-214-stereo.xex)
+restores the party version's expanding oval ring over the current spiral
+blades. The ring uses release 058's original coordinates, phase and highlight
+mask from source commit `4bf1644`; the polished blade highlights remain.
+The organic tunnel, opaque centre, dark seams, PMG ball, palette and director
+cuts are unchanged. The shared spiral retains the ring wherever that same
+motif appears in the existing montage.
+[PAL comparison](../art-review/prerelease-214/ring-pal-comparison.png) ·
+[PAL playback](../art-review/prerelease-214/ring-pal-playback.gif) ·
+[Validation](../art-review/prerelease-214/README.md)
+
+Only bitmap bytes in slots 25–28 change, within $4000–$7BFF. The existing
+160 × 96 frames still fill 192 scanlines. There is no allocation or runtime
+code growth: 64 banks, 291 shared rows and 2,425 main-code bytes remain.
+All 128 source frame/variant comparisons confirmed that changes only add
+original party ring pixels; current highlights remain intact. The 300 bitmap
+comparisons passed, and Atari800 PAL 1088XE stereo POKEY output matched
+10,815,048 aligned bytes against 213. The full regression suite passed
+248 tests. Eighty-one paired PAL captures cover ticks 12000–12320.
+The hardware XEX is 1,029,948 bytes, SHA-256
+`2cc5c19d79b522f8c9cf48ca780db0d2e207f47d752f071d5281869884075d92`.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 213
+
 [Prerelease 213](../releases/less-i-know-demo-prerelease-213-stereo.xex)
 turns the backboard break into a spreading star fracture, an opening jagged
 hole and a mostly shattered pane. Four missile channels draw twelve glass

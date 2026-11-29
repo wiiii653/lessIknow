@@ -1,0 +1,49 @@
+{
+  "reference": "prerelease-213",
+  "party_source_commit": "4bf1644",
+  "candidate": "less-i-know-demo-prerelease-214-stereo.xex",
+  "sha256": "2cc5c19d79b522f8c9cf48ca780db0d2e207f47d752f071d5281869884075d92",
+  "size": 1029948,
+  "bank_changes": [
+    {
+      "slot": 25,
+      "different_bytes": 1863
+    },
+    {
+      "slot": 26,
+      "different_bytes": 1759
+    },
+    {
+      "slot": 27,
+      "different_bytes": 1865
+    },
+    {
+      "slot": 28,
+      "different_bytes": 1818
+    }
+  ],
+  "bank_count": 64,
+  "unique_rows": 291,
+  "main_code_bytes": 2425,
+  "runtime_growth_bytes": 0,
+  "bitmap_size": [
+    160,
+    96
+  ],
+  "display_scanlines": 192,
+  "source_checks": 128,
+  "only_original_party_highlight_pixels_added": true,
+  "current_highlights_preserved": true,
+  "bitmap_comparisons_passed": 300,
+  "aligned_stereo_POKEY_bytes": 10815048,
+  "capture_standard": "PAL",
+  "emulator": "Atari800 7.2.1, 1088XE, Altirra OS",
+  "paired_pal_samples": 81,
+  "capture_ticks": [
+    12000,
+    12320
+  ],
+  "physical_playback": "not tested",
+  "regression_tests_passed": 248,
+  "regression_seconds": 188.834
+}

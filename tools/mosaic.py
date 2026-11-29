@@ -97,6 +97,11 @@ def pixels(frame,variant=0):
                         color = 3
                     elif wave > 0.72 and ripple > 0.93 and radius > 18:
                         color = 3
+                    # Restore release 058's expanding oval ring at its exact
+                    # original phase and coordinates, over the polished blades.
+                    # Keep the opaque centre and dark blade seams above intact.
+                    elif ripple > 0.92:
+                        color = 3
                     else:color=1 if wave>0 else 2
                 else:
                     # Warped liquid folds: continuous contours instead of
