@@ -269,6 +269,12 @@ def overhead_artwork(frame):
     right=overhead_actor(p,1,round(109-depth*17),round(45-depth*7),small)
     scale=(.105,.11,.115,.12,.155,.195,.24,.285)[pose]
     hero=overhead_actor(p,pose,80,32,scale)
+    if frame == 15:
+        # The largest lift samples away her right pupil (viewer-left),
+        # leaving an empty lid arch. Restore a connected pupil at the
+        # native raster, matching the other eye's upward gaze.
+        for x,y in ((69,11),(70,11),(69,12)):
+            p[y*160+x]=0
     return bytes(p),[hero[0],hero[1],left[0],right[1]]
 
 

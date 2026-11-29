@@ -40,6 +40,27 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 202](../releases/less-i-know-demo-prerelease-202-stereo.xex)
+repairs the raised girl's right eye (viewer-left) in the largest lift frame.
+Three native pixels restore the pupil lost when sampling the illustrated
+source. The existing upper lid, brow, face, pose and expression are retained.
+All other frames and ribbon anchors compare identically with 201.
+[Before (top) / after (bottom)](../art-review/prerelease-202/raised-eye-comparison.png)
+shows the indexed artwork enlarged with nearest-neighbour sampling; this is
+an asset preview, not an emulator capture.
+
+Only two packed bitmap bytes change, in bank 10 at `$9FC9` and `$9FF1`.
+The build retains 291 shared rows and 2,425 main-code bytes; allocation,
+resolution, overscan and timing are unchanged. The hardware XEX is 1,025,641
+bytes, SHA-256
+`a9bab976fd4de1f847754f1eb33e1b08e9ccef4172b754963ce66326ed062565`.
+All 237 tests and 300 bitmap bank comparisons passed. Atari800 with PAL
+1088XE, Altirra OS and stereo POKEY produced 10,970,064 identical aligned
+stereo register bytes against 201 (approximately 3,055.8 emulated seconds).
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 201
+
 [Prerelease 201](../releases/less-i-know-demo-prerelease-201-stereo.xex)
 replaces the girl's arrival profile with a generated face study reduced and
 registered to the existing panorama. The 11 × 17 patch gives the eye, nose,
