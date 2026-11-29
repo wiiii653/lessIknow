@@ -20,6 +20,10 @@ class GirlEyesTests(unittest.TestCase):
                 self.assertEqual(m[0xd016:0xd019], [0x2c, 0x36, 0x1e], tick)
                 art=pixels(expected-60)
                 self.assertEqual(len(art), WIDTH*HEIGHT)
+                # The portrait bleeds into all four sides of the live raster.
+                # Dark lids are fine; a black inset frame is not.
+                for edge in (art[:WIDTH], art[-WIDTH:], art[::WIDTH], art[WIDTH-1::WIDTH]):
+                    self.assertGreater(sum(bool(ink) for ink in edge), len(edge)//2)
                 wanted=bytes(art[y//3*WIDTH+x] for y in range(192) for x in range(WIDTH))
                 self.assertEqual(sequence.SequenceTests().raster(cpu),wanted,tick)
                 display = m[0xd402] | m[0xd403] << 8

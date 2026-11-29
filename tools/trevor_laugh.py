@@ -1,5 +1,4 @@
 """Beat-staggered PMG laughter in the verified gap of loader slot 49."""
-import math
 from build_sequence import Code
 from engine_effects import PMBASE_SHADOW, COPY_PAGES, cached_display_list
 from scene_palette_io import emit
@@ -8,101 +7,130 @@ from trevor_awakens import START, MIDPOINT, FLIGHT_START
 
 SLOT = 49
 ENTRY, LIMIT = 0x4f20, 0x5400
-STARTS = tuple(START + tick_at_beat(beat) for beat in range(1, 31, 2))
-DURATION = 128
-H = (0xc6,0xc6,0xc6,0xfe,0xc6,0xc6,0xc6)
-A = (0x72,0x8a,0x8a,0xfa,0x8a,0x88,0x8a)  # A plus exclamation.
-
-
-def motion(pair, phase):
-    near = phase >= 16
-    age = (phase & 15) - pair*2
-    if age < 0 or age >= 14:
-        return 0, 20, 0, 0
-    scale = 1 if not near or age < 2 or age >= 12 else 2
-    # Overshoot then settle; both words bend upward and away from the face.
-    reach = round(12 + 3*age + 5*math.sin(age*math.pi/6))
-    x = 80-reach-16*scale if pair == 0 else 80+reach
-    x = max(0,min(160-16*scale,x))
-    y = round(31 - age*.9 - 4*math.sin(age*math.pi/5))
-    return x+48, y, scale-1, 16 if scale == 1 else 32
+# Paired calls with space between phrases, ending in a final triplet.
+STARTS = tuple(START + tick_at_beat(beat) for beat in (1,2,9,10,17,18,23,24,28,29,30))
+DURATION = 80
+PHASES = DURATION // 4
+SIDE = (0,1,1,0,0,1,1,0,0,1,0)
+H = (0xcc,0xcc,0xcc,0xfc,0xcc,0xcc,0xcc)
 
 
 def helper():
+    from trevor_polished import bang_art
+
+    impact_burst, glyphs = bang_art()
+    # The impact's flash and growth frames lead into a lettered burst with
+    # six solid center columns. The outer columns open into short points.
+    shoulders = (0x20,0x24,0x24,0x3c,0x3c,0xbd,0xbd,0xff)
+    belt = tuple(0xff if row in (1,2,7,8,13,14) else 0xbd for row in range(16))
+    burst = impact_burst[:64] + bytes(shoulders + belt + shoulders[::-1])
     c = Code(ENTRY)
-    def a(op,addr): c.emit(op,addr&255,addr>>8)
-    fixups=[]
-    def pmg(op,addr):
-        name=f'pmg{len(fixups)}';c.label(name);a(op,addr);fixups.append((name,addr>>8))
-    c.emit(0xa2,len(STARTS)-1)
-    c.label('find');a(0xad,0x83e3);c.jump(0xdd,'start_hi');c.branch(0x90,'previous')
-    c.branch(0xd0,'found');a(0xad,0x83e2);c.jump(0xdd,'start_lo');c.branch(0xb0,'found')
-    c.label('previous');c.emit(0xca);c.branch(0x10,'find');c.jump(0x4c,'hide_wait')
-    c.label('found');c.emit(0x38);a(0xad,0x83e2);c.jump(0xfd,'start_lo');a(0x8d,0x83ec)
-    a(0xad,0x83e3);c.jump(0xfd,'start_hi');c.branch(0xf0,'age_low');c.jump(0x4c,'hide_wait')
-    c.label('age_low');a(0xad,0x83ec);c.emit(0xc9,DURATION);c.branch(0x90,'visible');c.jump(0x4c,'hide_wait')
-    c.label('visible');c.emit(0x4a,0x4a,0x4a);a(0xae,0x83ed);c.branch(0xf0,'phase_ready');c.emit(0x09,16)
-    c.label('phase_ready');c.jump(0x8d,'phase')
-    a(0xad,PMBASE_SHADOW);c.emit(0x29,0x80,0x49,0x80);a(0x8d,0x83e9)
-    # Patch every read/write to the inactive PMG page before clearing it.
-    c.jump(0x20,'prepare')
-    c.emit(0xa9,0,0xa2,127)
+    def a(op, addr):
+        c.emit(op, addr & 255, addr >> 8)
+
+    fixups = []
+    def pmg(op, addr):
+        label = f'pmg{len(fixups)}'
+        c.label(label)
+        a(op, addr)
+        fixups.append((label, addr >> 8))
+
+    c.emit(0xa2, len(STARTS)-1)
+    c.label('find')
+    a(0xad, 0x83e3); c.jump(0xdd, 'start_hi'); c.branch(0x90, 'previous')
+    c.branch(0xd0, 'found')
+    a(0xad, 0x83e2); c.jump(0xdd, 'start_lo'); c.branch(0xb0, 'found')
+    c.label('previous')
+    c.emit(0xca); c.branch(0x10, 'find'); c.jump(0x4c, 'hide_wait')
+    c.label('found')
+    c.emit(0x38); a(0xad, 0x83e2); c.jump(0xfd, 'start_lo'); a(0x8d, 0x83ec)
+    a(0xad, 0x83e3); c.jump(0xfd, 'start_hi')
+    c.branch(0xf0, 'age_low'); c.jump(0x4c, 'hide_wait')
+    c.label('age_low')
+    a(0xad, 0x83ec); c.emit(0xc9, DURATION)
+    c.branch(0x90, 'visible'); c.jump(0x4c, 'hide_wait')
+    c.label('visible')
+    c.emit(0x4a, 0x4a); c.jump(0x8d, 'phase')
+    c.emit(0x18); c.jump(0x7d, 'side_offset'); c.emit(0xaa)
+    c.jump(0xbd, 'position_x'); a(0x8d, 0x83ec)
+    c.jump(0xae, 'phase'); c.jump(0xbd, 'position_y')
+    a(0xae, 0x83ed); c.branch(0xd0, 'position_ready')
+    c.emit(0x18, 0x69, 15)
+    c.label('position_ready'); a(0x8d, 0x83eb)
+
+    a(0xad, PMBASE_SHADOW); c.emit(0x29, 0x80, 0x49, 0x80); a(0x8d, 0x83e9)
+    c.jump(0x20, 'prepare')
+    c.emit(0xa9, 0, 0xa2, 127)
     c.label('clear')
-    for base in (0x980,0xa00,0xa80,0xb00,0xb80):pmg(0x9d,base)
-    c.emit(0xca);c.branch(0x10,'clear')
+    for base in (0x980, 0xa00, 0xa80, 0xb00, 0xb80):
+        pmg(0x9d, base)
+    c.emit(0xca); c.branch(0x10, 'clear')
+
+    # Use the BUM/BAM aperture masks and stack three black glyphs over them.
+    c.jump(0xae, 'phase'); c.jump(0xbd, 'aperture'); c.emit(0xaa)
+    a(0xad, 0x83eb); c.emit(0xa8, 0x18, 0x69, 32); a(0x8d, 0x83ef)
+    c.label('bubble')
+    c.jump(0xbd, 'burst'); pmg(0x99, 0x980)
+    c.emit(0xe8, 0xc8); a(0xcc, 0x83ef); c.branch(0xd0, 'bubble')
+    c.jump(0xae, 'phase'); c.jump(0xbd, 'aperture'); c.emit(0xc9, 64)
+    c.branch(0xd0, 'publish')
+    a(0xad, 0x83eb); c.emit(0x18, 0x69, 9, 0xa8, 0xa2, 0)
+    c.label('letters')
+    for plane, label in enumerate(('glyph_h','glyph_a','glyph_bang')):
+        c.jump(0xbd,label); pmg(0x99,0xa00+plane*128)
+    c.emit(0xe8, 0xc8, 0xe0, 14); c.branch(0xd0, 'letters')
+
+    c.label('publish'); c.jump(0x20, 'blank')
+    a(0xad, 0x83e9); c.emit(0x09, 8); a(0x8d, PMBASE_SHADOW); a(0x8d, 0xd407)
+    a(0xad, 0x83ec)
     for plane in range(4):
-        pair=plane//2
-        c.jump(0xae,'phase');c.jump(0xbd,f'y{pair}');a(0x8d,0x83eb)
-        a(0xad,0x83ed);c.branch(0xd0,f'near{plane}')
-        a(0xad,0x83eb);c.emit(0x18,0x69,18);a(0x8d,0x83eb)
-        c.label(f'near{plane}');a(0xac,0x83eb);c.jump(0xbd,f'g{pair}');c.emit(0xaa)
-        c.emit(0xa9,16);a(0x8d,0x83ef)
-        c.label(f'letters{plane}');c.jump(0xbd,'glyph_a' if plane&1 else 'glyph_h');pmg(0x99,0xa00+plane*128)
-        c.emit(0xe8,0xc8);a(0xce,0x83ef);c.branch(0xd0,f'letters{plane}')
-        # Two short streaks above each letter, with the player's own hue.
-        c.jump(0xae,'phase');c.jump(0xbd,f'g{pair}');c.branch(0xf0,f'no_ray{plane}')
-        a(0xac,0x83eb);c.emit(0x88,0x88,0x88,0xa9,3<<(plane*2));pmg(0x19,0x980);pmg(0x99,0x980)
-        c.emit(0x88,0xa9,1<<(plane*2));pmg(0x19,0x980);pmg(0x99,0x980)
-        c.label(f'no_ray{plane}')
-    c.label('publish');a(0xad,0xd40b);c.emit(0xc9,124);c.branch(0x90,'publish');c.emit(0xc9,128);c.branch(0xb0,'publish')
-    a(0xad,0x83e9);c.emit(0x09,8);a(0x8d,PMBASE_SHADOW);a(0x8d,0xd407)
-    c.jump(0xae,'phase')
+        a(0x8d, 0xd004+plane)
+        if plane < 3:
+            c.emit(0x18, 0x69, 5); a(0x8d, 0xd000+plane)
+            c.emit(0x18, 0x69, 3)
+    c.emit(0xa9, 0)
     for plane in range(4):
-        pair=plane//2
-        c.jump(0xbd,f'x{plane}');a(0x8d,0xd000+plane)
-        c.emit(0x18,0x69,3);a(0x8d,0xd004+plane)
-        c.jump(0xbd,f's{pair}');a(0x8d,0xd008+plane)
-        c.jump(0xbd,'colors');a(0x8d,0xd012+plane)
-    for addr,val in ((0xd00c,0),(0xd01b,1),(0xd01d,3),(0xd400,0x2e)):
-        c.emit(0xa9,val);a(0x8d,addr)
+        a(0x8d, 0xd008+plane); a(0x8d, 0xd012+plane)
+    c.jump(0xae, 'phase'); c.jump(0xbd, 'colors'); a(0x8d, 0xd019)
+    for addr, val in ((0xd00c,0xff),(0xd01b,0x11),(0xd01d,3),(0xd400,0x2e)):
+        c.emit(0xa9,val); a(0x8d,addr)
     c.emit(0x60)
-    c.label('hide_wait');a(0xad,0xd40b);c.emit(0xc9,124);c.branch(0x90,'hide_wait');c.emit(0xc9,128);c.branch(0xb0,'hide_wait')
-    c.label('hide')
-    # Entry comes from the entrance's bounded color window. No bitmap changes.
+    c.label('hide_wait'); c.jump(0x20,'blank')
     for addr,val in ((0xd01d,0),(0xd400,0x22),(0xd01b,1)):
-        c.emit(0xa9,val);a(0x8d,addr)
+        c.emit(0xa9,val); a(0x8d,addr)
     c.emit(0x60)
+    c.label('blank')
+    a(0xad,0xd40b); c.emit(0xc9,124); c.branch(0x90,'blank')
+    c.emit(0xc9,128); c.branch(0xb0,'blank'); c.emit(0x60)
+
     c.label('prepare')
     for high in (9,10,11):
-        c.emit(0xa9,high);a(0x0d,0x83e9)
-        for label,hi in fixups:
-            if hi==high:c.jump(0x8d,label+'_hi')
+        c.emit(0xa9,high); a(0x0d,0x83e9)
+        for label, destination in fixups:
+            if destination == high:
+                c.jump(0x8d,label+'_hi')
     c.emit(0x60)
-    for label,_ in fixups:c.labels[label+'_hi']=c.labels[label]+2
-    c.label('phase');c.emit(0)
-    c.label('start_lo');c.emit(*(t&255 for t in STARTS))
-    c.label('start_hi');c.emit(*(t>>8 for t in STARTS))
-    for pair in range(2):
-        points=[motion(pair,p) for p in range(32)]
-        for name,axis in (('y',1),('s',2),('g',3)):
-            c.label(f'{name}{pair}');c.emit(*(p[axis] for p in points))
-        for letter in range(2):
-            c.label(f'x{pair*2+letter}');c.emit(*(p[0]+letter*8*(p[2]+1) if p[0] else 0 for p in points))
-    c.label('colors');c.emit(*((0x0e,0x0e,0x1e,0x1e,0x2e,0x2c,0x3c,0x4c,0x4c,0x5a,0x5a,0x68,0x66,0x64,0x62,0)*2))
-    for name,glyph in (('glyph_h',H),('glyph_a',A)):
-        c.label(name);c.emit(*bytes(16))
-        for scale in (1,2):c.emit(*(bytes(v for v in glyph for _ in range(scale))+bytes(16-7*scale)))
-    result=bytes(c.finish());assert ENTRY+len(result)<=LIMIT,len(result)
+    for label,_ in fixups:
+        c.labels[label+'_hi'] = c.labels[label]+2
+    c.label('phase'); c.emit(0)
+    c.label('start_lo'); c.emit(*(t&255 for t in STARTS))
+    c.label('start_hi'); c.emit(*(t>>8 for t in STARTS))
+    c.label('side_offset'); c.emit(*(side*PHASES for side in SIDE))
+    # An outward hop overshoots, settles, and rises again as the burst vanishes.
+    travel = (0,2,5,9,13,16,18,19,19,18,17,16,16,17,18,20,22,24,26,28)
+    c.label('position_x')
+    c.emit(*(48+36-step for step in travel), *(48+93+step for step in travel))
+    c.label('position_y'); c.emit(24,23,21,19,17,16,15,15,16,17,18,19,19,18,17,16,15,13,11,10)
+    c.label('aperture'); c.emit(0,32,*([64]*14),32,32,0,0)
+    c.label('colors')
+    c.emit(0x28,0x1c,0x0e,0x0e,0x1e,0x1e,0x1e,0x2e,0x2e,0x2e,
+           0x3e,0x3e,0x4e,0x4c,0x4a,0x4a,0x58,0x56,0x54,0x52)
+    c.label('burst'); c.emit(*burst)
+    c.label('glyph_h'); c.emit(*(b for row in H for b in (row,row)))
+    c.label('glyph_a'); c.emit(*glyphs[1])
+    c.label('glyph_bang'); c.emit(*glyphs[4])
+    result = bytes(c.finish())
+    assert ENTRY + len(result) <= LIMIT, len(result)
     return result
 
 

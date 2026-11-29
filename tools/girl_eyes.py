@@ -53,9 +53,24 @@ def portrait(phase):
     """Ink the four close-ups on the native grid, sharing the face across cuts."""
     from PIL import Image, ImageDraw
 
-    image = Image.new('L', (WIDTH, HEIGHT))
-    pen = ImageDraw.Draw(image)
-    pen.rectangle((16, 12, 144, 51), fill=1)
+    image = Image.new('L', (WIDTH, HEIGHT), 1)
+    draw = ImageDraw.Draw(image)
+
+    def screen(x, y):
+        # Reproject the former inset to the entire picture before inking.
+        return round((x-16)*(WIDTH-1)/128), round((y-12)*(HEIGHT-1)/39)
+
+    class Contours:
+        def polygon(self, points, fill):
+            draw.polygon([screen(x, y) for x, y in points], fill=fill)
+
+        def line(self, points, fill):
+            draw.line([screen(x, y) for x, y in points], fill=fill)
+
+        def point(self, point, fill):
+            draw.point(screen(*point), fill=fill)
+
+    pen = Contours()
 
     # Broad native-pixel planes model the temples without changing the crop.
     # Keep the bridge clear for the existing moving PMG ornament.
@@ -67,7 +82,7 @@ def portrait(phase):
     pen.line([(115,42),(120,41),(123,40)], fill=3)
 
     # Trace the swept forelock and tapered upper lid from the lead dancer
-    # (act2_ribbon_dancer_v136, top-left pose). Keep the crop and eye centres
+    # (act2_ribbon_dancer_v136, top-left pose). Keep the framing and eye centres
     # fixed as the irises travel and the lids close.
     pen.polygon([(16,12),(34,12),(27,16),(21,25),(23,23),(19,34),(16,39)], fill=3)
     pen.line([(33,12),(26,16),(21,24),(19,30)], fill=2)
@@ -107,16 +122,20 @@ def portrait(phase):
         contour([(-20,32),(-11,29),(-2,28),(8,29),(20,33),
                  (12,35),(4,37),(-5,37),(-13,36)], 3)
         pupil = center + (-5, 0, 0, 5)[phase]
-        for y in range(27, 39):
-            for x in range(pupil-8, pupil+9):
+        left, top = screen(pupil-8, 25)
+        right, bottom = screen(pupil+8, 39)
+        for py in range(top, bottom+1):
+            y = 12 + py*39/(HEIGHT-1)
+            for px in range(left, right+1):
+                x = 16 + px*128/(WIDTH-1)
                 distance = ((x-pupil)/7)**2 + ((y-32)/7)**2
-                if distance <= 1 and image.getpixel((x, y)) == 3:
+                if distance <= 1 and image.getpixel((px, py)) == 3:
                     # A smaller pupil leaves an auburn iris visible; the
                     # lower iris catches reflected warm light from the cheek.
                     ink = 0 if distance < .30 else 2
                     if .40 < distance < .84 and y >= 35:
                         ink = 1
-                    image.putpixel((x, y), ink)
+                    image.putpixel((px, py), ink)
         contour([(-26,29),(-20,30),(-11,27),(-2,26),(8,27),(16,29),
                  (22,32),(13,30),(5,29),(-3,28),(-12,29),(-20,33)], 0)
         pen.line([(pupil-2,31),(pupil-1,31)], fill=3)

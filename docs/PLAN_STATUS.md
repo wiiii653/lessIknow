@@ -40,6 +40,37 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 207](../releases/less-i-know-demo-prerelease-207-stereo.xex)
+reworks Trevor's laugh using the BUM/BAM impact style. The existing flash and
+growth masks lead into an inked starburst. Three black glyphs sit over six
+solid fifth-player missile columns for legibility. The eleven calls alternate
+sides in short phrases and finish before the ball arrives. The effect reuses
+the existing inactive PMG buffers and bounded publication window.
+[PAL laugh preview](../art-review/prerelease-207/laugh-playback.gif)
+
+The eye portrait previously included a black inset within its 160 × 64 bitmap.
+All four phases now fill the 160 × 64 picture, displayed as 192 scanlines.
+The contours are drawn on the destination grid, and all four phases retain
+their timing and the moving PMG ball.
+[PAL eye comparison](../art-review/prerelease-207/eyes-comparison.png)
+
+Only slots 32 (four eye bitmaps) and 49 (laughter) change from 206.
+The laughter helper is 656 bytes at $4F20–$51AF, reclaiming 504 bytes from
+the earlier helper. Total verified free bank space is 18,130 bytes.
+The main code remains 2,425 bytes and the shared pool remains 291 rows.
+Scene timing, bank count and overscan are unchanged.
+
+The hardware XEX is 1,029,287 bytes, SHA-256
+`e1e5d529bb50f50188e7238ddb33247c3086adbdf9e4993a6ec7a940b8a9064f`.
+All 244 tests and 300 bitmap comparisons passed. Atari800 PAL 1088XE, Altirra
+OS and stereo
+POKEY produced 10,999,944 identical aligned POKEY bytes against 206. Matched
+captures confirm the first ball flight and BUM impact, and the return from the
+portrait to the following montage shot.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 206
+
 [Prerelease 206](../releases/less-i-know-demo-prerelease-206-stereo.xex)
 applies the user's shoe corrections to the reclining boy: a fuller cuff,
 alternating cyan lace pairs on the bent-leg shoe, and a connected lace/side

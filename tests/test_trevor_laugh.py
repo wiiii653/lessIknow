@@ -5,13 +5,26 @@ from pathlib import Path
 import test_sequence as sequence
 from test_tunnel_raster import BeamMemory
 from trevor_laugh import STARTS, DURATION, ENTRY, LIMIT, SLOT, helper
-from trevor_awakens import START, MIDPOINT, FLIGHT_START
-from trevor_polished import frames
+from trevor_awakens import MIDPOINT, FLIGHT_START
+from trevor_polished import bang_art, frames
 from pmg_preview import player_masks
 from dump_bitmap_assets import demo_banks
 
 
 class TrevorLaughTests(unittest.TestCase):
+    def test_laugh_uses_impact_bubble_with_black_lettering(self):
+        cpu = sequence.execute(STARTS[4]+32)
+        memory = cpu.memory
+        base = (memory[0xd407] & 0xfc) << 8
+        row = memory[0x83eb]
+        _, glyphs = bang_art()
+        self.assertEqual(memory[0xd01b], 0x11)
+        self.assertEqual(memory[0xd00c], 0xff)
+        self.assertEqual(memory[0xd012:0xd015], [0, 0, 0])
+        belt = memory[base+0x180+row+9:base+0x180+row+23]
+        self.assertTrue(all(value & 0xbd == 0xbd for value in belt))
+        self.assertEqual(bytes(memory[base+0x280+row+9:base+0x280+row+23]), glyphs[1])
+
     def test_music_interrupts_preserve_banked_laugh_and_portrait(self):
         tick=STARTS[8]+32
         memory=sequence.RuntimeMemory(sequence.XEX.read_bytes());cpu=sequence.MPU(memory=memory)
