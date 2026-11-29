@@ -40,6 +40,27 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 203](../releases/less-i-know-demo-prerelease-203-stereo.xex)
+restores the original TRON-style cyan/magenta grid behind the credits and
+greetings, replacing the staggered wooden court. The grid matches the renderer
+before commit `241faf4` exactly. The refined character, contact shadow and both
+shoe poses remain; all opaque character pixels compare identically with 202.
+The shared closing portrait uses the same restored background.
+[Matched PAL comparison](../art-review/prerelease-203/credits-comparison.png) ·
+[Playback excerpts](../art-review/prerelease-203/credits-playback.gif)
+
+Only bitmap bank 53 changes (222 bytes across the portrait and shoe patches).
+The 160 × 64 resolution, overscan, timing and allocation are unchanged, with
+291 shared rows and 2,425 main-code bytes. The hardware XEX is 1,025,684 bytes,
+SHA-256 `a40adef2f07db7761b4c429bd78b7fec7a2edbef7c550815928d0cf8ce900920`.
+All 237 tests and 300 bitmap bank comparisons passed. Matched Atari800 PAL 1088XE captures
+cover credits, greetings, the shoe tap, closing orbit and fade. With Altirra OS
+and stereo POKEY, 10,916,856 aligned register bytes match 202 (approximately
+3,041.0 emulated seconds).
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 202
+
 [Prerelease 202](../releases/less-i-know-demo-prerelease-202-stereo.xex)
 repairs the raised girl's right eye (viewer-left) in the largest lift frame.
 Three native pixels restore the pupil lost when sampling the illustrated

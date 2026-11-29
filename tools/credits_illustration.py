@@ -44,18 +44,13 @@ def floor():
     image.putpalette(indexed(Image.new('RGB', (1, 1))).getpalette())
     for y in range(9, 64):
         for x in range(160):
-            board = (x + y//3 + (24 if y//12 % 2 else 0)) % 48
-            # Continuous courses and staggered end joints restore the wood
-            # surface. Short pink glints sit beside the cyan seams.
+            # Original neon grid, before the staggered wooden-court pass
+            # (241faf4). Preserve its cyan diagonals and magenta courses.
             ink = 0
-            if y == 60:
+            if y == 60 or (x + y//3) % 24 == 0:
                 ink = 2
             elif y % 12 == 0:
-                ink = 1 if board < 12 else 2
-            elif board == 0:
-                ink = 2
-            elif y % 12 == 2 and 4 <= board < 16:
-                ink = 2
+                ink = 1
             image.putpixel((x, y), ink)
     return image
 
