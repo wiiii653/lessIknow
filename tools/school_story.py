@@ -5,6 +5,7 @@ from pathlib import Path
 from gym_practice import PRACTICE_TICK, PRACTICE_SCENE
 from music_timing import tick_at_bar
 from scene_palettes import ART_PALETTE
+import arena_hair
 
 # The opening scene keeps its established camera framing and timing.
 GIRL_PORTRAIT_SCENE = 14
@@ -119,7 +120,7 @@ def foreground_girl():
         for x, ink in enumerate(row, left):
             if ink in JACKET_THREAD_INKS:
                 girl[y * width + x] = JACKET_THREAD_INKS[ink]
-    return girl, mask
+    return arena_hair.apply(girl, mask, width, height)
 
 
 def story_frames():
@@ -142,7 +143,7 @@ def story_frames():
     for x, y in ((24, 16), (23, 17), (22, 18), (23, 18), (24, 18),
                  (23, 19), (22, 20), (21, 21)):
         distant_inks[y * 48 + x] = 3
-    distant_art = distant_inks, distant_mask
+    distant_art = arena_hair.apply(distant_inks, distant_mask, 48, 64)
     # First two encounter views face forward. He turns as she passes in
     # the foreground, then whistles as she recedes toward the doorway.
     frames = [turned, neutral]

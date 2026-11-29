@@ -37,19 +37,22 @@ class GirlBackArtTests(unittest.TestCase):
 
     def test_three_distant_views_show_the_blue_skirt_and_small_bolt(self):
         from arena_art import background
+        import arena_hair
         current = story_frames()[3:]
-        with patch('arena_art.background', return_value=background(polished=False)):
+        with patch('arena_art.background', return_value=background(polished=False)), \
+             patch('arena_hair.apply', side_effect=lambda girl,mask,w,h:(girl,mask)):
             reference = story_frames()[3:]
         first, second, doorway = reference
         # Keep the historical full-frame hashes below, and verify every opaque
         # girl pixel independently of the newly polished arena behind her.
         _, mask = party_girl()
+        _, hair_mask = arena_hair.overlay(48,64)
         for before, after, (left, top, width, height) in zip(reference, current, GIRL_PLACEMENTS[1:]):
             for y in range(min(height,64-top)):
                 sy = (2*y+1)*64//(2*height)
                 for x in range(width):
                     sx = (2*x+1)*48//(2*width)
-                    if left+x < 104 and mask[sy*48+sx]:
+                    if left+x < 104 and mask[sy*48+sx] and not hair_mask[sy*48+sx]:
                         for dy in range(3):
                             n = ((top+y)*3+dy)*160+left+x
                             self.assertEqual(before[n], after[n], (left,x,y,dy))
@@ -61,3 +64,19 @@ class GirlBackArtTests(unittest.TestCase):
             'd6fe6cb193f034cf65005f7279be15744f7ab33e69bc3611345725baeb5ca356',
             '7b9432eae267cb9b89614cd553a30c3d6ee77e75043ce8b507439f4344f3e18a',
         ])
+
+    def test_long_hair_keeps_the_body_and_reaches_below_the_collar_at_both_scales(self):
+        import arena_hair
+        from school_story import load_girl
+        for width,height,path in ((96,128,'build/north-girl-close.rgba'),(48,64,'build/north-girl.rgba')):
+            girl,mask = load_girl(path,width,height)
+            new,new_mask = arena_hair.apply(girl,mask,width,height)
+            inks,alpha = arena_hair.overlay(width,height)
+            ends = [n//width for n,v in enumerate(alpha) if v]
+            self.assertGreaterEqual(max(ends)+1,height*0.27)
+            self.assertLess(max(ends)+1,height*0.32)
+            for n,keep in enumerate(alpha):
+                if keep:
+                    self.assertEqual(new[n],inks[n]);self.assertEqual(new_mask[n],1)
+                else:
+                    self.assertEqual((new[n],new_mask[n]),(girl[n],mask[n]))

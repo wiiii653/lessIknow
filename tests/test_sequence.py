@@ -132,13 +132,22 @@ class SequenceTests(unittest.TestCase):
             pixels = self.raster(cpu)
             self.assertEqual(pixels, frames[scene - 7])
             if scene == 9:
-                girl_left, girl_top, _, _ = GIRL_PLACEMENTS[0]
+                from arena_hair import overlay
+                girl_left, girl_top, width, height = GIRL_PLACEMENTS[0]
+                hair, hair_mask = overlay(width,height)
+                covered = visible = 0
                 badge_left, badge_top = JACKET_BADGE_ORIGIN
                 left, top = girl_left + badge_left, girl_top + badge_top
                 for y, row in enumerate(JACKET_BADGE, top):
                     for x, ink in enumerate(row, left):
                         if ink in JACKET_THREAD_INKS:
-                            self.assertEqual(pixels[y * 3 * 160 + x], JACKET_THREAD_INKS[ink])
+                            n=(y-girl_top)*width+x-girl_left
+                            expected = hair[n] if hair_mask[n] else JACKET_THREAD_INKS[ink]
+                            self.assertEqual(pixels[y * 3 * 160 + x], expected)
+                            covered += bool(hair_mask[n])
+                            visible += not hair_mask[n]
+                self.assertGreater(covered,0)
+                self.assertGreater(visible,10)
 
     def test_first_girl_view_starts_below_boy_and_crops_at_waist(self):
         from arena_art import PORTRAIT_OUTLINES

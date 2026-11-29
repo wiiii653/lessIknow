@@ -13,8 +13,10 @@ building and in visible captions throughout future polishing. Its setting is
 an arena, not a school; legacy `school_*` source identifiers are historical.
 
 Use the arena profile and the lead ribbon dancer as the girl's model. Carry
-her swept blonde hair, narrow upper lid and gently arched brow through changes
-of scale and gaze. Use the arena boy's neutral, turned and whistling poses
+her long, swept blonde hair, narrow upper lid and gently arched brow through changes
+of scale and gaze. Rear views must retain that long hairstyle to the shoulder
+blades; use the shared hair master introduced in prerelease 200 at both sprite
+scales. Use the arena boy's neutral, turned and whistling poses
 for his fringe, brow shape and eye spacing. In the closing portrait, rotate
 those cues with the head and keep the lids closed. Compare the faces in
 the live playfield palette at the intended display aspect before merging

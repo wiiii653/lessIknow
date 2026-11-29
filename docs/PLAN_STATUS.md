@@ -40,6 +40,43 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 200](../releases/less-i-know-demo-prerelease-200-stereo.xex)
+corrects the girl's hair continuity in the ATARI ARENA encounter. The rear
+views previously used a short bob while the arrival panorama showed long,
+flowing hair. A generated rear-view study supplies only the replacement hair;
+the original body, walking pose, clothes and placement remain underneath.
+One 96 × 128 hair master drives the foreground view and the 48 × 64 distant
+sprite, which is sampled into all three walk-away/doorway compositions.
+Warm interior strands remain readable at distance, with a black outer outline.
+[Matched PAL comparison](../art-review/prerelease-200/hair-comparison.png) ·
+[Continuity through the cuts](../art-review/prerelease-200/hair-comparison.gif) ·
+[Source and extraction notes](../assets/art/source/arena-hair-200/README.md)
+
+The hardware XEX is 1,025,558 bytes, SHA-256
+`88a8a0c655df5e3be5f6958c42009a4158d3ec131b8b1587368f76975a17af8e`.
+The raw development XEX has SHA-256
+`f8a0912a573aa007136f75c4570f7c2def327ebf57fd57a3eecd3ce4dff1d402`.
+All 64 reconstructed bank images match 199. Changes are confined to the
+encounter's shared base-RAM bitmap rows and row tables. The row pool contains
+291 unique rows, occupying 11,389 stored bytes; main code remains 2,425 bytes
+and verified bank free space remains 18,786 bytes. Scene compositions stay
+160 × 64 with no extra banks, runtime buffers or overscan. The arrival panorama,
+ATARI ARENA sign, boy's face, timing and other scenes are unchanged.
+
+The full suite passed 235 of 236 checks. The remaining jacket-lettering check
+assumed unobstructed letters; it now verifies the hair overlap and the surviving
+visible lettering. That check and all four rear-art checks then passed. No
+production code changed after the full suite run.
+All 300 bitmap bank comparisons passed. The hair tests verify its extent at
+both source scales and preserve every original pixel outside the overlay;
+the historical rear-sprite references remain available. Atari800 7.2.1,
+PAL 1088XE, Altirra OS and stereo POKEY produced 6,076,800 identical aligned
+POKEY bytes against 199, covering the full track. Matched captures cover the
+arrival reference, foreground pass, both walking distances and doorway.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 199
+
 [Prerelease 199](../releases/less-i-know-demo-prerelease-199-stereo.xex)
 reduces the basketball hero's skin brightness and softens his plum shadows.
 The skin ink changes from $2C to $2A, matching the gym/credits luminance;
