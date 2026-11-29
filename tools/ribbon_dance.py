@@ -206,26 +206,6 @@ def gym(close=False):
         for i in range(n+1):
             x=round(x0+(x1-x0)*i/n);y=round(y0+(y1-y0)*i/n)
             if 0<=x<160 and 0<=y<64:p[y*160+x]=c
-    if close:
-        # The solo looks toward the same high windows as the profile shot.
-        # Leave the central bay in shadow to separate the face and ribbon.
-        for y in range(4, 35):
-            for x in range(3, 47):
-                ink = 1
-                if 6 <= x <= 43 and 6 <= y <= 30:
-                    ink = 2 if 13 <= x + y // 2 < 21 else 0
-                if x == 23 or y == 17:
-                    ink = 1
-                p[y*160+x] = p[y*160+159-x] = ink
-        for left in (2, 112):
-            line(left,35,left+45,35,2)
-        line(0,40,159,40,1)
-        for y in (44, 50, 59):
-            line(0,y,159,y,1)
-        for x in range(8, 160, 32):
-            line(x,45,x,49,1)
-            line(x+12,51,x+12,58,1)
-        return p
     for x in (4,32,128,156):
         line(x,2,x,39,2)
     for y in (4,19,35):
@@ -242,34 +222,16 @@ def gym(close=False):
 
 def side_gym(phase):
     """Side tracking shot: the wall moves LEFT as she backsteps RIGHT."""
-    p = bytearray(160 * 64)
+    p=bytearray(160*64)
     for y in range(64):
         for x in range(160):
-            u = (x + phase * 4) % 64
-            ink = 0
-            if y < 42:
-                # Tall clerestory windows with a band of late light. The
-                # lintel and sill cross behind the dancer at different heights.
-                if 3 <= u <= 52 and 4 <= y <= 32:
-                    ink = 1
-                    if 7 <= u <= 49 and 6 <= y <= 29:
-                        ink = 2 if 17 <= u + y // 2 <= 25 else 0
-                    if u in (19, 36) or y == 16:
-                        ink = 1
-                if 2 <= u <= 54 and y == 33:
-                    ink = 2
-                if y in (38, 40) or (54 <= u <= 56 and 6 <= y <= 37):
-                    ink = 1
+            u=(x+phase*4)%64
+            if y<42:
+                if (u in (2,3,27,28,51,52) and 4<=y<=35) or (y in (4,19,35) and 2<=u<=52):p[y*160+x]=2
+                if y in (38,39):p[y*160+x]=1
+                if 22<=y<=32 and u in (57,58):p[y*160+x]=1
             else:
-                # Staggered joints follow the nearer plane at half wall speed.
-                board = (x + phase * 2) % 32
-                if y in (43, 49, 57):
-                    ink = 1
-                if y in (44, 50, 58) and 4 <= board <= 13:
-                    ink = 2
-                if (board + (12 if y < 49 or y >= 57 else 0)) % 32 == 0:
-                    ink = 1
-            p[y * 160 + x] = ink
+                if y in (44,54,62) or (x+phase*2)%16==0:p[y*160+x]=2
     return p
 
 

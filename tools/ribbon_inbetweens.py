@@ -111,7 +111,11 @@ def payloads(*, include_archived=False):
         # Codec choices affect when the foreground returns to the ribbon
         # updater. The two transitions through solo pose 34 need shorter
         # literal runs to reproduce its measured PAL publication cadence.
-        if 34 in PAIRS[index]:
+        if index == 6:
+            # The restored perspective floor must end before the director
+            # at $6E20 in bank 2; retain the existing stream address.
+            data = compress(packed(index), min_match=7)
+        elif 34 in PAIRS[index]:
             data = compress(packed(index), min_match=11, max_literal=16)
         elif 6 <= index < 10:
             data = compress(packed(index), min_match=10)
@@ -120,7 +124,7 @@ def payloads(*, include_archived=False):
         assert decompress(data) == packed(index)
         if index<7:
             if address+len(data)>0x5e00 and region==0:region=1;address=0x6000
-            assert address+len(data)<=(0x5e00 if region==0 else 0x7800)
+            assert address+len(data)<=(0x5e00 if region==0 else 0x6e20)
             bank=2;source=address;address+=len(data)
         else:
             bank=32+index-7;source=0x4a00

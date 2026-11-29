@@ -40,6 +40,36 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 195](../releases/less-i-know-demo-prerelease-195-stereo.xex)
+restores the pre-polish profile and front-solo gym backgrounds from `ce13d64`
+while retaining the polished dancer graphics. The original window outlines,
+scrolling grid floor and front perspective court return. The actor renderer,
+source artwork, hand anchors and authored scene/pose timeline are unchanged.
+[Matched PAL comparison](../art-review/prerelease-195/dance-comparison.png) ·
+[Playback excerpts](../art-review/prerelease-195/dance-comparison.gif)
+
+The hardware XEX is 1,025,722 bytes, SHA-256
+`2fbe411b067ab65dfd6903d21404075cdb2215ef114f97ce8762a362a35ccd57`.
+The raw development XEX has SHA-256
+`9ad23f4696f4ebdd63f7b7f477e9e2d1261aefb78b961d57404476268dd3188d`.
+Reconstructed banks 8–13, 16 and 46–48 differ from 194. The first solo
+midpoint uses shorter LZ matches to fit before the director at $6E20;
+the allocator now explicitly guards that boundary. Existing bank allocations,
+160 × 64 bitmaps, 289 shared rows and 2,425 main-code bytes are retained.
+The manifest reports 18,786 verified free bytes. Additional overscan is zero.
+
+All 234 tests and 300 bitmap bank comparisons passed.
+Atari800 7.2.1, PAL 1088XE, Altirra OS and stereo POKEY produced
+6,574,752 identical aligned POKEY bytes against 194, covering the full track.
+There are 104 matched captures across profile, trio, solo and lift, including
+99 samples in the playback comparison. A frame trace through both dance scenes
+shows identical scene and selected-pose values. Background compression changes
+seven solo callback snapshots and slightly changes bitmap publication cadence;
+this is not a claim of cycle-identical rendering. Profile, trio and lift
+publication intervals match 194. Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 194
+
 [Prerelease 194](../releases/less-i-know-demo-prerelease-194-stereo.xex)
 corrects the credits background after the user rejected its sparse pink
 dashes. Connected plank courses, staggered end joints and short reflections
