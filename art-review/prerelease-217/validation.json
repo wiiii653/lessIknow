@@ -1,0 +1,62 @@
+{
+  "reference": "prerelease-216",
+  "candidate": "less-i-know-demo-prerelease-217-stereo.xex",
+  "sha256": "6ea979ed812a6202979b734ecef56524bd0b764a3e698922a729f106276be3f2",
+  "size": 1030320,
+  "bank_changes": [
+    {
+      "slot": 33,
+      "changed_bytes": 740
+    },
+    {
+      "slot": 34,
+      "changed_bytes": 717
+    },
+    {
+      "slot": 35,
+      "changed_bytes": 731
+    },
+    {
+      "slot": 36,
+      "changed_bytes": 780
+    },
+    {
+      "slot": 37,
+      "changed_bytes": 379
+    }
+  ],
+  "unbanked_changes": "Regenerated story scanline pool, row-address tables and their references",
+  "bank_count": 64,
+  "unique_rows": 292,
+  "previous_unique_rows": 291,
+  "shared_row_storage_bytes": 11419,
+  "shared_row_storage_growth_bytes": 30,
+  "main_code_bytes": 2425,
+  "plate_size": [
+    200,
+    64
+  ],
+  "changed_native_rows": [
+    54,
+    63
+  ],
+  "display_scanlines": 192,
+  "plate_changed_pixels": 915,
+  "pan_frames": 18,
+  "registered_ground_actor_pixels": 374,
+  "actor_edge_pixels_restored_across_frames": 36,
+  "story_frames": 6,
+  "all_source_changes_below_row_54": true,
+  "paired_pal_samples": 32,
+  "upper_picture_identical_in_all_captures": true,
+  "capture_ticks": [
+    3016,
+    5856
+  ],
+  "emulator": "Atari800 7.2.1, PAL 1088XE, Altirra OS",
+  "bitmap_comparisons_passed": 300,
+  "aligned_stereo_POKEY_bytes": 10863504,
+  "physical_playback": "not tested",
+  "regression_tests_passed": 250,
+  "regression_seconds": 189.957
+}

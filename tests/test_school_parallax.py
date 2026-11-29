@@ -29,6 +29,10 @@ class SchoolParallaxArtTests(unittest.TestCase):
                 if occupied:
                     protected.update(range(y*160+min(occupied), y*160+max(occupied)+1))
             from arena_profile import LEFT,TOP,WIDTH,HEIGHT
+            from arena_art import FORECOURT_TOP, pan_forecourt_actor
+            ground_actor = pan_forecourt_actor()
+            protected = {n for n in protected if n//160 < FORECOURT_TOP or
+                         (n%160-offset, n//160) in ground_actor}
             face = {y*160+x+offset for y in range(TOP,TOP+HEIGHT) for x in range(LEFT,LEFT+WIDTH)}
             self.assertEqual({n:v for n,v in changed.items() if n in protected and n not in face},
                              {n:v for n,v in expected.items() if n not in face}, i)
@@ -57,6 +61,27 @@ class SchoolParallaxArtTests(unittest.TestCase):
         for y in range(22,31):
             self.assertEqual(old[y*200+49:y*200+151],new[y*200+49:y*200+151])
         self.assertEqual(background(True,polished=False),background(True))
+
+    def test_forecourt_has_one_surface_through_every_walk_frame(self):
+        from arena_art import background, FORECOURT_TOP, pan_forecourt_actor
+        plate = background()
+        self.assertEqual(set(plate[200*FORECOURT_TOP:]), {0, 1})
+        actor = pan_forecourt_actor()
+        originals = party_frames()
+        for x, y in actor:
+            self.assertEqual(len({frame[y*160+x+offset]
+                                  for frame, offset in zip(originals, FACE_OFFSETS)
+                                  if 0 <= x+offset < 160}), 1)
+        for original, frame, camera, offset in zip(party_frames(), frames(), CAMERA_OFFSETS, FACE_OFFSETS):
+            for y in range(FORECOURT_TOP, 64):
+                for x in range(160):
+                    n = y*160+x
+                    expected = original[n] if (x-offset, y) in actor else plate[y*200+x+camera]
+                    self.assertEqual(frame[n], expected, (offset, x, y))
+        # This old painted stripe was enclosed by the broad arm/body row mask.
+        self.assertEqual(party_frames()[2][59*160+24], 3)
+        self.assertNotIn((24-FACE_OFFSETS[2], 59), actor)
+        self.assertIn(frames()[2][59*160+24], (0, 1))
 
 
 @unittest.skipIf(sequence.MPU is None,'py65 required')

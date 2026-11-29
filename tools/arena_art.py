@@ -8,6 +8,21 @@ FUJI=("0000101010000","0000101010000","0000101010000",
       "0000101010000","0001101011000","0001001001000",
       "0011001001100","0110001000110","1100001000011")
 FUJI_ORIGIN=(17,15)
+FORECOURT_TOP = 54
+
+
+@lru_cache(maxsize=1)
+def forecourt():
+    """Sample one paving surface below the existing curved entrance curb."""
+    from PIL import Image
+    with Image.open('assets/art/source/arena-217/forecourt-study.png') as source:
+        assert source.size == (2172, 724)
+        image = source.convert('RGB').resize((200, 64), Image.Resampling.NEAREST)
+        pixels = bytes(color(rgb) for rgb in
+                       image.crop((0, FORECOURT_TOP, 200, 64)).getdata())
+    assert len(pixels) == 200*(64-FORECOURT_TOP)
+    assert set(pixels) == {0, 1}, 'Forecourt must contain paving and joints only'
+    return pixels
 
 
 def logo(pixels,width,left,top,ink=3,small=False,alpha=None):
@@ -64,16 +79,30 @@ def exterior_finish(original):
             # Shade the sides of the entrance piers, preserving their light faces.
             if ink == 3 and 38 <= y <= 50 and x in (68, 69, 99, 100, 128, 129):
                 out[n] = 1
-            # Receding paving courses use the original perspective stripes.
-            if ink == 1 and y in (56, 61) and 8 < x < 192:
-                out[n] = 0
-            if ink == 1 and ((57 <= y <= 60 and (x+y//2) % 28 == 0) or
-                             (62 <= y <= 63 and (x+y//2+14) % 36 == 0)):
-                out[n] = 0
+    # Replace the sports markings and the former partial paving overlay
+    # together. All shots sample this same world-space forecourt plate.
+    out[FORECOURT_TOP*200:] = forecourt()
     return out
 
 
-def restore_pan_background(frame, camera):
+@lru_cache(maxsize=1)
+def pan_forecourt_actor():
+    """Recover the moving actor over the ground from all registered party views.
+
+    The court moves relative to her between views. A pixel that differs from
+    that view's plate belongs to the actor; matching ground in the underarm
+    gaps remains outside the mask. Unioning all views protects actor colors
+    which coincidentally match a court stripe in one particular frame.
+    """
+    from school_parallax import party_frames, FACE_OFFSETS, CAMERA_OFFSETS
+    plate = background(polished=False)
+    return frozenset((x-offset, y)
+                     for frame, offset, camera in zip(party_frames(), FACE_OFFSETS, CAMERA_OFFSETS)
+                     for y in range(FORECOURT_TOP, 64) for x in range(160)
+                     if frame[y*160+x] != plate[y*200+x+camera])
+
+
+def restore_pan_background(frame, camera, actor_offset=0):
     """Replace border-connected plate pixels, protecting enclosed actor ink."""
     old = background(polished=False)
     new = background()
@@ -99,6 +128,14 @@ def restore_pan_background(frame, camera):
     for n in outside:
         y,x = divmod(n,160)
         out[n] = new[y*200+x+camera]
+    # The broad row protection above is intentionally conservative around the
+    # jacket/face. On the forecourt use the registered actor mask, so the old
+    # court does not remain trapped between her arm and body.
+    actor = pan_forecourt_actor()
+    for y in range(FORECOURT_TOP, 64):
+        for x in range(160):
+            n = y*160+x
+            out[n] = frame[n] if (x-actor_offset, y) in actor else new[y*200+x+camera]
     return out
 
 

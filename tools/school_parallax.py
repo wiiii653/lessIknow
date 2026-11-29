@@ -42,7 +42,7 @@ def frames():
     from arena_profile import apply as profile
     result = []
     for original, offset, camera in zip(party_frames(), FACE_OFFSETS, CAMERA_OFFSETS):
-        frame = restore_pan_background(original, camera)
+        frame = restore_pan_background(original, camera, offset)
         for x, y, ink in PROFILE_POLISH:
             frame[y * 160 + x + offset] = ink
         # Remove the light Fuji stitching from the moving near sleeve.

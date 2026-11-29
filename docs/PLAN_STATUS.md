@@ -40,6 +40,31 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 217](../releases/less-i-know-demo-prerelease-217-stereo.xex)
+replaces the mixed sports-court markings and paving overlay in front of
+ATARI ARENA with one paved pedestrian forecourt. Native rows 54–63 of the
+shared plate change; the building, sign, curb and all higher artwork remain.
+The walking scene uses a registered ground-level actor mask so court fragments
+no longer remain between the girl's arm and body. All 18 walking views and
+six story compositions use the same paving at their existing camera offsets.
+[PAL comparison](../art-review/prerelease-217/arena-pal-comparison.png) ·
+[PAL excerpts](../art-review/prerelease-217/arena-pal-excerpts.gif) ·
+[Source and prompt](../assets/art/source/arena-217/README.md) ·
+[Validation](../art-review/prerelease-217/README.md)
+
+Only walking-art banks 33–37 change, alongside the regenerated unbanked story
+scanline pool and its address references. The pool grows from 291 to 292 rows
+and from 11,389 to 11,419 stored bytes (+30). Main code stays at 2,425 bytes,
+with 64 banks and the existing 192-scanline picture. No extra overscan is used.
+All 250 regression tests and 300 bitmap comparisons passed. Atari800 PAL
+1088XE stereo output matched
+10,863,504 aligned POKEY bytes against 216. All 32 paired PAL captures match
+above the changed ground. Physical AVG/Rambo playback is pending.
+The hardware XEX is 1,030,320 bytes, SHA-256
+`6ea979ed812a6202979b734ecef56524bd0b764a3e698922a729f106276be3f2`.
+
+### Graphics prerelease 216
+
 [Prerelease 216](../releases/less-i-know-demo-prerelease-216-stereo.xex)
 adds a repeating brightness swell to the restored spiral ring. Its existing
 hue cycle continues while luminance rises to $0E and returns to the original
