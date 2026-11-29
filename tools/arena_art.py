@@ -9,6 +9,7 @@ FUJI=("0000101010000","0000101010000","0000101010000",
       "0011001001100","0110001000110","1100001000011")
 FUJI_ORIGIN=(17,15)
 FORECOURT_TOP = 54
+PAN_BODY_TOP = 23
 
 
 @lru_cache(maxsize=1)
@@ -86,23 +87,23 @@ def exterior_finish(original):
 
 
 @lru_cache(maxsize=1)
-def pan_forecourt_actor():
-    """Recover the moving actor over the ground from all registered party views.
+def pan_body_actor():
+    """Recover the jacket and lower body from all registered party views.
 
-    The court moves relative to her between views. A pixel that differs from
-    that view's plate belongs to the actor; matching ground in the underarm
-    gaps remains outside the mask. Unioning all views protects actor colors
-    which coincidentally match a court stripe in one particular frame.
+    The arena moves relative to her. A registered pixel that differs from
+    the plate in any view belongs to the actor. This protects jacket ink
+    that happens to match the canopy in another view, while leaving gaps
+    between her arms and body open to the background.
     """
     from school_parallax import party_frames, FACE_OFFSETS, CAMERA_OFFSETS
     plate = background(polished=False)
     return frozenset((x-offset, y)
                      for frame, offset, camera in zip(party_frames(), FACE_OFFSETS, CAMERA_OFFSETS)
-                     for y in range(FORECOURT_TOP, 64) for x in range(160)
+                     for y in range(PAN_BODY_TOP, 64) for x in range(160)
                      if frame[y*160+x] != plate[y*200+x+camera])
 
 
-def restore_pan_background(frame, camera, actor_offset=0):
+def restore_pan_background(frame, camera, actor_offset):
     """Replace border-connected plate pixels, protecting enclosed actor ink."""
     old = background(polished=False)
     new = background()
@@ -128,11 +129,10 @@ def restore_pan_background(frame, camera, actor_offset=0):
     for n in outside:
         y,x = divmod(n,160)
         out[n] = new[y*200+x+camera]
-    # The broad row protection above is intentionally conservative around the
-    # jacket/face. On the forecourt use the registered actor mask, so the old
-    # court does not remain trapped between her arm and body.
-    actor = pan_forecourt_actor()
-    for y in range(FORECOURT_TOP, 64):
+    # The hair and profile retain the original border-connected selection.
+    # The registered body mask overrides the ambiguous single-frame matches.
+    actor = pan_body_actor()
+    for y in range(PAN_BODY_TOP, 64):
         for x in range(160):
             n = y*160+x
             out[n] = frame[n] if (x-actor_offset, y) in actor else new[y*200+x+camera]

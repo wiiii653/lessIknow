@@ -26,7 +26,7 @@
     54,
     30
   ],
-  "physical_playback": "not tested",
+  "physical_playback": "user confirmed working on hardware, configuration unspecified",
   "bitmap_comparisons_passed": 300,
   "aligned_stereo_POKEY_bytes": 10792728,
   "paired_pal_samples": 104,

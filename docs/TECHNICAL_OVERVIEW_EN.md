@@ -3,8 +3,8 @@
 ## Target and release state
 
 This is a stereo Atari XL/XE demo for a PAL machine with a 1 MB expansion and
-two POKEY chips. The latest approved numbered release is stereo 133 / v390.
-Prerelease 218 is the graphics-polish candidate. The pre-polish graphics
+two POKEY chips. The user confirmed physical playback of stereo release 134
+and its graphics polish baseline, prerelease 218. The pre-polish graphics
 baseline adds revised Atari Arena framing, four 160 × 64 eye
 frames and reclaimed ribbon storage. Release 058 / v330 is the documented
 full-run AVG reference on Atari 1088 Rambo. See [Project Status](PLAN_STATUS.md)

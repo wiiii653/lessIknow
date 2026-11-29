@@ -38,6 +38,26 @@ reported working on Atari 1088 Rambo with AVGCart. Record the exact XEX hash,
 machine, memory expansion, video standard and stereo setup for future
 physical playback checks.
 
+## Release 135 profile walk correction
+
+[Release 135](../releases/less-i-know-demo-release-135-stereo.xex) fixes the
+black line across the girl's jacket in the first arena scene. A body mask
+registered across all 18 walk frames keeps the arena canopy behind her
+sleeve. Only the walk bitmaps in expansion bank slots 34–37 differ from
+release 134. See the [PAL comparison and test notes](../art-review/release-135/README.md).
+Release 134 remains the latest build confirmed on physical hardware.
+
+## Release 134 hardware confirmation
+
+[Release 134](../releases/less-i-know-demo-release-134-stereo.xex) packages
+the graphics polish through prerelease 218 with the final card line
+`REVERSING TUNNELS / PULSING RING`. The packaged difference from 218 is
+11 bytes in the final card text. See the
+[hardware test notes](../art-review/release-134/README.md) for the hash,
+emulator evidence and physical test report. The user confirmed that both
+release 134 and prerelease 218 work on hardware. The exact machine setup
+and test coverage were not specified.
+
 ## Current development build
 
 [Prerelease 218](../releases/less-i-know-demo-prerelease-218-stereo.xex)
@@ -58,7 +78,7 @@ The build retains 64 banks, 292 shared rows and 2,425 main-code bytes; all
 other prototype segments are identical to 217. All 251 regression tests and
 300 bitmap comparisons passed. Atari800 PAL 1088XE stereo output matched 10,792,728 aligned POKEY
 bytes against 217; 104 paired PAL samples cover the glance/blink sequence.
-Physical AVG/Rambo playback is pending.
+The user confirmed physical playback of prerelease 218.
 The hardware XEX is 1,030,320 bytes, SHA-256
 `4cf89e59cb6b634bef8d7d87d84dcbc30fcd504affc540d954712a78f3a305a7`.
 
@@ -1086,7 +1106,9 @@ exact artifact exercised.
 
 | Artifact | Status |
 |---|---|
-| [Release 133 / v390](../releases/less-i-know-demo-release-133-stereo.xex) | Latest approved numbered release |
+| [Release 134](../releases/less-i-know-demo-release-134-stereo.xex) | Latest numbered release confirmed working on hardware by the user |
+| [Prerelease 218](../releases/less-i-know-demo-prerelease-218-stereo.xex) | Graphics polish baseline confirmed working on hardware by the user |
+| [Release 133 / v390](../releases/less-i-know-demo-release-133-stereo.xex) | Previous approved numbered release |
 | [Prerelease 165](../releases/less-i-know-demo-prerelease-165-stereo.xex) | Earlier user-accepted prerelease |
 | [Prerelease 180](../releases/less-i-know-demo-prerelease-180-stereo.xex) | Includes the experimental hero art and the forward stripe loop. |
 | [Prerelease 181](../releases/less-i-know-demo-prerelease-181-stereo.xex) | Restores the earlier hero frames and retains the forward stripe loop. |

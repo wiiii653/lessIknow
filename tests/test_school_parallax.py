@@ -29,10 +29,10 @@ class SchoolParallaxArtTests(unittest.TestCase):
                 if occupied:
                     protected.update(range(y*160+min(occupied), y*160+max(occupied)+1))
             from arena_profile import LEFT,TOP,WIDTH,HEIGHT
-            from arena_art import FORECOURT_TOP, pan_forecourt_actor
-            ground_actor = pan_forecourt_actor()
-            protected = {n for n in protected if n//160 < FORECOURT_TOP or
-                         (n%160-offset, n//160) in ground_actor}
+            from arena_art import PAN_BODY_TOP, pan_body_actor
+            protected = {n for n in protected if n//160 < PAN_BODY_TOP}
+            protected.update(y*160+x+offset for x,y in pan_body_actor()
+                             if 0 <= x+offset < 160)
             face = {y*160+x+offset for y in range(TOP,TOP+HEIGHT) for x in range(LEFT,LEFT+WIDTH)}
             self.assertEqual({n:v for n,v in changed.items() if n in protected and n not in face},
                              {n:v for n,v in expected.items() if n not in face}, i)
@@ -63,10 +63,10 @@ class SchoolParallaxArtTests(unittest.TestCase):
         self.assertEqual(background(True,polished=False),background(True))
 
     def test_forecourt_has_one_surface_through_every_walk_frame(self):
-        from arena_art import background, FORECOURT_TOP, pan_forecourt_actor
+        from arena_art import background, FORECOURT_TOP, pan_body_actor
         plate = background()
         self.assertEqual(set(plate[200*FORECOURT_TOP:]), {0, 1})
-        actor = pan_forecourt_actor()
+        actor = pan_body_actor()
         originals = party_frames()
         for x, y in actor:
             self.assertEqual(len({frame[y*160+x+offset]
@@ -82,6 +82,17 @@ class SchoolParallaxArtTests(unittest.TestCase):
         self.assertEqual(party_frames()[2][59*160+24], 3)
         self.assertNotIn((24-FACE_OFFSETS[2], 59), actor)
         self.assertIn(frames()[2][59*160+24], (0, 1))
+
+    def test_canopy_shadow_stays_behind_the_jacket(self):
+        from arena_art import background
+        plate = background()
+        # The old compositor mistook these ten sleeve pixels for the canopy
+        # as the girl crossed it near the end of the pan.
+        for frame, camera, offset in zip(frames(), CAMERA_OFFSETS, FACE_OFFSETS):
+            sleeve = 31*160 + 28 + offset
+            self.assertEqual(frame[sleeve:sleeve+10], bytes([1])*10)
+            # The same dark canopy remains visible beyond the actor.
+            self.assertEqual(frame[31*160+120], plate[31*200+120+camera])
 
 
 @unittest.skipIf(sequence.MPU is None,'py65 required')

@@ -28,7 +28,8 @@ at $4000–$67FF. All other prototype segments and banks are identical to 217.
 The images remain 160 × 64, three scanlines per source row, filling the same
 192-scanline picture. Their allocation remains 10,240 bytes. Resource use
 stays at 64 banks, 292 shared rows and 2,425 main-code bytes, with zero new
-runtime memory or overscan. Physical AVG/Rambo playback is pending.
+runtime memory or overscan. The user confirmed physical playback of both
+prerelease 218 and release 134. The exact test configuration was not specified.
 
 Hardware XEX: 1,030,320 bytes. SHA-256:
 `4cf89e59cb6b634bef8d7d87d84dcbc30fcd504affc540d954712a78f3a305a7`.
