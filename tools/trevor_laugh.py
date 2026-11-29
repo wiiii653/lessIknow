@@ -19,7 +19,7 @@ H = (0xcc,0xcc,0xcc,0xfc,0xcc,0xcc,0xcc)
 
 
 def helper():
-    from trevor_polished import bang_art
+    from trevor_polished import IMPACT_HUES, bang_art
 
     impact_burst, glyphs = bang_art()
     # The impact's flash and growth frames lead into a lettered burst with
@@ -150,8 +150,11 @@ def helper():
               17,17,17,17,17,16,16,15,15,14,13,12,11,11,11,11,11,11,11,11)
     spread = (0,1,2,3,4,6,8)
     aperture = (0,32,32) + (64,)*26 + (32,32,0,0)
-    colors = (0x28,0x1c,0x1e,0x0e,0x0e,0x0e) + (0x1e,)*8 + (0x2e,)*8 + (0x3e,)*7 + (
-        0x3c,0x3a,0x48,0x46,0x4e,0x4c,0x4a,0x48,0x46,0x44,0x42)
+    # Match the BUM/BAM missile rainbow, including its two-frame hue step.
+    # Keep the laugh's flash and fade envelope as the hue continues cycling.
+    luminance = (8,12) + (14,)*27 + (12,10,8,6,14,12,10,8,6,4,2)
+    colors = tuple((IMPACT_HUES[(phase//2+2) % len(IMPACT_HUES)] & 0xf0) | light
+                   for phase, light in enumerate(luminance))
     assert len(travel) == len(height) == len(colors) == PHASES
     assert len(aperture) == SPARK_PHASE and len(spread) == PHASES-SPARK_PHASE
     c.label('position_x')

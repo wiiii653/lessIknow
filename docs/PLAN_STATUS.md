@@ -40,6 +40,24 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 209](../releases/less-i-know-demo-prerelease-209-stereo.xex)
+uses the BUM/BAM hue order and two-PAL-frame color step for Trevor's laugh.
+The rainbow runs through the bubble's growth and hold, its contraction and
+the fading missile tail. The existing luminance curve keeps the black
+lettering readable.
+[PAL rainbow laugh](../art-review/prerelease-209/rainbow-laugh.gif)
+
+Exactly 37 palette bytes in slot 49 change from 208. Direct execution
+confirmed the GTIA hue across all 40 phases. Atari800 PAL captures at ticks
+26960 and 27008 match 208 pixel for pixel. All 245 tests and 300 bitmap
+comparisons passed. PAL 1088XE emulation with Altirra OS and stereo POKEY
+produced 10,765,296 identical aligned register bytes against 208.
+The stereo hardware XEX is 1,029,777 bytes, SHA-256
+`a6b6769b0dcbb3f1be87432ad360f145900cc7cffb2ed801b0b992abf134ac91`.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 208
+
 [Prerelease 208](../releases/less-i-know-demo-prerelease-208-stereo.xex)
 gives each Trevor laugh 160 player ticks (about 0.8 seconds on PAL) and
 extends readable lettering to 104 ticks. Each burst grows, holds, contracts
