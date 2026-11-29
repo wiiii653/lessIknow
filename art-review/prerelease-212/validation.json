@@ -1,0 +1,35 @@
+{
+  "reference": "prerelease-211",
+  "candidate": "less-i-know-demo-prerelease-212-stereo.xex",
+  "sha256": "a614991d33d047fd60e6237166a95a84a707b4289d4344a9fbd76b96e57331cb",
+  "size": 1029628,
+  "bank_changes": [
+    {
+      "slot": 15,
+      "different_bytes": 275
+    }
+  ],
+  "bank_count": 64,
+  "hero_art_bytes": 12988,
+  "unique_rows": 291,
+  "main_code_bytes": 2425,
+  "palette": [
+    0,
+    70,
+    154,
+    42
+  ],
+  "board_edit_native_rectangle": [
+    108,
+    0,
+    158,
+    7
+  ],
+  "dribble_patches_identical": true,
+  "capture_samples": 267,
+  "capture_standard": "PAL",
+  "emulator": "Atari800 7.2.1, 1088XE, Altirra OS",
+  "aligned_stereo_POKEY_bytes": 10892088,
+  "bitmap_comparisons_passed": 300,
+  "regression_tests_passed": 245
+}

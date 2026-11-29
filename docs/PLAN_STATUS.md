@@ -40,6 +40,33 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 212](../releases/less-i-know-demo-prerelease-212-stereo.xex)
+extends the approved basketball backboard upward beyond the picture's top
+edge and restores the pre-rework hero palette: black $00, wine $46, cyan
+$9A and skin $2A. The new source contributes only native rectangle
+X 108–157, Y 0–6. The rest of the approved artwork is retained.
+[PAL comparison](../art-review/prerelease-212/hero-comparison.png) ·
+[PAL playback](../art-review/prerelease-212/hero-playback.gif) ·
+[Source and prompt](../assets/art/source/hero-212/README.md)
+
+Only bank 15 differs from 211. All three dribble patches are byte-identical;
+changes in the five full frames and three fracture patches are confined to
+the board's top seven rows. The artwork still occupies 12,988 bytes at
+$4B80–$7E3B. The build retains 64 banks, 291 shared rows, 2,425 main-code
+bytes, 160 × 56 bitmaps displayed over 192 scanlines, the existing ball
+paths and scene timing.
+
+All 245 regression tests and 300 bitmap comparisons passed. Atari800 7.2.1,
+PAL 1088XE with Altirra OS and stereo POKEY produced 10,892,088 identical
+aligned register bytes against 211. A 267-sample capture covers the dribble,
+dunk and fracture sequence.
+
+The hardware XEX is 1,029,628 bytes, SHA-256
+`a614991d33d047fd60e6237166a95a84a707b4289d4344a9fbd76b96e57331cb`.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 211
+
 [Prerelease 211](../releases/less-i-know-demo-prerelease-211-stereo.xex)
 reworks the basketball hero using the training scene's teal, violet and
 warm skin palette, with the training and dancer illustrations as style

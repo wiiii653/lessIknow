@@ -90,7 +90,7 @@ class BasketballV175RestoreTests(unittest.TestCase):
             self.assertEqual(current.memory[0x83ec],archived.memory[0x83ec],tick)
             self.assertEqual(current.memory[0x83e5],archived.memory[0x83e5],tick)
             actual=current.memory[0xd000:0xd01e];reference=archived.memory[0xd000:0xd01e]
-            self.assertEqual(actual[0x16:0x19],[0x96,0x68,0x2a],tick)
+            self.assertEqual(actual[0x16:0x19],[0x46,0x9a,0x2a],tick)
             # The active effect checks cover the reauthored satellite and glass HPOS.
             for start,end in ((0,4),(8,0x16),(0x19,0x1e)):
                 self.assertEqual(actual[start:end],reference[start:end],tick)

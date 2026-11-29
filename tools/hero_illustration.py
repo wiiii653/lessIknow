@@ -7,8 +7,8 @@ from PIL import Image
 
 SOURCE = Path('assets/art/source/hero-210')
 INKS = ((0, 0, 0), (32, 103, 116), (128, 80, 176), (187, 125, 104))
-# Match the training scene's petrol walls, violet uniform and warm skin.
-PALETTE = (0x00, 0x96, 0x68, 0x2a)
+# Restore the pre-rework hero palette while retaining the approved new art.
+PALETTE = (0x00, 0x46, 0x9a, 0x2a)
 # Full actor extents in the existing 160 by 56 stage. The three dribble
 # variants share the initial pose outside the fixed 44 by 28 arm update.
 PLACEMENTS = ((29, 5, 96, 55), (29, 5, 96, 55), (45, 14, 86, 54),
@@ -61,6 +61,12 @@ def court():
     floor_ink.paste(ink.crop((0, 47, 160, 56)).point(
         lambda value: 255 if value >= 64 else 0), (0, 47))
     result.paste(0, (0, 0), floor_ink)
+    # Import only the taller board's top strip. The approved court, rim,
+    # target, net and floor retain their existing native pixels elsewhere.
+    taller = indexed(Image.open('assets/art/source/hero-212/court.png').resize(
+        (160, 56), Image.Resampling.BOX))
+    top = (108, 0, 158, 7)
+    result.paste(taller.crop(top), top[:2])
     return result
 
 

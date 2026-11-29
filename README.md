@@ -7,7 +7,7 @@ composition.
 ## Current builds
 
 - [Release 133 / v390](releases/less-i-know-demo-release-133-stereo.xex) is the latest approved numbered release.
-- [Prerelease 211](releases/less-i-know-demo-prerelease-211-stereo.xex) refines the basketball hero with training-style colors, clearer ink details and a larger backboard. [PAL capture and validation](docs/PLAN_STATUS.md#current-development-build)
+- [Prerelease 212](releases/less-i-know-demo-prerelease-212-stereo.xex) extends the basketball backboard beyond the top edge and restores the earlier hero palette. [PAL capture and validation](docs/PLAN_STATUS.md#current-development-build)
 - [Prerelease 187](releases/less-i-know-demo-prerelease-187-stereo.xex) includes the one-color terminal and is byte-identical to the RUNAD package tested on Atari 1088 Rambo with AVGCart.
 - `make all` builds the current development snapshot with shot-synced captions, PAL-frame profile ribbons, and the credits shoe landing on every second kick.
 
