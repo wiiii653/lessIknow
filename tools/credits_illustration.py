@@ -1,10 +1,15 @@
 """Registered resting portrait and the ten-row shoe update for the credits."""
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 
 from PIL import Image, ImageChops
 
-from hero_illustration import indexed
+from hero_illustration import indexed as quantize_inks
+
+# These source inks belong to the approved credits artwork. Do not inherit
+# a later basketball scene's palette when reducing this portrait.
+indexed = partial(quantize_inks, inks=((0, 0, 0), (106, 26, 53),
+                                     (0, 190, 211), (250, 173, 118)))
 
 SOURCE = Path('assets/art/source/credits-192')
 SHOE = (112, 33, 136, 43)

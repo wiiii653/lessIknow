@@ -40,6 +40,45 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 211](../releases/less-i-know-demo-prerelease-211-stereo.xex)
+reworks the basketball hero using the training scene's teal, violet and
+warm skin palette, with the training and dancer illustrations as style
+references. The new source poses retain the established action. Classifying
+ink before sampling preserves clearer black features and uniform details.
+The shared gym plate has lit violet windows and a backboard approximately
+50 native pixels wide, compared with 27 previously. The fracture coverage
+fits the larger glass while protecting the stationary rim and net.
+[PAL comparison](../art-review/prerelease-211/hero-comparison.png) ·
+[PAL playback](../art-review/prerelease-211/hero-playback.gif) ·
+[Source art and prompts](../assets/art/source/hero-210/README.md)
+
+Only slot 15 changes against 209. Its bitmap payload remains 12,988 bytes at
+$4B80–$7E3B, with updated palette immediates in the existing helper.
+The five 160 × 56 keyframes, three 44 × 28 arm patches and three 48 × 24
+fracture patches retain their layout. The display is still 160 color clocks
+by 192 scanlines. All 64 banks, 291 shared rows, 2,425 main-code bytes,
+scene timing, overscan and PMG ball paths are unchanged. Credits source-ink
+classification is explicitly fixed to its original palette.
+
+The final Atari800 PAL 1088XE run with Altirra OS and stereo POKEY produced
+10,790,784 identical aligned POKEY bytes against 209. The exported bitmaps
+passed 300/300 comparisons. All 245 regression tests were validated across
+the suite and follow-up runs, including the updated palette expectation.
+A 267-sample PAL capture covers the dribble,
+crouch, takeoff, dunk and glass break. Physical AVG/Rambo playback is pending.
+The stereo hardware XEX is 1,029,628 bytes, SHA-256
+`beeecc17512effa551189850095085e5c5f526bbbbc9b74c6cb3f7d273443456`.
+
+### Superseded graphics prerelease 210
+
+Prerelease 210 is the first package of this artwork. Bank comparison caught
+an unintended credits palette conversion through the shared quantizer.
+Prerelease 211 fixes that dependency and restores bank 53 byte for byte to
+209. Use 211 for review. The immutable 210 XEX is retained with SHA-256
+`bdf15fe492c6bee3e97c188beddf76e92f656cb089981e1e65327896300a096f`.
+
+### Graphics prerelease 209
+
 [Prerelease 209](../releases/less-i-know-demo-prerelease-209-stereo.xex)
 uses the BUM/BAM hue order and two-PAL-frame color step for Trevor's laugh.
 The rainbow runs through the bubble's growth and hold, its contraction and

@@ -67,7 +67,8 @@ class HeroTests(unittest.TestCase):
         cpu=sequence.execute(DUNK+656,cpu)
         self.assertEqual(cpu.memory[0xd017],14)
         cpu=sequence.execute(DUNK+680,cpu)
-        self.assertEqual(cpu.memory[0xd017],0x9a)
+        from hero_illustration import PALETTE
+        self.assertEqual(cpu.memory[0xd017],PALETTE[2])
 
     def test_held_pose_uses_cached_bitmap_and_restart_restores_pmg(self):
         cpu=sequence.execute(START)

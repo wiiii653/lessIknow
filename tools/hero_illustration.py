@@ -5,11 +5,10 @@ from pathlib import Path
 
 from PIL import Image
 
-SOURCE = Path('assets/art/source/hero-191')
-INKS = ((0, 0, 0), (106, 26, 53), (0, 190, 211), (250, 173, 118))
-# Keep the indexed art fixed: soften plum shadows and use the warmer gym/
-# credits skin luminance instead of the brighter arena-portrait highlight.
-PALETTE = (0x00, 0x46, 0x9a, 0x2a)
+SOURCE = Path('assets/art/source/hero-210')
+INKS = ((0, 0, 0), (32, 103, 116), (128, 80, 176), (187, 125, 104))
+# Match the training scene's petrol walls, violet uniform and warm skin.
+PALETTE = (0x00, 0x96, 0x68, 0x2a)
 # Full actor extents in the existing 160 by 56 stage. The three dribble
 # variants share the initial pose outside the fixed 44 by 28 arm update.
 PLACEMENTS = ((29, 5, 96, 55), (29, 5, 96, 55), (45, 14, 86, 54),
@@ -18,9 +17,9 @@ PLACEMENTS = ((29, 5, 96, 55), (29, 5, 96, 55), (45, 14, 86, 54),
 ARM = (64, 16, 108, 44)
 
 
-def indexed(image):
+def indexed(image, inks=INKS):
     palette = Image.new('P', (1, 1))
-    palette.putpalette([channel for ink in INKS for channel in ink] + [0] * 756)
+    palette.putpalette([channel for ink in inks for channel in ink] + [0] * 756)
     return image.convert('RGB').quantize(palette=palette, dither=Image.Dither.NONE)
 
 
@@ -37,10 +36,14 @@ def actors():
         bounds = mask.getbbox()
         if bounds is None:
             raise ValueError(f'Empty hero sprite {pose}')
-        cell = cell.crop(bounds).resize((right-left, bottom-top), Image.Resampling.BOX)
+        cell = cell.crop(bounds)
+        # Classify the original ink before sampling. Averaging black lines
+        # against skin turns them teal and erases the eyes, fingers and folds.
+        color = indexed(cell).resize((right-left, bottom-top), Image.Resampling.NEAREST)
+        cell = cell.resize((right-left, bottom-top), Image.Resampling.BOX)
         alpha = cell.getchannel('A').point(lambda value: 255 if value >= 112 else 0)
         canvas = Image.new('RGBA', (160, 56))
-        color = indexed(cell).convert('RGB')
+        color = color.convert('RGB')
         color.putalpha(alpha)
         canvas.paste(color, (left, top))
         result.append(canvas)
@@ -49,7 +52,16 @@ def actors():
 
 @lru_cache(maxsize=1)
 def court():
-    return indexed(Image.open(SOURCE / 'court.png').resize((160, 56), Image.Resampling.BOX))
+    source = Image.open(SOURCE / 'court.png')
+    result = indexed(source.resize((160, 56), Image.Resampling.BOX))
+    # Preserve the fine floor joints without thickening the small net mesh.
+    ink = indexed(source).point(lambda value: 255 if value == 0 else 0, mode='L')
+    ink = ink.resize((160, 56), Image.Resampling.BOX)
+    floor_ink = Image.new('L', result.size)
+    floor_ink.paste(ink.crop((0, 47, 160, 56)).point(
+        lambda value: 255 if value >= 64 else 0), (0, 47))
+    result.paste(0, (0, 0), floor_ink)
+    return result
 
 
 @lru_cache(maxsize=4)
@@ -66,7 +78,8 @@ def dribble_arm(pose):
     # The diagonal follows the gap between the arm and the fixed jersey/knee.
     # Rows above 23 stay in the base portrait, including the shoulder joint.
     candidates = {(x, y) for y in range(23, ARM[3])
-                  for x in range(min(77, 67+y-23), ARM[2])
+                  for x in range(max(min(77, 67+y-23),
+                                     76 if y >= 32 else 75 if y >= 30 else 67), ARM[2])
                   if alpha.getpixel((x, y))}
     root = min(candidates, key=lambda p: (p[0]-70)**2 + (p[1]-23)**2)
     connected = {root}
@@ -105,7 +118,7 @@ def frame(pose):
 def shattered(stage):
     if stage not in (1, 2, 3):
         raise ValueError('Invalid glass stage')
-    atlas = Image.open(SOURCE / 'fractures.png').convert('RGB')
+    atlas = Image.open(Path('assets/art/source/hero-191/fractures.png')).convert('RGB')
     # Extract only the generated glass surface. The common plate supplies
     # the fixed frame, mounting and net so the scenery cannot shift on impact.
     width = atlas.width / 3
@@ -117,10 +130,13 @@ def shattered(stage):
     # coverage separately so the first two impact stages remain distinguishable.
     cracks = Image.new('L', pane.size)
     cracks.putdata([255 if max(pixel) < 70 else 0 for pixel in pane.getdata()])
-    cracks = cracks.resize((28, 16), Image.Resampling.BOX)
+    cracks = cracks.resize((44, 22), Image.Resampling.BOX)
     background = court().copy()
-    for y in range(2, 15):
-        for x in range(2, 26):
+    for y in range(2, 21):
+        for x in range(2, 42):
+            # The rim and net remain attached through all glass stages.
+            if 3 <= x <= 20 and y >= 9:
+                continue
             if cracks.getpixel((x, y)) >= 28 and background.getpixel((112+x, y)) == 3:
                 background.putpixel((112+x, y), 0)
     actor = actors()[5]
