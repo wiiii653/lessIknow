@@ -116,6 +116,12 @@ class CacheTests(unittest.TestCase):
                     self.assertEqual(bytes(m[source:source+len(data)]),data)
                     end=source+len(data)
                 expected = bytearray(0x5400 - end)
+                from trevor_laugh import SLOT, ENTRY, helper
+                if index + 14 == SLOT:
+                    laugh = helper()
+                    self.assertGreaterEqual(ENTRY, end)
+                    self.assertLessEqual(ENTRY+len(laugh), 0x5400)
+                    expected[ENTRY-end:ENTRY-end+len(laugh)] = laugh
                 for data, (bank, page) in title_pages.items():
                     if bank == index:
                         offset = (page << 8) - end

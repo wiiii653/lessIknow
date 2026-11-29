@@ -7,7 +7,7 @@ composition.
 ## Current builds
 
 - [Release 133 / v390](releases/less-i-know-demo-release-133-stereo.xex) is the latest approved numbered release.
-- [Prerelease 204](releases/less-i-know-demo-prerelease-204-stereo.xex) gives all training shots equal artwork bounds and sampling proportions, retaining the restored credits neon grid. [PAL captures and validation](docs/PLAN_STATUS.md#current-development-build)
+- [Prerelease 205](releases/less-i-know-demo-prerelease-205-stereo.xex) adds animated comic PMG laughter to Trevor’s entrance, retaining the normalized training shots and restored credits grid. [PAL captures and validation](docs/PLAN_STATUS.md#current-development-build)
 - [Prerelease 187](releases/less-i-know-demo-prerelease-187-stereo.xex) includes the one-color terminal and is byte-identical to the RUNAD package tested on Atari 1088 Rambo with AVGCart.
 - `make all` builds the current development snapshot with shot-synced captions, PAL-frame profile ribbons, and the credits shoe landing on every second kick.
 

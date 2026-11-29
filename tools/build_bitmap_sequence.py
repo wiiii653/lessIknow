@@ -147,6 +147,13 @@ def bank_manifest():
             banks[14+index]['verified_free_ranges'] = [
                 [address+len(data), ribbon_inbetweens.TREVOR_STREAM_END],
             ]
+    import trevor_laugh
+    laugh_bank = banks[trevor_laugh.SLOT]
+    lo,hi = laugh_bank['verified_free_ranges'][0]
+    laugh_end = trevor_laugh.ENTRY + len(trevor_laugh.helper())
+    assert lo <= trevor_laugh.ENTRY < laugh_end <= hi
+    laugh_bank['verified_free_ranges'] = [[lo,trevor_laugh.ENTRY],[laugh_end,hi]]
+    laugh_bank['owner'] += ', entrance PMG laughter'
     return banks
 
 
@@ -1032,6 +1039,9 @@ def build(output_path=Path('build/visual-prototype-dev.xex'), replace=False):
                 art=ribbon_dance.install_side_actor(polished_trevor_bank(phase,bank_wrapper=c.labels['banked_effects']),24+phase)
                 index = 24 + phase
                 art = ribbon_inbetweens.install(final_boy.install_bitmap(art, index), index)
+                import trevor_laugh
+                if index + 14 == trevor_laugh.SLOT:
+                    art = trevor_laugh.install(art)
                 art = title_plasma.install_mask_pages(art, index, title_pages)
                 output.extend(school_bank_loader(art, index=index, progress=True))
             title = title_fireworks.install(plasma_artwork()[0], b'')

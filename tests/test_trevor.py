@@ -46,6 +46,9 @@ class TrevorTests(unittest.TestCase):
             age = tick-prior if prior is not None else None
             incoming = tick>=FLIGHT_START and any(0 < t-tick <= 48 for t in HITS)
             active = incoming or (age is not None and age<106)
+            if tick < FLIGHT_START:
+                from trevor_laugh import STARTS, DURATION
+                active = any(0 <= tick-start < DURATION for start in STARTS)
             self.assertEqual(cpu.memory[0xd01d],3 if active else 0)
             if age is not None and age<80:
                 base=(cpu.memory[0xd407]&0xfc)<<8
@@ -136,7 +139,9 @@ class TrevorTests(unittest.TestCase):
         for tick in (MIDPOINT, HIT-64, HIT-32, FLIGHT_START-1):
             cpu=sequence.execute(tick,cpu)
             self.assertEqual(cpu.memory[0x83ed],1,tick)
-            self.assertEqual(cpu.memory[0xd01d],0,tick)
+            from trevor_laugh import STARTS, DURATION
+            laughing = any(0 <= tick-start < DURATION for start in STARTS)
+            self.assertEqual(cpu.memory[0xd01d],3 if laughing else 0,tick)
         cpu=sequence.execute(FLIGHT_START,cpu)
         self.assertEqual(cpu.memory[0x83ed],3)
         self.assertEqual(cpu.memory[0xd01d],3)

@@ -40,6 +40,42 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 205](../releases/less-i-know-demo-prerelease-205-stereo.xex)
+adds beat-staggered PMG laughter during Trevor's entrance. Two “HA!” words
+launch at different times, arc outward, bounce and fade from cream through
+gold into magenta. The distant shot uses small letters; the closer shot adds
+elastic growth. Four players draw the letters and four missiles draw short
+comic rays. Both portraits remain byte-identical, with the face kept clear.
+Fifteen bursts follow the music clock and finish before the incoming ball.
+[PAL animation](../art-review/prerelease-205/laugh-playback.gif) ·
+[Stages and ball handoff](../art-review/prerelease-205/laugh-stages.png)
+
+The effect occupies 1,160 bytes in loader slot 49 at `$4F20–$53A7`.
+The previously verified `$4F17–$53FF` gap retains 97 free bytes (9 before the
+helper and 88 after it). Slot 63 uses an entrance-only controller, replacing
+unused entrance-bank impact code; the action-bank impact controllers are
+unchanged. Only slots 49 and 63 differ from 204. The existing inactive PMG
+buffers are prepared before a bounded `$D40B = 124..127` publication window;
+no new framebuffers, banks or overscan are introduced. Main code remains
+2,425 bytes, the shared-row count remains 291, and verified free bank space
+is 17,626 bytes.
+
+The hardware XEX is 1,025,876 bytes, SHA-256
+`6feaa5cb1c3bf921df8f6b81c769bee7b46cbd8048a641074f27f0afbe510567`.
+All 300 bitmap bank comparisons passed. Atari800 7.2.1, PAL 1088XE, Altirra OS
+and stereo POKEY produced 11,207,808 identical aligned register bytes against
+204 (approximately 3,122.0 emulated seconds). The animation contains 407 PAL
+samples through entrance, close-up and the first ball/impact transition.
+The full 243-test run passed 242 tests; the remaining legacy allocation test
+still expected the reserved laugh block to be empty. After updating it to
+verify the exact helper payload and surrounding zero bytes, all 10 cache and
+laughter tests passed. No production code changed after the full run. Laughter
+checks cover every burst, face clearance, intact portraits, incoming-ball
+handoff, injected music NMIs, inactive PMG writes and bounded publication at
+six raster start positions. Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 204
+
 [Prerelease 204](../releases/less-i-know-demo-prerelease-204-stereo.xex)
 normalizes the training storyboard's screen coverage. Previously ImageMagick
 resized the whole 944 × 1667 sheet to 160 × 192, including uneven black panel

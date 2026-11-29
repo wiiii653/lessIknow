@@ -636,7 +636,10 @@ def impact_hide_bridge():
 
 
 def bank(phase=0, quiet=False, bank_wrapper=0):
-    out=bytearray(16384);labels={};code=helper(bank_wrapper,labels,rotator_puffs=not quiet);out[0x2000:0x2000+len(code)]=code
+    from trevor_laugh import entrance_helper
+    out=bytearray(16384);labels={}
+    code=entrance_helper(bank_wrapper) if quiet else helper(bank_wrapper,labels)
+    out[0x2000:0x2000+len(code)]=code
     # The banana director maps loader bank 24 (action phase zero) for
     # both impact helpers. The other action banks do not call the bridges.
     if not quiet and phase == 0:
