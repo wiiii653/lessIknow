@@ -92,7 +92,9 @@ class BasketballV175RestoreTests(unittest.TestCase):
             actual=current.memory[0xd000:0xd01e];reference=archived.memory[0xd000:0xd01e]
             self.assertEqual(actual[0x16:0x19],[0x46,0x9a,0x2a],tick)
             # The active effect checks cover the reauthored satellite and glass HPOS.
-            for start,end in ((0,4),(8,0x16),(0x19,0x1e)):
+            ranges=((0,4),(8,0x16),(0x19,0x1e)) if tick<DUNK+600 else (
+                (0,4),(8,12),(13,0x16),(0x1a,0x1b),(0x1c,0x1e))
+            for start,end in ranges:
                 self.assertEqual(actual[start:end],reference[start:end],tick)
             lift = 3 if tick==DUNK else 0  # Double-line PMG rounds the crouch lift.
             self.assertEqual(current.memory[0x83e9],archived.memory[0x83e9]-lift,tick)

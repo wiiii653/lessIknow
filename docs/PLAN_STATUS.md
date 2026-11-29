@@ -40,6 +40,38 @@ physical playback checks.
 
 ## Current development build
 
+[Prerelease 213](../releases/less-i-know-demo-prerelease-213-stereo.xex)
+turns the backboard break into a spreading star fracture, an opening jagged
+hole and a mostly shattered pane. Four missile channels draw twelve glass
+fragments. Their 37 ballistic positions are indexed every four player ticks;
+alternating widths and an independent white/cyan fifth-player palette add
+glints and a fading tail. The old flash on the player's uniform is removed.
+The approved frame, rim, net, player artwork, scene palette and timing remain.
+[PAL comparison](../art-review/prerelease-213/shatter-comparison.png) ·
+[PAL playback](../art-review/prerelease-213/shatter-playback.gif) ·
+[Validation](../art-review/prerelease-213/README.md)
+
+Only slot 15 changes. Its helper uses 2,932 bytes at $4000–$4B73, growing by
+128 bytes. New X trajectories and colors occupy 185 bytes at $7F40–$7FF8.
+The three remaining gaps are $4B74–$4B7F (12 bytes), $7E3C–$7E3F (four)
+and $7FF9–$7FFF (seven). Total growth is 313 bank bytes. The five complete
+poses and three dribble patches are byte-identical to 212. The three fracture
+patches retain their allocation; total bitmap data stays at 12,988 bytes.
+The build retains 64 banks, 291 shared rows and 2,425 main-code bytes.
+
+Atari800 7.2.1, PAL 1088XE, Altirra OS and stereo POKEY matched 11,190,384
+aligned register bytes against 212. All 300 bitmap comparisons passed.
+All 248 regression tests passed, including the new glass motion, protected
+rim/net and inactive-PMG publication checks. Settled next-scene captures at
+ticks 23952, 23956 and 23960 match 212 pixel for pixel.
+A continuous PAL trace recorded 26 missile-motion changes across 34 adjacent
+frame pairs, up from 17 in 212; some frames still hold during bitmap updates.
+The hardware XEX is 1,029,948 bytes, SHA-256
+`f311d2ae81db1a0dc25b29637390c749fbd1c4522b3d4500f30af58296c220a2`.
+Physical AVG/Rambo playback is pending.
+
+### Graphics prerelease 212
+
 [Prerelease 212](../releases/less-i-know-demo-prerelease-212-stereo.xex)
 extends the approved basketball backboard upward beyond the picture's top
 edge and restores the pre-rework hero palette: black $00, wine $46, cyan

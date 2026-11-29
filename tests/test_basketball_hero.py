@@ -65,7 +65,9 @@ class HeroTests(unittest.TestCase):
             cpu=sequence.execute(DUNK+elapsed,cpu)
             self.assertEqual(cpu.memory[0x83ff],elapsed//DUNK_PHASE_TICKS)
         cpu=sequence.execute(DUNK+656,cpu)
-        self.assertEqual(cpu.memory[0xd017],14)
+        # Glass has its own fifth-player glint; the uniform no longer flashes.
+        self.assertEqual(cpu.memory[0xd017],0x9a)
+        self.assertEqual(cpu.memory[0xd01b],0x11)
         cpu=sequence.execute(DUNK+680,cpu)
         from hero_illustration import PALETTE
         self.assertEqual(cpu.memory[0xd017],PALETTE[2])
@@ -197,16 +199,13 @@ class HeroTests(unittest.TestCase):
                 rows=[row for row in range(128) if m[missile_base+row]&(3<<(2*plane))]
                 self.assertEqual(rows[0],m[0x83e9]+6+dy)
                 self.assertGreaterEqual(rows[0],0);self.assertLess(rows[-1],128)
-        for phase, positions in (
-            (75, [168,174,177,177]),
-            (76, [167,174,177,178]),
-            (81, [162,170,175,182]),
-            (87, [149,161,176,194]),
-            (93, [135,158,184,209]),
-        ):
+        from basketball_hero import glass_paths
+        glass = glass_paths()
+        for phase in (75,76,81,87,93):
             cpu=sequence.execute(DUNK+phase*DUNK_PHASE_TICKS,cpu);m=cpu.memory
-            self.assertEqual(m[0xd00c],0)
-            self.assertEqual(m[0xd004:0xd008],positions)
+            age=(phase-75)*2
+            self.assertEqual(m[0xd00c],0x55 if age&2 else 0)
+            self.assertEqual(m[0xd004:0xd008],[path[age][0] for path in glass])
 
     def test_dunk_only_writes_inactive_pmg_and_publishes_during_blanking(self):
         import json

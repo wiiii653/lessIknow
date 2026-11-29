@@ -23,7 +23,24 @@ SHATTER_X, SHATTER_Y, SHATTER_WIDTH, SHATTER_HEIGHT = 112,0,48,24
 SHATTER_PATCH_BYTES = SHATTER_WIDTH//4*SHATTER_HEIGHT
 SHATTER_DATA = DATA+5*2240+3*DRIBBLE_PATCH_BYTES
 ORBIT_DATA=0x7e40
+SHARD_X_DATA=ORBIT_DATA+256
+SHARD_FRAMES=(END-SHATTER_START+3)//4
+SHARD_COLORS=SHARD_X_DATA+4*SHARD_FRAMES
 CROUCH_LIFT = 2  # Source rows: align sole row 55 with the dribble's row 53.
+
+
+def glass_paths():
+    """Four ballistic glass columns, sampled at every four player ticks."""
+    return tuple(tuple((round(x+vx*age), round(y+vy*age+.045*age*age))
+                       for age in range(SHARD_FRAMES))
+                 for x,y,vx,vy in ((170,24,-1.45,-1), (178,15,-.7,-.65),
+                                   (186,19,.2,-.75), (193,24,.65,-.5)))
+
+
+def glass_colors():
+    return bytes(0x0e if age < 2 else (0x9e,0x0c,0x9c,0x0e)[(age//2)&3]
+                 if age < 29 else 0x90+max(2,14-2*((age-29)//2))
+                 for age in range(SHARD_FRAMES))
 
 
 def align_crouch(frame):
@@ -322,13 +339,21 @@ def helper(bank_wrapper=0, bank_operand=0, cutaway_entry=0):
     a(0xad,0x83e5);c.branch(0xd0,'shattered_droplets')
     c.jump(0x4c,'orbit_satellites')
     c.label('shattered_droplets')
-    a(0xad,0x83ff);c.emit(0x38,0xe9,SHATTER_PHASES[0],0xaa)
+    # The entire burst is shorter than 256 ticks, so low-byte subtraction
+    # remains correct across the tick-page boundary. Advance once per PAL frame.
+    a(0xad,0x83e2);c.emit(0x38,0xe9,SHATTER_START&255,0x4a,0x4a,0xaa)
+    c.jump(0x8e,'glass_phase')
     for i in range(4):
-        c.jump(0xbd,f'shard_x{i}');c.jump(0x8d,f'hpos{i}')
+        a(0xbd,SHARD_X_DATA+i*SHARD_FRAMES);c.jump(0x8d,f'hpos{i}')
         c.jump(0xbd,f'shard_y{i}');c.emit(0xa8)
         c.emit(0xa9,3<<(2*i));c.jump(0x20,'put_missile')
         c.emit(0xc8,0xa9,1<<(2*i));c.jump(0x20,'put_missile')
         c.emit(0xc8,0xc8,0xa9,2<<(2*i));c.jump(0x20,'put_missile')
+        # Two trailing chips per column turn four missiles into twelve shards.
+        # All writes remain within the inactive 128-byte missile plane.
+        for offset,bits in ((6+2*i,1),(10+2*i,2)):
+            c.emit(0x98,0x18,0x69,offset,0xa8,0xa9,bits<<(2*i));c.jump(0x20,'put_missile')
+            c.emit(0xc8,0xa9,3<<(2*i));c.jump(0x20,'put_missile')
     c.jump(0x4c,'spray_ready')
     c.label('orbit_satellites')
     a(0xad,0x83e2);c.emit(0x4a,0x4a,0x29,31,0xaa)
@@ -353,15 +378,22 @@ def helper(bank_wrapper=0, bank_operand=0, cutaway_entry=0):
     for i in range(4):a(0x8d,0xd012+i);c.emit(0x18,0x69,0x44 if i==0 else 0x42)
     for addr,val in ((0xd01a,0),(0xd016,PALETTE[1]),(0xd017,PALETTE[2]),(0xd018,PALETTE[3]),(0xd01b,1),(0xd01d,3),(0xd400,0x2e),(0xd00c,0)):
         c.emit(0xa9,val);a(0x8d,addr)
-    a(0xad,0x83e5);c.branch(0xd0,'missile_size_ready')
+    a(0xad,0x83e5);c.branch(0xf0,'orbit_size')
+    # Fifth-player color gives glass an independent white/cyan glint without
+    # bleaching the player's skin or changing the multicolor basketball.
+    c.emit(0xa9,0x11);a(0x8d,0xd01b)
+    c.jump(0xae,'glass_phase');a(0xbd,SHARD_COLORS);a(0x8d,0xd019)
+    c.emit(0x8a,0x29,2);c.branch(0xf0,'missile_size_ready')
+    c.label('orbit_size')
     c.emit(0xa9,0x55);a(0x8d,0xd00c)
-    c.label('missile_size_ready');a(0xad,0x83ed);c.branch(0xf0,'no_flash');a(0xad,0x83ff);c.emit(0xc9,82);c.branch(0x90,'no_flash');c.emit(0xc9,85);c.branch(0xb0,'no_flash');c.emit(0xa9,14);a(0x8d,0xd017)
+    c.label('missile_size_ready')
     c.label('no_flash');c.emit(0xa9,1,0xa2,3)
     c.label('sizes');a(0x9d,0xd008);c.emit(0xca);c.branch(0x10,'sizes');c.emit(0x60)
     c.label('put_missile');c.label('missile_read');a(0x19,0x0980)
     c.label('missile_write');a(0x99,0x0980);c.emit(0x60)
     c.label('pmg_page');c.emit(0x80)
     c.label('pending_dl');c.emit(0)
+    c.label('glass_phase');c.emit(0)
     for i in range(4):c.label(f'hpos{i}');c.emit(0)
     for label in ('missile_read','missile_write',*(f'clear{i}' for i in range(5)),
                   *(f'put{i}' for i in range(4))):c.labels[label+'_hi']=c.labels[label]+2
@@ -373,11 +405,8 @@ def helper(bank_wrapper=0, bank_operand=0, cutaway_entry=0):
         c.labels[label+'_lo']=c.labels[label]+1;c.labels[label+'_hi']=c.labels[label]+2
     for part,shift in (('lo',0),('hi',8)):
         c.label('shatter_'+part);c.emit(*(((SHATTER_DATA+i*SHATTER_PATCH_BYTES)>>shift)&255 for i in range(3)))
-    for i in range(4):
-        c.label(f'shard_x{i}');c.emit(*(round(172+(i-1.5)*(3+age*1.05)
-                                              +4*math.sin(age/4+i)) for age in range(19)))
-        c.label(f'shard_y{i}');c.emit(*(round(22+i*2-age*(1.1+.24*i)+age*age*.115)
-                                      for age in range(19)))
+    for i,path in enumerate(glass_paths()):
+        c.label(f'shard_y{i}');c.emit(*(y for x,y in path))
     c.labels['patch_step']=c.labels['patch_add']+1
     sources=[DATA+DRIBBLE_Y*40+DRIBBLE_X//4,DATA+5*2240,0,0,0,0,
              DATA+5*2240+DRIBBLE_PATCH_BYTES,DATA+5*2240+2*DRIBBLE_PATCH_BYTES]
@@ -404,4 +433,7 @@ def bank(bank_wrapper=0, bank_operand=0, cutaway_entry=0):
     orbits=orbit_data();assert ORBIT_DATA+len(orbits)<=0x8000
     out[DATA-ENTRY:DATA-ENTRY+len(payload)]=payload
     out[ORBIT_DATA-ENTRY:ORBIT_DATA-ENTRY+len(orbits)]=orbits
+    glass=bytes(x for path in glass_paths() for x,y in path)+glass_colors()
+    assert SHARD_X_DATA+len(glass)<=0x8000
+    out[SHARD_X_DATA-ENTRY:SHARD_X_DATA-ENTRY+len(glass)]=glass
     return bytes(out)

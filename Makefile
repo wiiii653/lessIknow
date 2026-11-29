@@ -28,7 +28,7 @@ build/gym-v056.rgb: assets/art/source/act1_gym_dance_v056.png
 	mkdir -p build
 	$(CONVERT) $< -filter point -resize 160x192\! -depth 8 rgb:$@
 
-VIDEO_INPUTS = $(wildcard assets/art/source/hero-212/*.png) $(wildcard assets/art/source/hero-210/*.png) $(wildcard assets/art/source/arena-profile-201/*.png) $(wildcard assets/art/source/arena-hair-200/*.png) $(wildcard assets/art/source/credits-192/*.png) $(wildcard assets/art/source/hero-191/*.png) assets/art/source/title_city_reference.png assets/art/reference/v175/basketball.bin assets/art/reference/v175/arena-pan.bin build/kaleidoscope.gray build/gym-v056.rgb \
+VIDEO_INPUTS = $(wildcard assets/art/source/hero-213/*.png) $(wildcard assets/art/source/hero-212/*.png) $(wildcard assets/art/source/hero-210/*.png) $(wildcard assets/art/source/arena-profile-201/*.png) $(wildcard assets/art/source/arena-hair-200/*.png) $(wildcard assets/art/source/credits-192/*.png) $(wildcard assets/art/source/hero-191/*.png) assets/art/source/title_city_reference.png assets/art/reference/v175/basketball.bin assets/art/reference/v175/arena-pan.bin build/kaleidoscope.gray build/gym-v056.rgb \
     build/ribbon-dancer-v136.rgb build/ribbon-side-v142.rgb build/ribbon-overhead-v145.rgb build/ribbon-inbetweens-v166.rgb build/ribbon-inbetweens-v171.rgb build/ribbon-inbetweens-v173.rgb build/arena-exterior-v151.rgb build/arena-interior-v151.rgb build/boy-floor-v145.rgb \
     $(addprefix build/dance-v056-,0.rgb 1.rgb 2.rgb 3.rgb) \
     build/school.rgb build/school-neutral.rgb build/school-front.rgb build/north-girl.rgba build/north-girl-close.rgba build/school-girl-side-v033.rgb \

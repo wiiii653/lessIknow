@@ -124,26 +124,29 @@ def frame(pose):
 def shattered(stage):
     if stage not in (1, 2, 3):
         raise ValueError('Invalid glass stage')
-    atlas = Image.open(Path('assets/art/source/hero-191/fractures.png')).convert('RGB')
-    # Extract only the generated glass surface. The common plate supplies
-    # the fixed frame, mounting and net so the scenery cannot shift on impact.
+    atlas = Image.open('assets/art/source/hero-213/fracture-masks.png').convert('RGB')
     width = atlas.width / 3
-    left = round((stage-1)*width + width*0.685)
-    right = round((stage-1)*width + width*0.972)
-    pane = atlas.crop((left, round(atlas.height*0.167),
-                       right, round(atlas.height*0.362)))
-    # Cracks are thinner than a source pixel after reduction. Integrate their
-    # coverage separately so the first two impact stages remain distinguishable.
+    # Exclude the mask sheet's black separators. White retains glass, black
+    # removes it, and cyan supplies a small number of sharp reflective edges.
+    pane = atlas.crop((round((stage-1)*width)+6, 6,
+                       round(stage*width)-6, atlas.height-6))
     cracks = Image.new('L', pane.size)
-    cracks.putdata([255 if max(pixel) < 70 else 0 for pixel in pane.getdata()])
+    glints = Image.new('L', pane.size)
+    cracks.putdata([255 if max(pixel) < 90 else 0 for pixel in pane.getdata()])
+    glints.putdata([255 if g > 150 and b > 150 and r < 100 else 0
+                   for r, g, b in pane.getdata()])
     cracks = cracks.resize((44, 22), Image.Resampling.BOX)
+    glints = glints.resize((44, 22), Image.Resampling.BOX)
     background = court().copy()
-    for y in range(2, 21):
-        for x in range(2, 42):
-            # The rim and net remain attached through all glass stages.
-            if 3 <= x <= 20 and y >= 9:
+    for y in range(22):
+        for x in range(43):
+            # Preserve the outer frame and the complete rim/net assembly.
+            # The target rectangle is on the glass and breaks with the pane.
+            if y >= 20 - x*5/44 or (3 <= x <= 20 and y >= 8):
                 continue
-            if cracks.getpixel((x, y)) >= 28 and background.getpixel((112+x, y)) == 3:
+            if glints.getpixel((x, y)) >= 36:
+                background.putpixel((112+x, y), 2)
+            elif cracks.getpixel((x, y)) >= 56:
                 background.putpixel((112+x, y), 0)
     actor = actors()[5]
     background.paste(indexed(actor), (0, 0), actor.getchannel('A'))

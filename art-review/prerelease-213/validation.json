@@ -1,0 +1,56 @@
+{
+  "reference": "prerelease-212",
+  "candidate": "less-i-know-demo-prerelease-213-stereo.xex",
+  "sha256": "f311d2ae81db1a0dc25b29637390c749fbd1c4522b3d4500f30af58296c220a2",
+  "size": 1029948,
+  "bank_changes": [
+    {
+      "slot": 15,
+      "different_bytes": 2455
+    }
+  ],
+  "bank_count": 64,
+  "hero_art_bytes": 12988,
+  "complete_poses_and_arm_patches_identical": true,
+  "unique_rows": 291,
+  "main_code_bytes": 2425,
+  "hero_helper_bytes": 2932,
+  "hero_helper_growth_bytes": 128,
+  "new_bank_tail_bytes": 185,
+  "new_runtime_bytes_total": 313,
+  "helper_end_exclusive": 19316,
+  "tail_start": 32576,
+  "tail_end_exclusive": 32761,
+  "free_bank15_ranges": [
+    [
+      19316,
+      19328
+    ],
+    [
+      32316,
+      32320
+    ],
+    [
+      32761,
+      32768
+    ]
+  ],
+  "capture_samples": 48,
+  "capture_standard": "PAL",
+  "emulator": "Atari800 7.2.1, 1088XE, Altirra OS",
+  "aligned_stereo_POKEY_bytes": 11190384,
+  "bitmap_comparisons_passed": 300,
+  "motion_trace_tick_range": [
+    23796,
+    23932
+  ],
+  "motion_trace_consecutive_pairs": 34,
+  "old_missile_motion_changes": 17,
+  "new_missile_motion_changes": 26,
+  "following_scene_matching_ticks": [
+    23952,
+    23956,
+    23960
+  ],
+  "regression_tests_passed": 248
+}
