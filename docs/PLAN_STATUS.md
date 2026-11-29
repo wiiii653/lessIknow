@@ -19,7 +19,7 @@ previews and contact sheets. Use the manifests and the Makefile to trace a
 frame back to its source in `assets/art/` or its generator in `tools/`.
 
 ```sh
-make all PYTHON=/path/to/venv/bin/python
+make all review-assets PYTHON=/path/to/venv/bin/python
 mkdir -p build/graphics-polish-baseline
 cp build/hardware-dev.xex build/visual-prototype-dev.xex \
   build/visual-prototype-dev.json build/graphics-polish-baseline/

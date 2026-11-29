@@ -47,5 +47,9 @@ notes, older audits and superseded plans. Dated dumps and art reviews sit
 with their associated assets. The loader chapters remain linked from the
 [loader guide](loader/README.md).
 
+Run `make all review-assets` before exporting character frames or source
+layers. The `review-assets` target prepares the historical illustration
+layers used by those exports.
+
 `projects/` contains separate experiments with their own instructions.
 The imported `docs/boruta-atari8/` library is external reference material.
